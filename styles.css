@@ -40,6 +40,16 @@ body.modal-open {
   overflow: hidden;
 }
 
+body.modal-open,
+body.modal-open a,
+body.modal-open button {
+  cursor: auto;
+}
+
+body.modal-open .cursor {
+  display: none;
+}
+
 ::selection {
   background: var(--orange);
   color: var(--paper-bright);
@@ -1192,7 +1202,7 @@ img {
 
 .timeline-row {
   display: grid;
-  grid-template-columns: 0.35fr 0.85fr 1.3fr;
+  grid-template-columns: minmax(185px, 0.45fr) 0.8fr 1.3fr;
   min-height: 240px;
   padding: 45px 0;
   border-bottom: 1px solid var(--line);
@@ -1200,6 +1210,7 @@ img {
 
 .timeline-date {
   position: relative;
+  padding-right: 35px;
   font: 400 0.68rem var(--mono);
   color: var(--orange);
 }
@@ -1207,8 +1218,9 @@ img {
 .timeline-date::before {
   position: absolute;
   top: 6px;
-  left: 90px;
-  width: calc(100% - 115px);
+  right: 32px;
+  left: auto;
+  width: 22px;
   height: 1px;
   content: "";
   background: var(--line);
@@ -1246,20 +1258,28 @@ img {
 
 .timeline-detail span { color: #77746d; }
 
-.leadership-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+.career-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
   margin-top: 35px;
-  padding: 22px 24px;
   color: var(--paper);
-  background: var(--orange);
+  background: var(--ink);
 }
 
-.leadership-note span,
-.leadership-note a { font: 400 0.57rem var(--mono); letter-spacing: 0.07em; }
-.leadership-note p { margin: 0; font-weight: 600; }
+.career-notes > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: 28px;
+  border: 1px solid var(--line-light);
+}
+
+.career-notes span,
+.career-notes a { font: 400 0.57rem var(--mono); letter-spacing: 0.07em; }
+.career-notes span { margin-bottom: 25px; color: var(--orange); }
+.career-notes p { margin: 0 0 8px; font-size: 0.82rem; font-weight: 600; }
+.career-notes a { margin-top: auto; color: var(--orange); }
 
 .credential-grid {
   display: grid;
@@ -1496,7 +1516,7 @@ body.light-mode .site-footer {
   .expertise-grid { grid-template-columns: 1fr; }
   .expertise-card { min-height: 500px; border-bottom: 1px solid var(--line-light); }
   .expertise-card h3 { margin-top: 80px; }
-  .timeline-row { grid-template-columns: 0.35fr 0.85fr; }
+  .timeline-row { grid-template-columns: minmax(165px, 0.48fr) 1fr; }
   .timeline-detail { grid-column: 2; margin-top: 25px; }
   .credential-grid { grid-template-columns: repeat(2, 1fr); }
   .metrics { grid-template-columns: repeat(2, 1fr); }
@@ -1531,9 +1551,11 @@ body.light-mode .site-footer {
   .repo-card { min-height: 270px; }
   .repo-footer { flex-direction: column; gap: 12px; }
   .timeline-row { grid-template-columns: 1fr; gap: 20px; }
-  .timeline-date::before { right: 0; left: 70px; width: auto; }
+  .timeline-date { padding-right: 0; }
+  .timeline-date::before { right: 0; left: 150px; width: auto; }
+  .timeline-date i { right: 0; }
   .timeline-detail { grid-column: auto; margin-top: 0; }
-  .leadership-note { align-items: flex-start; flex-direction: column; }
+  .career-notes { grid-template-columns: 1fr; }
   .credential-grid { grid-template-columns: 1fr; }
   .credential-card { min-height: 310px; }
   .metrics { grid-template-columns: 1fr 1fr; }

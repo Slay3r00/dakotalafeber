@@ -90,15 +90,33 @@ const credentials = {
     code: "ISC2-CC",
     initials: "CC",
     issuer: "ISC2",
-    title: "Certified in Cybersecurity",
-    detail: "A foundational cybersecurity certification validating knowledge across security principles, incident response, access controls, network security, and security operations.",
-    meta: ["ISSUED 2026", "VERIFIED ACHIEVEMENT", "CYBERSECURITY"],
+    title: "Certified in Cybersecurity (CC)",
+    detail: "Validates foundational knowledge across cybersecurity principles, governance, risk management, compliance, access controls, network security, and security operations.",
+    meta: ["ISSUED JUN 2026", "EXPIRES JUN 2029", "CYBERSECURITY", "GRC"],
+    url: "https://www.credly.com/badges/a97fb0a9-f112-4462-977b-678cb0203c21/linked_in_profile",
+  },
+  ecdfp: {
+    code: "INE-ECDFP",
+    initials: "INE",
+    issuer: "INE",
+    title: "Certified Digital Forensics Professional",
+    detail: "Professional-level digital forensics credential covering evidence acquisition, forensic analysis, investigative workflows, and clear technical report writing.",
+    meta: ["ISSUED JUL 2025", "CREDENTIAL 154073205", "DIGITAL FORENSICS", "REPORT WRITING"],
+    url: "https://certs.ine.com/363b2b96-df73-4fdc-b6bb-1a6de5a023f7",
+  },
+  "cisco-dns": {
+    code: "CISCO-DNS-CTF",
+    initials: "DNS",
+    issuer: "Cisco",
+    title: "Offensive Security Capture the Flag — DNS Event",
+    detail: "Challenge-based offensive security work focused on DNS investigation, enumeration, exploitation paths, and defensive understanding.",
+    meta: ["ISSUED DEC 2024", "OFFENSIVE SECURITY", "CAPTURE THE FLAG", "DNS"],
   },
   "cisco-ceh": {
     code: "CISCO-EH",
-    initials: "EH",
+    initials: "CEH",
     issuer: "Cisco",
-    title: "Certificate in Ethical Hacking",
+    title: "Cisco Certificate in Ethical Hacking",
     detail: "Applied study in ethical hacking methods, offensive security concepts, and responsible vulnerability analysis.",
     meta: ["ISSUED DEC 2024", "ETHICAL HACKING", "OFFENSIVE SECURITY"],
   },
@@ -106,7 +124,7 @@ const credentials = {
     code: "AWS-ACF",
     initials: "AW",
     issuer: "Amazon Web Services",
-    title: "AWS Academy Cloud Foundations",
+    title: "AWS Academy Graduate — AWS Academy Cloud Foundations",
     detail: "Foundational cloud fluency spanning AWS architecture, core services, security, pricing, and support.",
     meta: ["ISSUED MAY 2024", "CLOUD", "AWS ACADEMY GRADUATE"],
   },
@@ -121,18 +139,42 @@ const credentials = {
   uscc: {
     code: "USCC-CAMP",
     initials: "US",
-    issuer: "US Cyber Challenge",
+    issuer: "USCC",
     title: "USCC Cyber Camp",
     detail: "Intensive hands-on cybersecurity training and challenge-based learning through the US Cyber Challenge program.",
     meta: ["ISSUED AUG 2024", "CYBER CAMP", "HANDS-ON"],
   },
-  more: {
-    code: "FIELD-04",
-    initials: "04",
-    issuer: "Cisco · Google · Multiple",
-    title: "Additional Field Credentials",
-    detail: "Offensive Security Capture the Flag — DNS Event, Cisco Ethical Hacker, Google Cloud Essentials, and Cisco IT Essentials.",
-    meta: ["2023—2024", "CISCO", "GOOGLE CLOUD", "CTF"],
+  ncl: {
+    code: "NCL-TEAM",
+    initials: "NCL",
+    issuer: "Cyber Skyline",
+    title: "NCL Spring 2024 Team Game",
+    detail: "Team-based National Cyber League competition credential demonstrating applied cybersecurity problem solving under challenge conditions.",
+    meta: ["ISSUED MAY 2023", "CREDENTIAL AFFCQ5DFCE58", "VAPT", "TEAM GAME"],
+  },
+  "cisco-ethical-hacker": {
+    code: "CISCO-EH-2024",
+    initials: "EH",
+    issuer: "Cisco",
+    title: "Ethical Hacker",
+    detail: "Training in ethical hacking methodology, vulnerability assessment, penetration testing, and responsible security practice.",
+    meta: ["ISSUED APR 2024", "ETHICAL HACKING", "VAPT"],
+  },
+  "google-cloud": {
+    code: "GOOGLE-GCE",
+    initials: "GC",
+    issuer: "Google",
+    title: "Google Cloud Essentials",
+    detail: "Foundational understanding of Google Cloud Platform services, cloud concepts, and practical cloud workflows.",
+    meta: ["ISSUED APR 2024", "CREDENTIAL 8753305", "GOOGLE CLOUD PLATFORM"],
+  },
+  "cisco-it": {
+    code: "CISCO-ITE",
+    initials: "IT",
+    issuer: "Cisco",
+    title: "IT Essentials",
+    detail: "Core technical knowledge of computer hardware, operating systems, networking, troubleshooting, and IT support workflows.",
+    meta: ["ISSUED DEC 2023", "IT FUNDAMENTALS", "TROUBLESHOOTING"],
   },
 };
 
@@ -203,6 +245,7 @@ mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click"
 const themeButton = document.querySelector(".theme-toggle");
 themeButton.addEventListener("click", () => {
   const on = document.body.classList.toggle("light-mode");
+  themeButton.setAttribute("aria-pressed", String(on));
   themeButton.querySelector(".theme-label").textContent = on ? "RAW" : "LIGHT";
   themeButton.querySelector(".theme-icon").textContent = on ? "◑" : "◐";
 });
@@ -391,6 +434,9 @@ function openCredential(key) {
     span.textContent = item;
     return span;
   }));
+  const link = document.getElementById("modal-link");
+  link.href = record.url || "https://www.linkedin.com/in/dakota-lafeber2/details/certifications/";
+  link.firstChild.textContent = record.url ? "Show credential " : "View on LinkedIn ";
   document.body.classList.add("modal-open");
   modal.showModal();
 }
