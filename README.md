@@ -18,7 +18,8 @@ Set the Pages source to the repository root on the default branch, then configur
 ## Content model
 
 - GitHub profile and repositories are loaded live from the public GitHub API.
-- A local fallback snapshot keeps the project grid usable during API rate limits or network failures.
+- The "Recent activity" section streams the public events feed (pushes, pull requests, issues, stars, forks, releases) from `/users/Slay3r00/events/public`. GitHub keeps roughly 90 days of public events. Pull request titles are looked up separately because the events feed omits them.
+- Local fallback snapshots keep the project grid and activity log usable during API rate limits (60 requests/hour per IP, unauthenticated) or network failures. The status pill under each section shows whether data is live or cached.
 - Career and certification data is curated from DaKota's public LinkedIn profile and BBS Radio TV profile.
 
 ## Editing

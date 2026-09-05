@@ -29,6 +29,12 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <script>
+      // Restore the saved theme before first paint so there is no dark-to-light flash.
+      try {
+        if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+      } catch (error) {}
+    </script>
     <div class="boot-screen" aria-hidden="true">
       <div class="boot-mark">DL<span>00</span></div>
       <div class="boot-track"><span></span></div>
@@ -50,12 +56,13 @@
         <a href="#expertise">Expertise</a>
         <a href="#experience">Field log</a>
         <a href="#credentials">Credentials</a>
+        <a href="#activity">Activity</a>
       </nav>
 
       <div class="header-tools">
         <button class="theme-toggle magnetic" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
           <span class="theme-icon">◐</span>
-          <span class="theme-label">LIGHT</span>
+          <span class="theme-label">RAW</span>
         </button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
@@ -71,7 +78,8 @@
         <a href="#expertise"><span>02</span> Expertise</a>
         <a href="#experience"><span>03</span> Field log</a>
         <a href="#credentials"><span>04</span> Credentials</a>
-        <a href="#contact"><span>05</span> Contact</a>
+        <a href="#activity"><span>05</span> Activity</a>
+        <a href="#contact"><span>06</span> Contact</a>
       </div>
     </aside>
 
@@ -550,11 +558,38 @@
         </div>
       </section>
 
+      <section class="activity section-shell" id="activity" aria-labelledby="activity-title">
+        <header class="section-heading reveal">
+          <div>
+            <p class="eyebrow">05 / RECENT ACTIVITY</p>
+            <h2 id="activity-title">Fresh off the wire.</h2>
+          </div>
+          <p>
+            Commits, pull requests, issues, and stars from the public event
+            stream—refreshed live from the GitHub API on every visit.
+          </p>
+        </header>
+
+        <div class="activity-toolbar reveal">
+          <span id="activity-count">-- EVENTS / LAST 90 DAYS</span>
+          <p class="api-state"><span></span> <b id="activity-status">CONNECTING TO GITHUB API</b></p>
+        </div>
+
+        <ol class="activity-log reveal" id="activity-log"></ol>
+
+        <div class="repo-footer reveal">
+          <span>PUBLIC EVENT STREAM / SLAY3R00 · TIMESTAMPS IN UTC</span>
+          <a href="https://github.com/Slay3r00" target="_blank" rel="noreferrer">
+            Follow the full feed on GitHub ↗
+          </a>
+        </div>
+      </section>
+
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="contact-map" aria-hidden="true"></div>
         <div class="contact-orbit" aria-hidden="true"><span></span><i></i></div>
         <div class="section-shell contact-inner">
-          <p class="eyebrow reveal">05 / OPEN CHANNEL</p>
+          <p class="eyebrow reveal">06 / OPEN CHANNEL</p>
           <h2 id="contact-title" class="reveal">Let’s build something<br /><em>worth trusting.</em></h2>
           <p class="contact-copy reveal">
             Have a digital forensics, cybersecurity, AI, or technical leadership challenge?
@@ -600,13 +635,22 @@
       <h2 id="modal-title">Certified in Cybersecurity</h2>
       <p id="modal-detail"></p>
       <div class="modal-meta" id="modal-meta"></div>
-      <a
-        class="button button-primary"
-        id="modal-link"
-        href="https://www.linkedin.com/in/dakota-lafeber2/details/certifications/"
-        target="_blank"
-        rel="noreferrer"
-      >Verify on LinkedIn <span>↗</span></a>
+      <div class="modal-actions">
+        <a
+          class="button button-primary"
+          id="modal-credential"
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+        >View credential <span>↗</span></a>
+        <a
+          class="button button-outline"
+          id="modal-linkedin"
+          href="https://www.linkedin.com/in/dakota-lafeber2/details/certifications/"
+          target="_blank"
+          rel="noreferrer"
+        >View on LinkedIn <span>↗</span></a>
+      </div>
     </dialog>
 
     <script src="script.js" defer></script>

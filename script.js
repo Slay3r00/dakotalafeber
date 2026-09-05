@@ -1,5 +1,7 @@
 const GITHUB_USER = "Slay3r00";
 const API_ROOT = `https://api.github.com/users/${GITHUB_USER}`;
+const GITHUB_HEADERS = { Accept: "application/vnd.github+json" };
+const ACTIVITY_LIMIT = 10;
 
 const fallbackRepos = [
   {
@@ -82,6 +84,56 @@ const fallbackRepos = [
     stargazers_count: 0,
     html_url: "https://github.com/Slay3r00/git_good",
     updated_at: "2024-07-29T23:56:17Z",
+  },
+];
+
+// Snapshot of the public event stream, shown until the live feed loads or when the API is unavailable.
+const fallbackActivity = [
+  {
+    id: "13024195838",
+    type: "WatchEvent",
+    repo: { name: "kalink0/crush-forensics" },
+    created_at: "2026-08-10T05:48:37Z",
+    payload: { action: "started" },
+  },
+  {
+    id: "13020839765",
+    type: "PullRequestEvent",
+    repo: { name: "abrignoni/iLEAPP" },
+    created_at: "2026-08-10T03:54:00Z",
+    payload: {
+      action: "merged",
+      number: 1734,
+      pull_request: {
+        title: "Oura: anchor parsing to the Oura container and report source files",
+        html_url: "https://github.com/abrignoni/iLEAPP/pull/1734",
+      },
+    },
+  },
+  {
+    id: "17242127685",
+    type: "PushEvent",
+    repo: { name: "Slay3r00/iLEAPP" },
+    created_at: "2026-08-10T02:15:40Z",
+    payload: {
+      ref: "refs/heads/main",
+      head: "29303c0f327576a18f17180d2b222fc512f3b2ca",
+      before: "460a0f39bdb116fc90af59e4096ebfae7d9233de",
+    },
+  },
+  {
+    id: "13017794751",
+    type: "IssuesEvent",
+    repo: { name: "wazuh/wazuh" },
+    created_at: "2026-08-10T01:55:00Z",
+    payload: {
+      action: "opened",
+      issue: {
+        number: 38272,
+        title: "Vulnerability scanner: CTI delta update corrupts local content DB — post-update re-scan silently deletes all findings (4.14.7)",
+        html_url: "https://github.com/wazuh/wazuh/issues/38272",
+      },
+    },
   },
 ];
 
@@ -243,11 +295,28 @@ menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contain
 mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
 const themeButton = document.querySelector(".theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(light) {
+  document.body.classList.toggle("light-mode", light);
+  themeButton.setAttribute("aria-pressed", String(light));
+  // The label names the theme currently showing.
+  themeButton.querySelector(".theme-label").textContent = light ? "LIGHT" : "RAW";
+  themeButton.querySelector(".theme-icon").textContent = light ? "◑" : "◐";
+  themeColor?.setAttribute("content", light ? "#ece9df" : "#10100f");
+}
+
+// The inline script in index.html may already have restored a saved theme; sync the button to it.
+applyTheme(document.body.classList.contains("light-mode"));
+
 themeButton.addEventListener("click", () => {
-  const on = document.body.classList.toggle("light-mode");
-  themeButton.setAttribute("aria-pressed", String(on));
-  themeButton.querySelector(".theme-label").textContent = on ? "RAW" : "LIGHT";
-  themeButton.querySelector(".theme-icon").textContent = on ? "◑" : "◐";
+  const light = !document.body.classList.contains("light-mode");
+  applyTheme(light);
+  try {
+    localStorage.setItem("theme", light ? "light" : "raw");
+  } catch (error) {
+    // Storage can be unavailable in private windows; the toggle still works for this visit.
+  }
 });
 
 const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -278,9 +347,13 @@ if (finePointer) {
   }
   drawCursor();
 
-  document.querySelectorAll("a, button, .tilt-card").forEach((element) => {
-    element.addEventListener("mouseenter", () => cursor.classList.add("hover"));
-    element.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
+  // Delegated so links rendered later (repo cards, activity rows) get the hover cursor too.
+  document.addEventListener("mouseover", (event) => {
+    if (event.target.closest("a, button, .tilt-card")) cursor.classList.add("hover");
+  });
+  document.addEventListener("mouseout", (event) => {
+    const source = event.target.closest("a, button, .tilt-card");
+    if (source && !source.contains(event.relatedTarget)) cursor.classList.remove("hover");
   });
 
   document.querySelectorAll(".magnetic").forEach((element) => {
@@ -379,19 +452,19 @@ function renderRepos(repos) {
   document.getElementById("repo-count").textContent = `${String(repos.length).padStart(2, "0")} PUBLIC REPOSITORIES`;
 }
 
-function setApiState(state, text) {
-  const indicator = document.querySelector(".api-state");
+function setFeedState(sectionId, state, text) {
+  const indicator = document.querySelector(`#${sectionId} .api-state`);
   indicator.classList.remove("online", "offline");
   indicator.classList.add(state);
-  document.getElementById("api-status").textContent = text;
+  indicator.querySelector("b").textContent = text;
 }
 
 async function loadGitHub() {
   renderRepos(fallbackRepos);
   try {
     const [profileResponse, repoResponse] = await Promise.all([
-      fetch(API_ROOT, { headers: { Accept: "application/vnd.github+json" } }),
-      fetch(`${API_ROOT}/repos?per_page=100&sort=updated`, { headers: { Accept: "application/vnd.github+json" } }),
+      fetch(API_ROOT, { headers: GITHUB_HEADERS }),
+      fetch(`${API_ROOT}/repos?per_page=100&sort=updated`, { headers: GITHUB_HEADERS }),
     ]);
     if (!profileResponse.ok || !repoResponse.ok) throw new Error("GitHub rate limit or network error");
     const [profile, repos] = await Promise.all([profileResponse.json(), repoResponse.json()]);
@@ -399,9 +472,9 @@ async function loadGitHub() {
     renderRepos(currentRepos);
     document.getElementById("metric-repos").textContent = String(profile.public_repos).padStart(2, "0");
     document.getElementById("metric-followers").textContent = String(profile.followers).padStart(2, "0");
-    setApiState("online", "LIVE FROM GITHUB API");
+    setFeedState("work", "online", "LIVE FROM GITHUB API");
   } catch (error) {
-    setApiState("offline", "CACHED GITHUB SNAPSHOT");
+    setFeedState("work", "offline", "CACHED GITHUB SNAPSHOT");
   }
 }
 
@@ -417,6 +490,277 @@ document.querySelectorAll(".repo-filter").forEach((button) => {
 });
 
 loadGitHub();
+
+/* ---------- Recent activity (GitHub public event stream) ---------- */
+
+const activityLog = document.getElementById("activity-log");
+
+function relativeTime(dateValue) {
+  const elapsed = Math.max(0, Date.now() - new Date(dateValue).getTime());
+  const minutes = Math.round(elapsed / 60000);
+  if (minutes < 1) return "JUST NOW";
+  if (minutes < 60) return `${minutes} MIN AGO`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} ${hours === 1 ? "HOUR" : "HOURS"} AGO`;
+  const days = Math.round(hours / 24);
+  if (days < 31) return `${days} ${days === 1 ? "DAY" : "DAYS"} AGO`;
+  const months = Math.round(days / 30);
+  return `${months} ${months === 1 ? "MONTH" : "MONTHS"} AGO`;
+}
+
+function stampTime(dateValue) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(dateValue));
+  const part = (type) => parts.find((item) => item.type === type)?.value || "";
+  return `${part("month")} ${part("day")} ${part("year")} · ${part("hour")}:${part("minute")} UTC`.toUpperCase();
+}
+
+function firstLine(text) {
+  return String(text || "").split("\n")[0].trim();
+}
+
+function pullRequestNumber(event) {
+  return event.payload?.number ?? event.payload?.pull_request?.number ?? null;
+}
+
+function describeEvent(event) {
+  const repo = event.repo?.name || "";
+  const repoUrl = `https://github.com/${repo}`;
+  const payload = event.payload || {};
+  const action = payload.action || "";
+
+  switch (event.type) {
+    case "PushEvent": {
+      const branch = String(payload.ref || "").replace(/^refs\/heads\//, "") || "default branch";
+      const commits = Array.isArray(payload.commits) ? payload.commits : [];
+      const count = payload.size ?? payload.distinct_size ?? commits.length;
+      const summary = count > 0 ? `${count} ${count === 1 ? "commit" : "commits"} to ${branch}` : `Pushed to ${branch}`;
+      const message = firstLine(commits[0]?.message);
+      const head = String(payload.head || "").slice(0, 7);
+      const detail = message ? `${summary} · “${message}”` : head ? `${summary} · ${head}` : summary;
+      const url = payload.before && payload.head
+        ? `${repoUrl}/compare/${payload.before}...${payload.head}`
+        : payload.head ? `${repoUrl}/commit/${payload.head}` : repoUrl;
+      return { glyph: "↑", label: "PUSHED", detail, url };
+    }
+    case "PullRequestEvent": {
+      const pr = payload.pull_request || {};
+      const number = pullRequestNumber(event);
+      const merged = action === "merged" || (action === "closed" && pr.merged);
+      const labels = { opened: "PR OPENED", reopened: "PR REOPENED", closed: "PR CLOSED", synchronize: "PR UPDATED", ready_for_review: "PR READY" };
+      return {
+        glyph: merged ? "⇄" : "⇅",
+        label: merged ? "PR MERGED" : labels[action] || "PULL REQUEST",
+        detail: pr.title || (number ? `Pull request #${number}` : "Pull request"),
+        url: pr.html_url || (number ? `${repoUrl}/pull/${number}` : `${repoUrl}/pulls`),
+      };
+    }
+    case "PullRequestReviewEvent":
+    case "PullRequestReviewCommentEvent": {
+      const pr = payload.pull_request || {};
+      const target = payload.review?.html_url || payload.comment?.html_url || pr.html_url || repoUrl;
+      return {
+        glyph: event.type === "PullRequestReviewEvent" ? "◉" : "✎",
+        label: event.type === "PullRequestReviewEvent" ? "REVIEWED" : "REVIEW NOTE",
+        detail: pr.title || (pr.number ? `Pull request #${pr.number}` : "Pull request"),
+        url: target,
+      };
+    }
+    case "IssuesEvent": {
+      const issue = payload.issue || {};
+      const labels = { opened: "ISSUE OPENED", closed: "ISSUE CLOSED", reopened: "ISSUE REOPENED" };
+      return {
+        glyph: "◎",
+        label: labels[action] || "ISSUE",
+        detail: issue.title || (issue.number ? `Issue #${issue.number}` : "Issue"),
+        url: issue.html_url || `${repoUrl}/issues`,
+      };
+    }
+    case "IssueCommentEvent": {
+      const issue = payload.issue || {};
+      return {
+        glyph: "✎",
+        label: "COMMENTED",
+        detail: issue.title || (issue.number ? `Issue #${issue.number}` : "Issue"),
+        url: payload.comment?.html_url || issue.html_url || repoUrl,
+      };
+    }
+    case "CommitCommentEvent":
+      return { glyph: "✎", label: "COMMENTED", detail: firstLine(payload.comment?.body) || "Commit comment", url: payload.comment?.html_url || repoUrl };
+    case "CreateEvent": {
+      if (payload.ref_type === "repository") {
+        return { glyph: "＋", label: "NEW REPO", detail: firstLine(payload.description) || "Created a new repository", url: repoUrl };
+      }
+      const isTag = payload.ref_type === "tag";
+      return {
+        glyph: "＋",
+        label: isTag ? "NEW TAG" : "NEW BRANCH",
+        detail: payload.ref || "",
+        url: isTag ? `${repoUrl}/releases/tag/${payload.ref}` : `${repoUrl}/tree/${payload.ref}`,
+      };
+    }
+    case "DeleteEvent":
+      return { glyph: "⌫", label: payload.ref_type === "tag" ? "TAG DELETED" : "BRANCH DELETED", detail: payload.ref || "", url: repoUrl };
+    case "ForkEvent":
+      return {
+        glyph: "⑂",
+        label: "FORKED",
+        detail: payload.forkee?.full_name ? `Forked to ${payload.forkee.full_name}` : "Forked repository",
+        url: payload.forkee?.html_url || repoUrl,
+      };
+    case "WatchEvent":
+      return { glyph: "★", label: "STARRED", detail: "Starred this repository", url: repoUrl };
+    case "ReleaseEvent": {
+      const release = payload.release || {};
+      return { glyph: "⬢", label: "RELEASED", detail: release.name || release.tag_name || "New release", url: release.html_url || `${repoUrl}/releases` };
+    }
+    case "PublicEvent":
+      return { glyph: "◇", label: "WENT PUBLIC", detail: "Repository made public", url: repoUrl };
+    case "MemberEvent":
+      return { glyph: "◈", label: "COLLABORATOR", detail: payload.member?.login ? `${payload.member.login} ${action || "added"}` : "Collaborator update", url: repoUrl };
+    case "GollumEvent":
+      return { glyph: "▤", label: "WIKI", detail: payload.pages?.[0]?.title || "Wiki updated", url: payload.pages?.[0]?.html_url || `${repoUrl}/wiki` };
+    default:
+      return {
+        glyph: "•",
+        label: String(event.type || "EVENT").replace(/Event$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase(),
+        detail: action,
+        url: repoUrl,
+      };
+  }
+}
+
+function makeActivityEntry(event, index) {
+  const info = describeEvent(event);
+  const [owner, ...rest] = String(event.repo?.name || "").split("/");
+  const repoName = rest.join("/") || owner;
+
+  const item = document.createElement("li");
+  item.className = "activity-entry";
+
+  const link = document.createElement("a");
+  link.href = info.url;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+
+  const position = document.createElement("span");
+  position.className = "activity-index";
+  position.textContent = String(index + 1).padStart(2, "0");
+
+  const when = document.createElement("div");
+  when.className = "activity-time";
+  const relative = document.createElement("time");
+  relative.dateTime = event.created_at;
+  relative.textContent = relativeTime(event.created_at);
+  const stamp = document.createElement("span");
+  stamp.textContent = stampTime(event.created_at);
+  when.append(relative, stamp);
+
+  const type = document.createElement("span");
+  type.className = "activity-type";
+  const glyph = document.createElement("i");
+  glyph.setAttribute("aria-hidden", "true");
+  glyph.textContent = info.glyph;
+  type.append(glyph, document.createTextNode(info.label));
+
+  const body = document.createElement("div");
+  body.className = "activity-body";
+  const title = document.createElement("strong");
+  if (rest.length) {
+    const ownerLabel = document.createElement("small");
+    ownerLabel.textContent = `${owner} / `;
+    title.append(ownerLabel);
+  }
+  title.append(document.createTextNode(repoName));
+  const detail = document.createElement("p");
+  detail.textContent = info.detail;
+  body.append(title, detail);
+
+  const arrow = document.createElement("span");
+  arrow.className = "activity-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+
+  link.append(position, when, type, body, arrow);
+  item.append(link);
+  return item;
+}
+
+function makeEmptyActivity() {
+  const item = document.createElement("li");
+  item.className = "activity-entry activity-empty";
+  const box = document.createElement("div");
+  const position = document.createElement("span");
+  position.className = "activity-index";
+  position.textContent = "--";
+  const body = document.createElement("div");
+  body.className = "activity-body";
+  const title = document.createElement("strong");
+  title.textContent = "Quiet channel.";
+  const detail = document.createElement("p");
+  detail.textContent = "No public events in the last 90 days. Private work doesn’t surface in the public stream.";
+  body.append(title, detail);
+  box.append(position, body);
+  item.append(box);
+  return item;
+}
+
+function renderActivity(events) {
+  const visible = events.slice(0, ACTIVITY_LIMIT);
+  activityLog.replaceChildren(...(visible.length ? visible.map(makeActivityEntry) : [makeEmptyActivity()]));
+  document.getElementById("activity-count").textContent = `${String(events.length).padStart(2, "0")} EVENTS / LAST 90 DAYS`;
+}
+
+// The public events feed ships pull requests without titles, so look those up (a few at most).
+async function enrichPullRequests(events) {
+  const missing = new Map();
+  events.forEach((event) => {
+    const number = pullRequestNumber(event);
+    if (event.type === "PullRequestEvent" && !event.payload?.pull_request?.title && number) {
+      const key = `${event.repo.name}#${number}`;
+      if (!missing.has(key)) missing.set(key, []);
+      missing.get(key).push(event);
+    }
+  });
+
+  await Promise.all([...missing.entries()].slice(0, 4).map(async ([key, matches]) => {
+    const [repo, number] = key.split("#");
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}/pulls/${number}`, { headers: GITHUB_HEADERS });
+      if (!response.ok) return;
+      const pr = await response.json();
+      matches.forEach((event) => {
+        event.payload.pull_request = { ...(event.payload.pull_request || {}), title: pr.title, html_url: pr.html_url, merged: pr.merged };
+      });
+    } catch (error) {
+      // Leave the number-only label in place.
+    }
+  }));
+}
+
+async function loadActivity() {
+  renderActivity(fallbackActivity);
+  try {
+    const response = await fetch(`${API_ROOT}/events/public?per_page=30`, { headers: GITHUB_HEADERS });
+    if (!response.ok) throw new Error("GitHub rate limit or network error");
+    const events = await response.json();
+    if (!Array.isArray(events)) throw new Error("Unexpected events payload");
+    await enrichPullRequests(events.slice(0, ACTIVITY_LIMIT));
+    renderActivity(events);
+    setFeedState("activity", "online", events.length ? "LIVE FROM GITHUB API" : "LIVE · NO PUBLIC EVENTS YET");
+  } catch (error) {
+    setFeedState("activity", "offline", "CACHED GITHUB SNAPSHOT");
+  }
+}
+
+loadActivity();
 
 const modal = document.getElementById("credential-modal");
 
@@ -434,9 +778,12 @@ function openCredential(key) {
     span.textContent = item;
     return span;
   }));
-  const link = document.getElementById("modal-link");
-  link.href = record.url || "https://www.linkedin.com/in/dakota-lafeber2/details/certifications/";
-  link.firstChild.textContent = record.url ? "Show credential " : "View on LinkedIn ";
+  const credentialLink = document.getElementById("modal-credential");
+  const linkedinLink = document.getElementById("modal-linkedin");
+  credentialLink.hidden = !record.url;
+  credentialLink.href = record.url || "#";
+  linkedinLink.classList.toggle("button-primary", !record.url);
+  linkedinLink.classList.toggle("button-outline", Boolean(record.url));
   document.body.classList.add("modal-open");
   modal.showModal();
 }

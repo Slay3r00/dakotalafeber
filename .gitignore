@@ -1,0 +1,12 @@
+# AI tool workspaces (not part of the site)
+.agents/
+.codex/
+.openai/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies (none today, but keeps future installs out)
+node_modules/
