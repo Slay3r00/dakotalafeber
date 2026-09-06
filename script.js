@@ -3,210 +3,7 @@ const API_ROOT = `https://api.github.com/users/${GITHUB_USER}`;
 const GITHUB_HEADERS = { Accept: "application/vnd.github+json" };
 const ACTIVITY_LIMIT = 10;
 
-const portfolioApp = document.getElementById("portfolio-app");
-const portfolioWindowBody = portfolioApp?.querySelector(".portfolio-window-body");
-const portfolioIcon = document.getElementById("desktop-portfolio-icon");
-const taskbarApp = document.getElementById("taskbar-app");
-const startButton = document.getElementById("start-button");
-const startMenu = document.getElementById("start-menu");
-const portfolioTitlebar = document.getElementById("portfolio-titlebar");
-const portfolioIconContainer = portfolioIcon?.closest(".desktop-icons");
-
-if (portfolioApp) portfolioApp.inert = true;
-if (startMenu) startMenu.inert = true;
-
-function setStartMenu(open) {
-  startMenu?.classList.toggle("open", open);
-  startMenu?.setAttribute("aria-hidden", String(!open));
-  startButton?.setAttribute("aria-expanded", String(open));
-  if (startMenu) startMenu.inert = !open;
-}
-
-function openPortfolio() {
-  portfolioApp?.classList.remove("is-closed", "is-minimized");
-  portfolioApp?.setAttribute("aria-hidden", "false");
-  if (portfolioApp) portfolioApp.inert = false;
-  if (taskbarApp) {
-    taskbarApp.hidden = false;
-    taskbarApp.classList.add("active");
-  }
-  setStartMenu(false);
-}
-
-function minimizePortfolio() {
-  portfolioApp?.classList.add("is-minimized");
-  portfolioApp?.setAttribute("aria-hidden", "true");
-  if (portfolioApp) portfolioApp.inert = true;
-  taskbarApp?.classList.remove("active");
-}
-
-function closePortfolio() {
-  portfolioApp?.classList.add("is-closed");
-  portfolioApp?.classList.remove("is-minimized");
-  portfolioApp?.setAttribute("aria-hidden", "true");
-  if (portfolioApp) portfolioApp.inert = true;
-  if (taskbarApp) taskbarApp.hidden = true;
-  portfolioIcon?.focus();
-}
-
-function togglePortfolioMaximize() {
-  const maximizing = !portfolioApp?.classList.contains("maximized");
-  if (maximizing) {
-    portfolioApp?.style.removeProperty("left");
-    portfolioApp?.style.removeProperty("top");
-    portfolioApp?.style.removeProperty("right");
-    portfolioApp?.style.removeProperty("bottom");
-    portfolioApp?.style.removeProperty("width");
-    portfolioApp?.style.removeProperty("height");
-  }
-  portfolioApp?.classList.toggle("maximized", maximizing);
-}
-
-let iconDragged = false;
-portfolioIcon?.addEventListener("click", (event) => {
-  if (iconDragged) {
-    event.preventDefault();
-    event.stopPropagation();
-    return;
-  }
-  portfolioIcon.classList.add("selected");
-  if (window.matchMedia("(pointer: coarse)").matches) openPortfolio();
-});
-portfolioIcon?.addEventListener("dblclick", openPortfolio);
-portfolioIcon?.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" || event.key === " ") openPortfolio();
-});
-document.querySelectorAll("[data-desktop-open]").forEach((button) => button.addEventListener("click", openPortfolio));
-startButton?.addEventListener("click", () => setStartMenu(!startMenu?.classList.contains("open")));
-taskbarApp?.addEventListener("click", () => portfolioApp?.classList.contains("is-minimized") ? openPortfolio() : minimizePortfolio());
-document.querySelectorAll("[data-window-action]").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (button.dataset.windowAction === "minimize") minimizePortfolio();
-    if (button.dataset.windowAction === "close") closePortfolio();
-    if (button.dataset.windowAction === "maximize") togglePortfolioMaximize();
-  });
-});
-
-document.querySelector(".desktop-environment")?.addEventListener("pointerdown", (event) => {
-  if (!event.target.closest(".desktop-icon, .desktop-taskbar, .start-menu")) {
-    portfolioIcon?.classList.remove("selected");
-    setStartMenu(false);
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && startMenu?.classList.contains("open")) {
-    setStartMenu(false);
-    startButton?.focus();
-  }
-});
-
-portfolioTitlebar?.addEventListener("dblclick", (event) => {
-  if (!event.target.closest("button")) togglePortfolioMaximize();
-});
-
-let dragState = null;
-portfolioTitlebar?.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0 || event.target.closest("button") || portfolioApp?.classList.contains("maximized") || window.innerWidth < 800) return;
-  const rect = portfolioApp.getBoundingClientRect();
-  dragState = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, width: rect.width, height: rect.height };
-  portfolioTitlebar.setPointerCapture(event.pointerId);
-  portfolioApp.classList.add("is-dragging");
-});
-
-portfolioTitlebar?.addEventListener("pointermove", (event) => {
-  if (!dragState) return;
-  const nextLeft = Math.max(0, Math.min(window.innerWidth - dragState.width, dragState.left + event.clientX - dragState.x));
-  const nextTop = Math.max(0, Math.min(window.innerHeight - 40 - 34, dragState.top + event.clientY - dragState.y));
-  portfolioApp.style.left = `${nextLeft}px`;
-  portfolioApp.style.top = `${nextTop}px`;
-  portfolioApp.style.width = `${dragState.width}px`;
-  portfolioApp.style.height = `${dragState.height}px`;
-  portfolioApp.style.right = "auto";
-  portfolioApp.style.bottom = "auto";
-});
-
-function endWindowDrag(event) {
-  if (!dragState) return;
-  dragState = null;
-  portfolioApp?.classList.remove("is-dragging");
-  if (event && portfolioTitlebar?.hasPointerCapture(event.pointerId)) portfolioTitlebar.releasePointerCapture(event.pointerId);
-}
-portfolioTitlebar?.addEventListener("pointerup", endWindowDrag);
-portfolioTitlebar?.addEventListener("pointercancel", endWindowDrag);
-
-const ICON_POSITION_KEY = "dakota-desktop-icon-position";
-let iconDragState = null;
-
-function clampIconPosition(x, y) {
-  const width = portfolioIconContainer?.offsetWidth || 92;
-  const height = portfolioIconContainer?.offsetHeight || 106;
-  return {
-    x: Math.max(4, Math.min(window.innerWidth - width - 4, x)),
-    y: Math.max(4, Math.min(window.innerHeight - 40 - height - 4, y)),
-  };
-}
-
-function placePortfolioIcon(x, y) {
-  if (!portfolioIconContainer) return;
-  const point = clampIconPosition(x, y);
-  portfolioIconContainer.style.left = `${point.x}px`;
-  portfolioIconContainer.style.top = `${point.y}px`;
-}
-
-try {
-  const savedIconPosition = JSON.parse(localStorage.getItem(ICON_POSITION_KEY));
-  if (Number.isFinite(savedIconPosition?.x) && Number.isFinite(savedIconPosition?.y)) {
-    placePortfolioIcon(savedIconPosition.x, savedIconPosition.y);
-  }
-} catch (error) {
-  // Keep the default desktop position when storage is unavailable or invalid.
-}
-
-portfolioIcon?.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0) return;
-  const rect = portfolioIconContainer.getBoundingClientRect();
-  iconDragged = false;
-  iconDragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top };
-  portfolioIcon.setPointerCapture(event.pointerId);
-});
-
-portfolioIcon?.addEventListener("pointermove", (event) => {
-  if (!iconDragState || iconDragState.pointerId !== event.pointerId) return;
-  const dx = event.clientX - iconDragState.startX;
-  const dy = event.clientY - iconDragState.startY;
-  if (!iconDragged && Math.hypot(dx, dy) < 5) return;
-  iconDragged = true;
-  portfolioIcon.classList.add("is-dragging");
-  placePortfolioIcon(iconDragState.left + dx, iconDragState.top + dy);
-});
-
-function endIconDrag(event) {
-  if (!iconDragState || iconDragState.pointerId !== event.pointerId) return;
-  if (portfolioIcon.hasPointerCapture(event.pointerId)) portfolioIcon.releasePointerCapture(event.pointerId);
-  iconDragState = null;
-  portfolioIcon.classList.remove("is-dragging");
-  if (iconDragged && portfolioIconContainer) {
-    const position = { x: portfolioIconContainer.offsetLeft, y: portfolioIconContainer.offsetTop };
-    try { localStorage.setItem(ICON_POSITION_KEY, JSON.stringify(position)); } catch (error) {}
-    window.setTimeout(() => { iconDragged = false; }, 250);
-  }
-}
-
-portfolioIcon?.addEventListener("pointerup", endIconDrag);
-portfolioIcon?.addEventListener("pointercancel", endIconDrag);
-window.addEventListener("resize", () => {
-  if (portfolioIconContainer) placePortfolioIcon(portfolioIconContainer.offsetLeft, portfolioIconContainer.offsetTop);
-});
-
-function updateDesktopClock() {
-  const clock = document.getElementById("desktop-clock");
-  if (clock) clock.textContent = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date());
-}
-updateDesktopClock();
-window.setInterval(updateDesktopClock, 30000);
-
-if (window.location.hash) openPortfolio();
+const portfolioWindowBody = document.querySelector('.portfolio-window-body');
 
 const fallbackRepos = [
   {
@@ -684,6 +481,7 @@ function setFeedState(sectionId, state, text) {
 
 async function loadGitHub() {
   renderRepos(fallbackRepos);
+  document.dispatchEvent(new CustomEvent('desktop:github', { detail: { repos: fallbackRepos, live: false } }));
   try {
     const [profileResponse, repoResponse] = await Promise.all([
       fetch(API_ROOT, { headers: GITHUB_HEADERS }),
@@ -696,6 +494,7 @@ async function loadGitHub() {
     document.getElementById("metric-repos").textContent = String(profile.public_repos).padStart(2, "0");
     document.getElementById("metric-followers").textContent = String(profile.followers).padStart(2, "0");
     setFeedState("work", "online", "LIVE FROM GITHUB API");
+    document.dispatchEvent(new CustomEvent('desktop:github', { detail: { profile, repos, live: true } }));
   } catch (error) {
     setFeedState("work", "offline", "CACHED GITHUB SNAPSHOT");
   }

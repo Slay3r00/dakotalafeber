@@ -28,7 +28,7 @@
     />
     <link rel="stylesheet" href="styles.css?v=20260906" />
     <link rel="stylesheet" href="refined.css?v=20260906-cards2" />
-    <link rel="stylesheet" href="desktop.css?v=2001-1" />
+    <link rel="stylesheet" href="desktop.css?v=2001-3" />
   </head>
   <body class="desktop-mode">
     <a class="skip-link" href="#work">Skip to projects</a>
@@ -52,24 +52,31 @@
         <small>Professional · Build 2001</small>
       </div>
 
-      <div class="desktop-icons">
-        <button class="desktop-icon desktop-icon-portfolio" id="desktop-portfolio-icon" type="button" aria-label="Open DaKota.dev portfolio">
-          <span class="desktop-icon-image"><img src="favicon.svg?v=dl2" alt="" width="58" height="58" /></span>
+      <div class="desktop-icons" data-shortcut="portfolio">
+        <button class="desktop-icon desktop-icon-portfolio" id="desktop-portfolio-icon" type="button" aria-label="Open DaKota.dev portfolio" aria-describedby="portfolio-icon-hint">
+          <span class="desktop-icon-image"><img src="favicon.svg?v=dl2" alt="" width="58" height="58" draggable="false" /></span>
           <span class="desktop-icon-label">DaKota.dev</span>
         </button>
+        <p class="desktop-instruction" id="portfolio-icon-hint"><span class="desktop-mouse-instruction">Double-click</span><span class="desktop-touch-instruction">Tap</span> to open<br />Drag to move</p>
+      </div>
+      <div class="desktop-icons browser-shortcut" data-shortcut="browser">
+        <button class="desktop-icon" id="desktop-browser-icon" type="button" aria-label="Open Web Browser" aria-describedby="browser-icon-hint">
+          <span class="desktop-icon-image"><img src="assets/browser.svg" alt="" width="58" height="58" draggable="false" /></span>
+          <span class="desktop-icon-label">Web Browser</span>
+        </button>
+        <p class="desktop-instruction" id="browser-icon-hint">LinkedIn &amp; GitHub</p>
       </div>
 
-      <p class="desktop-instruction"><span class="desktop-mouse-instruction">Double-click</span><span class="desktop-touch-instruction">Tap</span> DaKota.dev to open the portfolio</p>
-
-      <aside class="start-menu" id="start-menu" aria-hidden="true">
+    </div>
+      <aside class="start-menu" id="start-menu" aria-hidden="true" inert>
         <div class="start-menu-user">
           <img src="favicon.svg?v=dl2" alt="" width="44" height="44" />
           <strong>DaKota LaFeber</strong>
         </div>
         <div class="start-menu-links">
           <button type="button" data-desktop-open><img src="favicon.svg?v=dl2" alt="" /><span><strong>DaKota.dev</strong><small>Open portfolio</small></span></button>
-          <a href="https://github.com/Slay3r00" target="_blank" rel="noreferrer"><span class="shortcut-glyph">GH</span><span><strong>GitHub</strong><small>Public repositories</small></span></a>
-          <a href="https://www.linkedin.com/in/dakota-lafeber2" target="_blank" rel="noreferrer"><span class="shortcut-glyph">in</span><span><strong>LinkedIn</strong><small>Professional profile</small></span></a>
+          <button type="button" data-browser-open="github"><span class="shortcut-glyph">GH</span><span><strong>GitHub</strong><small>Open in Web Browser</small></span></button>
+          <button type="button" data-browser-open="linkedin"><span class="shortcut-glyph">in</span><span><strong>LinkedIn</strong><small>Open in Web Browser</small></span></button>
         </div>
         <div class="start-menu-footer"><span>◉</span> Secure local session</div>
       </aside>
@@ -78,12 +85,12 @@
         <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark">DL</span><strong>start</strong></button>
         <div class="taskbar-divider" aria-hidden="true"></div>
         <button class="taskbar-app" id="taskbar-app" type="button" hidden><img src="favicon.svg?v=dl2" alt="" /><span>DaKota.dev — Portfolio</span></button>
+        <button class="taskbar-app" id="taskbar-browser" type="button" hidden><img src="assets/browser.svg" alt="" /><span>Web Browser</span></button>
         <div class="system-tray"><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
       </div>
-    </div>
 
-    <div class="portfolio-app is-closed" id="portfolio-app" aria-hidden="true">
-      <div class="portfolio-titlebar" id="portfolio-titlebar">
+    <div class="portfolio-app is-closed" id="portfolio-app" role="region" aria-label="Portfolio window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" id="portfolio-titlebar" tabindex="0" aria-label="Portfolio title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="favicon.svg?v=dl2" alt="" width="22" height="22" /><strong>DaKota.dev — Portfolio</strong></div>
         <div class="window-actions" aria-label="Window controls">
           <button type="button" data-window-action="minimize" aria-label="Minimize portfolio">_</button>
@@ -689,6 +696,52 @@
       </div>
     </div>
 
+    <section class="portfolio-app browser-app is-closed" id="browser-app" role="region" aria-label="Web Browser window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Browser title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/browser.svg" alt="" width="22" height="22" draggable="false" /><strong id="browser-window-title">Web Browser</strong></div>
+        <div class="window-actions" aria-label="Browser window controls">
+          <button type="button" data-window-action="minimize" aria-label="Minimize browser">_</button>
+          <button type="button" data-window-action="maximize" aria-label="Maximize browser">□</button>
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close browser">×</button>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <label for="browser-address">Address</label>
+        <input id="browser-address" type="url" readonly value="https://github.com/Slay3r00" />
+        <a id="browser-external" href="https://github.com/Slay3r00" target="_blank" rel="noopener noreferrer">View external ↗</a>
+      </div>
+      <div class="browser-tabs" role="tablist" aria-label="Profile pages">
+        <button id="browser-tab-github" role="tab" aria-selected="true" aria-controls="browser-page-github" type="button" data-browser-tab="github">GitHub</button>
+        <button id="browser-tab-linkedin" role="tab" aria-selected="false" aria-controls="browser-page-linkedin" tabindex="-1" type="button" data-browser-tab="linkedin">LinkedIn</button>
+      </div>
+      <div class="browser-pages">
+        <article class="profile-page github-page" id="browser-page-github" role="tabpanel" aria-labelledby="browser-tab-github" tabindex="0">
+          <div class="profile-service"><strong>GitHub</strong><span>Public profile preview</span></div>
+          <div class="github-profile-layout">
+            <aside class="github-profile-summary">
+              <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/168938028?v=4" alt="DaKota LaFeber" width="180" height="180" />
+              <h2>DaKota LaFeber</h2><p class="profile-handle">Slay3r00</p>
+              <p id="browser-github-bio">Digital forensics, cybersecurity, and open-source tools.</p>
+              <p id="browser-github-stats" class="profile-metadata">Public GitHub repositories</p>
+            </aside>
+            <section class="github-projects" aria-labelledby="browser-repos-title"><h3 id="browser-repos-title">Repositories</h3><p id="browser-github-state" class="profile-metadata" role="status">Loading GitHub profile…</p><div id="browser-github-repos" class="browser-repo-list"></div></section>
+          </div>
+        </article>
+        <article class="profile-page linkedin-page" id="browser-page-linkedin" role="tabpanel" aria-labelledby="browser-tab-linkedin" tabindex="0" hidden>
+          <div class="profile-service"><strong>Linked<span>in</span></strong><span>Professional profile preview</span></div>
+          <div class="linkedin-cover" aria-hidden="true"></div>
+          <div class="linkedin-profile-card">
+            <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/168938028?v=4" alt="DaKota LaFeber" width="110" height="110" />
+            <h2>DaKota LaFeber</h2><p>Chief Technology Officer at BBS Radio TV</p><p>Digital forensics · Cybersecurity · AI engineering</p><p class="profile-metadata">Houston, Texas</p>
+          </div>
+          <section class="linkedin-section"><h3>About</h3><p>I turn digital evidence and difficult engineering problems into tools people can trust. My work spans mobile forensics, security engineering, applied AI, and technical leadership.</p></section>
+          <section class="linkedin-section"><h3>Experience</h3><div id="browser-linkedin-experience"></div></section>
+          <section class="linkedin-section"><h3>Licenses &amp; certifications</h3><div id="browser-linkedin-credentials"></div></section>
+        </article>
+      </div>
+      <footer class="browser-status"><span id="browser-source-label">Profile preview</span><span>View external opens the full site in a new tab.</span></footer>
+    </section>
+
     <dialog class="credential-modal" id="credential-modal" aria-labelledby="modal-title">
       <button class="modal-close" type="button" aria-label="Close credential details">×</button>
       <div class="modal-code">CREDENTIAL / <span id="modal-code">ISC2-CC</span></div>
@@ -715,6 +768,7 @@
       </div>
     </dialog>
 
-    <script src="script.js?v=20260906" defer></script>
+    <script src="desktop.js?v=2001-3" defer></script>
+    <script src="script.js?v=20260906-desktop3" defer></script>
   </body>
 </html>
