@@ -26,9 +26,11 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260906" />
+    <link rel="stylesheet" href="refined.css?v=20260906" />
   </head>
   <body>
+    <a class="skip-link" href="#work">Skip to projects</a>
     <script>
       // Restore the saved theme before first paint so there is no dark-to-light flash.
       try {
@@ -62,7 +64,7 @@
       <div class="header-tools">
         <button class="theme-toggle magnetic" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
           <span class="theme-icon">◐</span>
-          <span class="theme-label">RAW</span>
+          <span class="theme-label">DARK</span>
         </button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
@@ -94,16 +96,17 @@
             <span class="live-dot"></span>
             <span>Houston, TX</span>
             <span class="slash">/</span>
-            <span>Available for meaningful work</span>
+            <span>Digital forensics · Security · AI</span>
           </div>
           <h1 id="hero-title" class="reveal">
             <span>DaKota</span>
             <span>LaFeber<em>.</em></span>
           </h1>
+          <p class="hero-statement reveal">Complex evidence.<br /><em>Clear thinking.</em></p>
           <div class="hero-bottom reveal">
             <p class="hero-intro">
-              I build <strong>trustworthy systems</strong> where digital forensics,
-              cybersecurity, and AI meet.
+              I turn digital evidence and difficult engineering problems into
+              <strong>tools people can trust.</strong>
             </p>
             <div class="hero-actions">
               <a class="button button-primary magnetic" href="#work">
@@ -124,7 +127,7 @@
         <div class="hero-meta reveal">
           <div class="hero-card tilt-card">
             <div class="hero-card-top">
-              <span>IDENTITY / VERIFIED</span>
+              <span>THE PERSON BEHIND THE WORK</span>
               <span class="status-led"></span>
             </div>
             <div class="avatar-wrap">
@@ -137,7 +140,7 @@
               <div class="avatar-target" aria-hidden="true"></div>
             </div>
             <div class="identity-lines">
-              <span>CHIEF TECHNICAL OFFICER</span>
+              <span>CHIEF TECHNOLOGY OFFICER</span>
               <strong>BBS RADIO TV</strong>
               <span>GITHUB / SLAY3R00</span>
             </div>
@@ -150,7 +153,7 @@
         </div>
 
         <a class="scroll-cue" href="#signal" aria-label="Scroll to introduction">
-          <span>SCROLL TO DECRYPT</span>
+          <span>EXPLORE THE PORTFOLIO</span>
           <i></i>
         </a>
       </section>
@@ -203,28 +206,22 @@
             <div class="forensic-window tilt-card">
               <div class="window-bar">
                 <span><i></i><i></i><i></i></span>
-                <b>VERITAS LAB / CASE_2049</b>
-                <em>LOCAL PROCESSING</em>
+                <b>suiteDFIR / WORKFLOW</b>
+                <em>INTERACTIVE OVERVIEW</em>
               </div>
               <div class="window-content">
-                <aside>
-                  <span class="active">▣ Overview</span>
-                  <span>◫ Extraction</span>
-                  <span>⌁ Timeline</span>
-                  <span>⌖ Geospatial</span>
-                  <span>▤ Artifacts</span>
+                <aside class="workflow-controls" role="group" aria-label="Explore the forensic workflow">
+                  <button type="button" class="active" data-stage="acquire" aria-pressed="true">01 Acquire</button>
+                  <button type="button" data-stage="parse" aria-pressed="false">02 Parse</button>
+                  <button type="button" data-stage="correlate" aria-pressed="false">03 Correlate</button>
+                  <button type="button" data-stage="report" aria-pressed="false">04 Report</button>
                 </aside>
-                <div class="case-map">
-                  <div class="map-lines"></div>
-                  <span class="map-node n1"></span>
-                  <span class="map-node n2"></span>
-                  <span class="map-node n3"></span>
-                  <span class="map-node n4"></span>
-                  <div class="case-readout">
-                    <span>ARTIFACTS INDEXED</span>
-                    <strong>12,408</strong>
-                    <i>CHAIN INTEGRITY / VALID</i>
-                  </div>
+                <div class="workflow-panel" aria-live="polite">
+                  <span class="workflow-label">01 / ACQUIRE</span>
+                  <div class="workflow-diagram" aria-hidden="true"><span>iOS</span><i>→</i><b>LOCAL CASE</b><i>←</i><span>Android</span></div>
+                  <h4 id="workflow-title">Start with the source.</h4>
+                  <p id="workflow-description">Bring mobile backups into a local case workspace. Keep the evidence and the analysis on your own machine.</p>
+                  <div class="workflow-footer"><span>ILLUSTRATIVE WORKFLOW</span><span>01—04</span></div>
                 </div>
               </div>
             </div>
@@ -265,7 +262,9 @@
           <p class="api-state"><span></span> <b id="api-status">CONNECTING TO GITHUB API</b></p>
         </div>
 
+        <label class="repo-search"><span>Find a project</span><input id="repo-search" type="search" placeholder="Search repositories, languages, or topics…" autocomplete="off" /></label>
         <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
+        <p class="repo-empty" id="repo-empty" hidden>No projects match. Try another search or choose All work.</p>
         <div class="repo-footer reveal">
           <span id="repo-count">09 PUBLIC REPOSITORIES</span>
           <a href="https://github.com/Slay3r00?tab=repositories" target="_blank" rel="noreferrer">
@@ -457,6 +456,12 @@
             <p>Click any credential to inspect the record.</p>
           </header>
 
+          <div class="credential-filters" role="group" aria-label="Filter credentials">
+            <button type="button" class="active" data-category="all" aria-pressed="true">All credentials <span>11</span></button>
+            <button type="button" data-category="security" aria-pressed="false">Security</button>
+            <button type="button" data-category="forensics" aria-pressed="false">Digital forensics</button>
+            <button type="button" data-category="cloud" aria-pressed="false">Cloud &amp; IT</button>
+          </div>
           <div class="credential-grid" id="credential-grid">
             <button class="credential-card featured reveal" type="button" data-credential="isc2">
               <span class="credential-year">JUN 2026—JUN 2029</span>
@@ -653,6 +658,6 @@
       </div>
     </dialog>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20260906" defer></script>
   </body>
 </html>

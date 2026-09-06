@@ -289,7 +289,15 @@ function setMenu(open) {
   mobileMenu.setAttribute("aria-hidden", String(!open));
   mobileMenu.classList.toggle("open", open);
   document.body.classList.toggle("menu-open", open);
+  mobileMenu.inert = !open;
 }
+mobileMenu.inert = true;
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
 menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
 mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
@@ -301,7 +309,7 @@ function applyTheme(light) {
   document.body.classList.toggle("light-mode", light);
   themeButton.setAttribute("aria-pressed", String(light));
   // The label names the theme currently showing.
-  themeButton.querySelector(".theme-label").textContent = light ? "LIGHT" : "RAW";
+  themeButton.querySelector(".theme-label").textContent = light ? "LIGHT" : "DARK";
   themeButton.querySelector(".theme-icon").textContent = light ? "◑" : "◐";
   themeColor?.setAttribute("content", light ? "#ece9df" : "#10100f");
 }
@@ -319,7 +327,7 @@ themeButton.addEventListener("click", () => {
   }
 });
 
-const finePointer = window.matchMedia("(pointer: fine)").matches;
+const finePointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
 if (finePointer) {
   const cursor = document.querySelector(".cursor");
   let pointerX = window.innerWidth / 2;
@@ -338,14 +346,7 @@ if (finePointer) {
     }
   });
 
-  function drawCursor() {
-    cursorX += (pointerX - cursorX) * 0.18;
-    cursorY += (pointerY - cursorY) * 0.18;
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
-    requestAnimationFrame(drawCursor);
-  }
-  drawCursor();
+  // The native cursor stays visible on every surface, including modal top layers.
 
   // Delegated so links rendered later (repo cards, activity rows) get the hover cursor too.
   document.addEventListener("mouseover", (event) => {
@@ -450,7 +451,22 @@ function renderRepos(repos) {
     .slice(0, 8)
     .forEach((repo, index) => repoGrid.append(makeRepoCard(repo, index)));
   document.getElementById("repo-count").textContent = `${String(repos.length).padStart(2, "0")} PUBLIC REPOSITORIES`;
+  filterRepos();
 }
+
+function filterRepos() {
+  const filter = document.querySelector(".repo-filter.active")?.dataset.filter || "all";
+  const query = document.getElementById("repo-search").value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".repo-card").forEach((card) => {
+    const match = (filter === "all" || card.dataset.type === filter) && card.textContent.toLowerCase().includes(query);
+    card.hidden = !match;
+    card.classList.toggle("hidden", !match);
+    if (match) visible++;
+  });
+  document.getElementById("repo-empty").hidden = visible > 0;
+}
+document.getElementById("repo-search").addEventListener("input", filterRepos);
 
 function setFeedState(sectionId, state, text) {
   const indicator = document.querySelector(`#${sectionId} .api-state`);
@@ -479,13 +495,15 @@ async function loadGitHub() {
 }
 
 document.querySelectorAll(".repo-filter").forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
   button.addEventListener("click", () => {
-    document.querySelectorAll(".repo-filter").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    const filter = button.dataset.filter;
-    document.querySelectorAll(".repo-card").forEach((card) => {
-      card.classList.toggle("hidden", filter !== "all" && card.dataset.type !== filter);
+    document.querySelectorAll(".repo-filter").forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+    filterRepos();
   });
 });
 
@@ -804,3 +822,49 @@ modal.addEventListener("click", (event) => {
   if (outside) closeCredential();
 });
 modal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+
+const workflowStages = {
+  acquire: { label: "01 / ACQUIRE", title: "Start with the source.", detail: "Bring mobile backups into a local case workspace. Keep the evidence and the analysis on your own machine.", nodes: ["iOS", "LOCAL CASE", "Android"] },
+  parse: { label: "02 / PARSE", title: "Make artifacts readable.", detail: "Use iLEAPP and aLEAPP parsers to turn mobile artifacts into structured records that can be examined and compared.", nodes: ["Backups", "PARSERS", "Records"] },
+  correlate: { label: "03 / CORRELATE", title: "Connect the evidence.", detail: "Examine timestamps and locations together to reconstruct sequences of events and build investigative context.", nodes: ["Timeline", "CONTEXT", "Location"] },
+  report: { label: "04 / REPORT", title: "Make the findings clear.", detail: "Bring the analysis into a coherent case workflow so evidence can be reviewed, explained, and communicated.", nodes: ["Artifacts", "FINDINGS", "Case"] },
+};
+document.querySelectorAll("[data-stage]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const stage = workflowStages[button.dataset.stage];
+    document.querySelectorAll("[data-stage]").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    document.querySelector(".workflow-label").textContent = stage.label;
+    document.getElementById("workflow-title").textContent = stage.title;
+    document.getElementById("workflow-description").textContent = stage.detail;
+    document.querySelectorAll(".workflow-diagram span, .workflow-diagram b").forEach((node, index) => { node.textContent = stage.nodes[index]; });
+  });
+});
+
+const credentialCategories = { isc2:"security", ecdfp:"forensics", "cisco-dns":"security", "cisco-ceh":"security", aws:"cloud", paloalto:"cloud", uscc:"security", ncl:"security", "cisco-ethical-hacker":"security", "google-cloud":"cloud", "cisco-it":"cloud" };
+document.querySelectorAll("[data-category]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-category]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll(".credential-card").forEach((card) => {
+      card.hidden = button.dataset.category !== "all" && credentialCategories[card.dataset.credential] !== button.dataset.category;
+      if (!card.hidden) card.classList.add("visible");
+    });
+  });
+});
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    document.querySelectorAll(".desktop-nav a").forEach((link) => {
+      if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-15% 0px -65% 0px" });
+document.querySelectorAll("main section[id]").forEach(section => navObserver.observe(section));

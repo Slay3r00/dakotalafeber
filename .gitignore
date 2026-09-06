@@ -10,3 +10,4 @@ Thumbs.db
 
 # Dependencies (none today, but keeps future installs out)
 node_modules/
+dist/
