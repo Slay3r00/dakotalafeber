@@ -57,9 +57,10 @@ body.desktop-mode {
 .desktop-brand strong { color:#ff7045; font-size:clamp(2rem,5vw,5.2rem); line-height:.8; }
 .desktop-brand small { grid-column:1/-1; justify-self:end; margin-top:12px; font-size:12px; letter-spacing:.08em; color:rgba(255,255,255,.76); }
 
-.desktop-icons { position:absolute; top:26px; left:18px; }
-.desktop-icon { width:92px; padding:8px 5px; display:flex; flex-direction:column; align-items:center; gap:7px; border:1px solid transparent; background:transparent; color:#fff; font:400 13px/1.2 Tahoma,Verdana,sans-serif; text-shadow:1px 1px 2px #00375c; border-radius:2px; }
+.desktop-icons { position:absolute; top:26px; left:18px; width:92px; }
+.desktop-icon { width:92px; padding:8px 5px; display:flex; flex-direction:column; align-items:center; gap:7px; border:1px solid transparent; background:transparent; color:#fff; font:400 13px/1.2 Tahoma,Verdana,sans-serif; text-shadow:1px 1px 2px #00375c; border-radius:2px; touch-action:none; }
 .desktop-icon:hover,.desktop-icon:focus-visible,.desktop-icon.selected { background:rgba(27,67,151,.42); border-color:rgba(190,220,255,.72); outline:none; }
+.desktop-icon.is-dragging { background:rgba(27,67,151,.5); border-color:rgba(220,238,255,.88); filter:brightness(1.08); cursor:grabbing; }
 .desktop-icon-image { width:62px; height:62px; display:grid; place-items:center; filter:drop-shadow(2px 3px 2px rgba(0,30,64,.45)); }
 .desktop-icon-image img { width:58px; height:58px; }
 .desktop-icon-label { padding:2px 4px; }
@@ -96,7 +97,7 @@ body.desktop-mode {
 .start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:11px; text-align:right; }
 .start-menu-footer span { color:#70ff6d; }
 
-.portfolio-app { position:fixed; z-index:10; inset:14px 14px 48px; display:flex; flex-direction:column; overflow:hidden; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; transform-origin:center bottom; transition:transform .22s ease,opacity .18s ease; }
+.portfolio-app { position:fixed; z-index:10; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100vh - 100px); display:flex; flex-direction:column; overflow:hidden; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; transform-origin:center bottom; transition:transform .22s ease,opacity .18s ease; }
 .portfolio-app.is-closed,.portfolio-app.is-minimized { opacity:0; pointer-events:none; transform:scale(.42) translateY(68vh); }
 .portfolio-titlebar { flex:0 0 34px; padding:3px 4px 3px 7px; display:flex; align-items:center; justify-content:space-between; color:#fff; background:linear-gradient(#4b91fb 0%,#1f62dc 18%,#1050c7 70%,#1745aa 100%); border-bottom:1px solid #063282; text-shadow:1px 1px #0b3385; font:12px Tahoma,Verdana,sans-serif; }
 .portfolio-titlebar { touch-action:none; }
@@ -113,7 +114,7 @@ body.desktop-mode {
 .portfolio-window-body .site-header { position:sticky; top:0; }
 .portfolio-app .scroll-progress { position:absolute; top:34px; left:0; }
 .portfolio-window-body .mobile-menu { top:36px; height:calc(100% - 36px); }
-.portfolio-app.maximized { inset:0 0 40px; border-width:0; border-radius:0; }
+.portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; border-width:0; border-radius:0; }
 .portfolio-app.maximized .portfolio-titlebar { flex-basis:36px; }
 .portfolio-app.maximized .scroll-progress { top:36px; }
 
@@ -124,8 +125,8 @@ body.desktop-mode {
   .desktop-instruction { top:126px; left:24px; width:180px; }
   .desktop-mouse-instruction { display:none; }
   .desktop-touch-instruction { display:inline; }
-  .portfolio-app { inset:5px 5px 45px; border-width:2px; }
-  .portfolio-app.maximized { inset:0 0 40px; }
+  .portfolio-app { inset:5px 5px 45px; width:auto; height:auto; border-width:2px; }
+  .portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; }
   .taskbar-app { min-width:0; flex:1; }
   .taskbar-app span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .system-tray { min-width:72px; padding:0 8px; }

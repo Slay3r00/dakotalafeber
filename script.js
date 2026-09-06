@@ -10,6 +10,7 @@ const taskbarApp = document.getElementById("taskbar-app");
 const startButton = document.getElementById("start-button");
 const startMenu = document.getElementById("start-menu");
 const portfolioTitlebar = document.getElementById("portfolio-titlebar");
+const portfolioIconContainer = portfolioIcon?.closest(".desktop-icons");
 
 if (portfolioApp) portfolioApp.inert = true;
 if (startMenu) startMenu.inert = true;
@@ -55,16 +56,26 @@ function togglePortfolioMaximize() {
     portfolioApp?.style.removeProperty("top");
     portfolioApp?.style.removeProperty("right");
     portfolioApp?.style.removeProperty("bottom");
+    portfolioApp?.style.removeProperty("width");
+    portfolioApp?.style.removeProperty("height");
   }
   portfolioApp?.classList.toggle("maximized", maximizing);
 }
 
-portfolioIcon?.addEventListener("click", () => portfolioIcon.classList.add("selected"));
+let iconDragged = false;
+portfolioIcon?.addEventListener("click", (event) => {
+  if (iconDragged) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  portfolioIcon.classList.add("selected");
+  if (window.matchMedia("(pointer: coarse)").matches) openPortfolio();
+});
 portfolioIcon?.addEventListener("dblclick", openPortfolio);
 portfolioIcon?.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") openPortfolio();
 });
-if (window.matchMedia("(pointer: coarse)").matches) portfolioIcon?.addEventListener("click", openPortfolio);
 document.querySelectorAll("[data-desktop-open]").forEach((button) => button.addEventListener("click", openPortfolio));
 startButton?.addEventListener("click", () => setStartMenu(!startMenu?.classList.contains("open")));
 taskbarApp?.addEventListener("click", () => portfolioApp?.classList.contains("is-minimized") ? openPortfolio() : minimizePortfolio());
@@ -98,19 +109,21 @@ let dragState = null;
 portfolioTitlebar?.addEventListener("pointerdown", (event) => {
   if (event.button !== 0 || event.target.closest("button") || portfolioApp?.classList.contains("maximized") || window.innerWidth < 800) return;
   const rect = portfolioApp.getBoundingClientRect();
-  dragState = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+  dragState = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, width: rect.width, height: rect.height };
   portfolioTitlebar.setPointerCapture(event.pointerId);
   portfolioApp.classList.add("is-dragging");
 });
 
 portfolioTitlebar?.addEventListener("pointermove", (event) => {
   if (!dragState) return;
-  const nextLeft = Math.max(0, Math.min(window.innerWidth - 260, dragState.left + event.clientX - dragState.x));
-  const nextTop = Math.max(0, Math.min(window.innerHeight - 100, dragState.top + event.clientY - dragState.y));
+  const nextLeft = Math.max(0, Math.min(window.innerWidth - dragState.width, dragState.left + event.clientX - dragState.x));
+  const nextTop = Math.max(0, Math.min(window.innerHeight - 40 - 34, dragState.top + event.clientY - dragState.y));
   portfolioApp.style.left = `${nextLeft}px`;
   portfolioApp.style.top = `${nextTop}px`;
-  portfolioApp.style.right = `${Math.max(0, window.innerWidth - portfolioApp.offsetWidth - nextLeft)}px`;
-  portfolioApp.style.bottom = `${Math.max(40, window.innerHeight - portfolioApp.offsetHeight - nextTop)}px`;
+  portfolioApp.style.width = `${dragState.width}px`;
+  portfolioApp.style.height = `${dragState.height}px`;
+  portfolioApp.style.right = "auto";
+  portfolioApp.style.bottom = "auto";
 });
 
 function endWindowDrag(event) {
@@ -121,6 +134,70 @@ function endWindowDrag(event) {
 }
 portfolioTitlebar?.addEventListener("pointerup", endWindowDrag);
 portfolioTitlebar?.addEventListener("pointercancel", endWindowDrag);
+
+const ICON_POSITION_KEY = "dakota-desktop-icon-position";
+let iconDragState = null;
+
+function clampIconPosition(x, y) {
+  const width = portfolioIconContainer?.offsetWidth || 92;
+  const height = portfolioIconContainer?.offsetHeight || 106;
+  return {
+    x: Math.max(4, Math.min(window.innerWidth - width - 4, x)),
+    y: Math.max(4, Math.min(window.innerHeight - 40 - height - 4, y)),
+  };
+}
+
+function placePortfolioIcon(x, y) {
+  if (!portfolioIconContainer) return;
+  const point = clampIconPosition(x, y);
+  portfolioIconContainer.style.left = `${point.x}px`;
+  portfolioIconContainer.style.top = `${point.y}px`;
+}
+
+try {
+  const savedIconPosition = JSON.parse(localStorage.getItem(ICON_POSITION_KEY));
+  if (Number.isFinite(savedIconPosition?.x) && Number.isFinite(savedIconPosition?.y)) {
+    placePortfolioIcon(savedIconPosition.x, savedIconPosition.y);
+  }
+} catch (error) {
+  // Keep the default desktop position when storage is unavailable or invalid.
+}
+
+portfolioIcon?.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  const rect = portfolioIconContainer.getBoundingClientRect();
+  iconDragged = false;
+  iconDragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top };
+  portfolioIcon.setPointerCapture(event.pointerId);
+});
+
+portfolioIcon?.addEventListener("pointermove", (event) => {
+  if (!iconDragState || iconDragState.pointerId !== event.pointerId) return;
+  const dx = event.clientX - iconDragState.startX;
+  const dy = event.clientY - iconDragState.startY;
+  if (!iconDragged && Math.hypot(dx, dy) < 5) return;
+  iconDragged = true;
+  portfolioIcon.classList.add("is-dragging");
+  placePortfolioIcon(iconDragState.left + dx, iconDragState.top + dy);
+});
+
+function endIconDrag(event) {
+  if (!iconDragState || iconDragState.pointerId !== event.pointerId) return;
+  if (portfolioIcon.hasPointerCapture(event.pointerId)) portfolioIcon.releasePointerCapture(event.pointerId);
+  iconDragState = null;
+  portfolioIcon.classList.remove("is-dragging");
+  if (iconDragged && portfolioIconContainer) {
+    const position = { x: portfolioIconContainer.offsetLeft, y: portfolioIconContainer.offsetTop };
+    try { localStorage.setItem(ICON_POSITION_KEY, JSON.stringify(position)); } catch (error) {}
+    window.setTimeout(() => { iconDragged = false; }, 250);
+  }
+}
+
+portfolioIcon?.addEventListener("pointerup", endIconDrag);
+portfolioIcon?.addEventListener("pointercancel", endIconDrag);
+window.addEventListener("resize", () => {
+  if (portfolioIconContainer) placePortfolioIcon(portfolioIconContainer.offsetLeft, portfolioIconContainer.offsetTop);
+});
 
 function updateDesktopClock() {
   const clock = document.getElementById("desktop-clock");
