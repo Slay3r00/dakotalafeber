@@ -10,7 +10,9 @@ a,button { cursor:pointer; }
 .site-header.fixed { background:rgba(12,14,18,.94); }
 .site-header.hidden { transform:none; }
 .wordmark-text { font-size:13px; line-height:1.3; letter-spacing:.08em; }
-.mark-box { color:#0c0e12; background:var(--orange); border-color:var(--orange); }
+.mark-box { width:44px; height:44px; padding:0; flex-shrink:0; background:transparent; border:0; }
+.mark-box img { width:100%; height:100%; transition:filter .25s,transform .25s; }
+.wordmark:hover .mark-box img { filter:drop-shadow(0 0 7px #ff704555); transform:rotate(-5deg); }
 .desktop-nav { gap:26px; }
 .desktop-nav a,.theme-label { font-size:13px; }
 .desktop-nav a[aria-current] { color:var(--orange); }
