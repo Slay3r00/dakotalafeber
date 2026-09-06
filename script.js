@@ -346,7 +346,7 @@ if (finePointer) {
     }
   });
 
-  // The native cursor stays visible on every surface, including modal top layers.
+  // CSS image cursors follow the pointer exactly, including inside dialog top layers.
 
   // Delegated so links rendered later (repo cards, activity rows) get the hover cursor too.
   document.addEventListener("mouseover", (event) => {
