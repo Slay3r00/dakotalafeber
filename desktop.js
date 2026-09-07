@@ -6,6 +6,7 @@
   const startButton = $('#start-button');
   const apps = [];
   let activeApp = null;
+  let focusSequence = 0;
 
   function desktopSize() {
     return { width: document.documentElement.clientWidth, height: Math.max(0, window.innerHeight - $('.desktop-taskbar').offsetHeight) };
@@ -85,9 +86,10 @@
 
   function focusApp(app) {
     activeApp = app;
-    apps.forEach(item => {
+    if (app) app.lastFocused = ++focusSequence;
+    [...apps].sort((a, b) => a.lastFocused - b.lastFocused).forEach((item, index) => {
       const active = item === app;
-      item.element.style.zIndex = active ? '22' : '20';
+      item.element.style.zIndex = String(20 + index);
       item.element.classList.toggle('active-window', active);
       item.task.classList.toggle('active', active);
       item.task.setAttribute('aria-pressed', String(active));
@@ -97,7 +99,7 @@
   function registerApp(id, taskId, launcherId) {
     const element = document.getElementById(id);
     const titlebar = $('.portfolio-titlebar', element);
-    const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, maximized: false, open: false, minimized: false };
+    const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, maximized: false, open: false, minimized: false, lastFocused: 0 };
     apps.push(app);
 
     app.fit = () => {
@@ -117,6 +119,7 @@
       focusApp(app);
       setStart(false);
       titlebar.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('desktop:opened', { detail: { app: id } }));
     };
     app.hide = (close = false) => {
       app.open = !close;
@@ -126,14 +129,14 @@
       element.inert = true;
       element.setAttribute('aria-hidden', 'true');
       app.task.hidden = close;
-      if (activeApp === app) focusApp(apps.find(item => item !== app && item.open && !item.minimized) || null);
+      if (activeApp === app) focusApp(apps.filter(item => item !== app && item.open && !item.minimized).sort((a, b) => b.lastFocused - a.lastFocused)[0] || null);
       (close ? app.launcher : app.task).focus({ preventScroll: true });
     };
     app.maximize = () => {
       app.maximized = !app.maximized;
       element.classList.toggle('maximized', app.maximized);
       const button = $('[data-window-action="maximize"]', element);
-      button.setAttribute('aria-label', `${app.maximized ? 'Restore' : 'Maximize'} ${id === 'browser-app' ? 'browser' : 'portfolio'}`);
+      button.setAttribute('aria-label', `${app.maximized ? 'Restore' : 'Maximize'} ${id.replace('-app', '')}`);
       button.textContent = app.maximized ? '❐' : '□';
       app.fit();
     };
@@ -166,6 +169,7 @@
 
   const portfolio = registerApp('portfolio-app', 'taskbar-app', 'desktop-portfolio-icon');
   const browser = registerApp('browser-app', 'taskbar-browser', 'desktop-browser-icon');
+  const terminal = registerApp('terminal-app', 'taskbar-terminal', 'desktop-terminal-icon');
   let firstPortfolioOpen = true;
   function openPortfolio() {
     portfolio.show();
@@ -179,7 +183,7 @@
 
   all('[data-shortcut]').forEach(container => {
     const icon = $('.desktop-icon', container);
-    const key = container.dataset.shortcut === 'portfolio' ? 'dakota-desktop-icon-position' : 'dakota-browser-icon-position';
+    const key = container.dataset.shortcut === 'portfolio' ? 'dakota-desktop-icon-position' : `dakota-${container.dataset.shortcut}-icon-position`;
     function place(left, top) {
       const rect = boundedRect({ left, top, width: container.offsetWidth, height: container.offsetHeight });
       container.style.left = `${rect.left}px`;
@@ -193,7 +197,8 @@
       if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) place(position.x, position.y);
     } catch {}
     place(container.offsetLeft, container.offsetTop);
-    const launch = () => container.dataset.shortcut === 'portfolio' ? openPortfolio() : openBrowser();
+    const launchers = { portfolio: openPortfolio, browser: () => openBrowser(), terminal: () => terminal.show() };
+    const launch = () => launchers[container.dataset.shortcut]?.();
     makeDraggable(icon, () => {
       all('.desktop-icon').forEach(item => item.classList.toggle('selected', item === icon));
       return { left: container.offsetLeft, top: container.offsetTop };
@@ -224,6 +229,19 @@
     if (event.key === 'Escape' && !start.inert) { setStart(false); startButton.focus(); }
   });
   all('[data-desktop-open]').forEach(button => button.addEventListener('click', openPortfolio));
+  all('[data-terminal-open]').forEach(button => button.addEventListener('click', () => terminal.show()));
+  document.addEventListener('desktop:terminal-exit', () => terminal.hide(true));
+  document.addEventListener('desktop:launch', event => {
+    const target = event.detail?.target;
+    if (['github', 'linkedin'].includes(target)) openBrowser(target);
+    else if (target === 'browser') openBrowser();
+    else if (target === 'portfolio') openPortfolio();
+    else if (['work', 'expertise', 'experience', 'credentials', 'activity', 'contact'].includes(target)) {
+      openPortfolio();
+      history.replaceState(null, '', `#${target}`);
+      document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  });
   $('.skip-link').addEventListener('click', openPortfolio);
   function updateClock() { $('#desktop-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()); }
   updateClock();
