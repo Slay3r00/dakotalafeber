@@ -170,6 +170,7 @@
   const portfolio = registerApp('portfolio-app', 'taskbar-app', 'desktop-portfolio-icon');
   const browser = registerApp('browser-app', 'taskbar-browser', 'desktop-browser-icon');
   const terminal = registerApp('terminal-app', 'taskbar-terminal', 'desktop-terminal-icon');
+  const games = Object.fromEntries(['mahjongg', 'solitaire', 'mines'].map(name => [name, registerApp(`${name}-app`, `taskbar-${name}`, `desktop-${name}-icon`)]));
   let firstPortfolioOpen = true;
   function openPortfolio() {
     portfolio.show();
@@ -181,23 +182,29 @@
     }
   }
 
-  all('[data-shortcut]').forEach(container => {
+  all('[data-shortcut]').forEach((container, shortcutIndex) => {
     const icon = $('.desktop-icon', container);
     const key = container.dataset.shortcut === 'portfolio' ? 'dakota-desktop-icon-position' : `dakota-${container.dataset.shortcut}-icon-position`;
+    let placedByVisitor = false;
+    function defaultPosition() {
+      const rows = Math.max(1, Math.min(3, Math.floor((desktopSize().height - 26) / 156)));
+      place(18 + Math.floor(shortcutIndex / rows) * 132, 26 + (shortcutIndex % rows) * 156);
+    }
     function place(left, top) {
       const rect = boundedRect({ left, top, width: container.offsetWidth, height: container.offsetHeight });
       container.style.left = `${rect.left}px`;
       container.style.top = `${rect.top}px`;
     }
     function save() {
+      placedByVisitor = true;
       try { localStorage.setItem(key, JSON.stringify({ x: container.offsetLeft, y: container.offsetTop })); } catch {}
     }
     try {
       const position = JSON.parse(localStorage.getItem(key));
-      if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) place(position.x, position.y);
+      if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) { place(position.x, position.y); placedByVisitor = true; }
     } catch {}
-    place(container.offsetLeft, container.offsetTop);
-    const launchers = { portfolio: openPortfolio, browser: () => openBrowser(), terminal: () => terminal.show() };
+    if (!placedByVisitor) defaultPosition();
+    const launchers = { portfolio: openPortfolio, browser: () => openBrowser(), terminal: () => terminal.show(), ...Object.fromEntries(Object.entries(games).map(([name, app]) => [name, () => app.show()])) };
     const launch = () => launchers[container.dataset.shortcut]?.();
     makeDraggable(icon, () => {
       all('.desktop-icon').forEach(item => item.classList.toggle('selected', item === icon));
@@ -216,7 +223,7 @@
       place(container.offsetLeft + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), container.offsetTop + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0));
       save();
     });
-    window.addEventListener('resize', () => place(container.offsetLeft, container.offsetTop));
+    window.addEventListener('resize', () => placedByVisitor ? place(container.offsetLeft, container.offsetTop) : defaultPosition());
   });
   window.addEventListener('resize', () => apps.forEach(app => { if (app.rect) app.fit(); }));
 
@@ -230,6 +237,7 @@
   });
   all('[data-desktop-open]').forEach(button => button.addEventListener('click', openPortfolio));
   all('[data-terminal-open]').forEach(button => button.addEventListener('click', () => terminal.show()));
+  all('[data-game-open]').forEach(button => button.addEventListener('click', () => games[button.dataset.gameOpen]?.show()));
   document.addEventListener('desktop:terminal-exit', () => terminal.hide(true));
   document.addEventListener('desktop:launch', event => {
     const target = event.detail?.target;
