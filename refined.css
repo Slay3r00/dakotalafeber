@@ -17,7 +17,7 @@ a,button { cursor:pointer; }
 .desktop-nav a,.theme-label { font-size:13px; }
 .desktop-nav a[aria-current] { color:var(--orange); }
 .hero { min-height:850px; min-height:min(940px,100svh); padding:150px 7vw 85px; grid-template-columns:1.4fr .7fr; align-items:center; gap:7vw; overflow:hidden; background:var(--ink); }
-.hero-art { inset:0; opacity:.16; background-image:linear-gradient(90deg,#0c0e12 5%,transparent 100%),url('assets/forensic-map.png'); background-position:center; background-size:cover; }
+.hero-art { inset:0; opacity:.16; background-image:linear-gradient(90deg,#0c0e12 5%,transparent 100%),url('assets/forensic-map.webp'); background-position:center; background-size:cover; }
 .hero-grid { opacity:.22; mask-image:linear-gradient(to bottom,black,transparent); }
 .hero-copy { padding:0; }
 .hero-kicker { font-size:12px; gap:10px; flex-wrap:wrap; letter-spacing:.03em; color:#bec4cd; }

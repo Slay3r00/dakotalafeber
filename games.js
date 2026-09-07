@@ -4,10 +4,21 @@ const $ = (selector, root = document) => root.querySelector(selector);
 function redraw(board, html) {
   const focused = board.contains(document.activeElement) ? document.activeElement.id : null;
   board.innerHTML = html;
+  applyVars(board);
   if (focused) {
     const replacement = document.getElementById(focused);
     (replacement && !replacement.disabled ? replacement : $('button:not(:disabled)', board))?.focus({ preventScroll: true });
   }
+}
+// Layout values travel as data-vars and are applied through the CSSOM, which keeps
+// inline style attributes out of the markup so the page's Content Security Policy can stay strict.
+function applyVars(root) {
+  root.querySelectorAll('[data-vars]').forEach(element => {
+    for (const pair of element.dataset.vars.split(';')) {
+      const [name, value] = pair.split(':');
+      if (name && value) element.style.setProperty(name.trim(), value.trim());
+    }
+  });
 }
 const control = (action, label) => `<button type="button" class="game-action" data-action="${action}">${label}</button>`;
 
@@ -64,7 +75,7 @@ function mountMahjong(root) {
     const pairs = game.pairs();
     redraw(board, game.tiles.filter(tile => !tile.removed).map(tile => {
       const face = faceInfo(tile.face), free = game.free(tile.id);
-      return `<button type="button" id="mahjong-${tile.id}" data-tile="${tile.id}" class="mahjong-tile ${free ? 'free' : 'blocked'} ${tile.id === selected ? 'selected' : ''} ${hint.includes(tile.id) ? 'hinted' : ''}" style="--tile-x:${tile.x};--tile-y:${tile.y};--tile-z:${tile.z}" data-suit="${face.suit}" aria-label="${face.rank} ${face.suit}, layer ${tile.z + 1}${free ? ', free' : ', blocked'}" aria-pressed="${tile.id === selected}" ${free ? '' : 'disabled'}><span>${face.rank}</span><strong>${face.symbol}</strong></button>`;
+      return `<button type="button" id="mahjong-${tile.id}" data-tile="${tile.id}" class="mahjong-tile ${free ? 'free' : 'blocked'} ${tile.id === selected ? 'selected' : ''} ${hint.includes(tile.id) ? 'hinted' : ''}" data-vars="--tile-x:${tile.x};--tile-y:${tile.y};--tile-z:${tile.z}" data-suit="${face.suit}" aria-label="${face.rank} ${face.suit}, layer ${tile.z + 1}${free ? ', free' : ', blocked'}" aria-pressed="${tile.id === selected}" ${free ? '' : 'disabled'}><span>${face.rank}</span><strong>${face.symbol}</strong></button>`;
     }).join(''));
     $('#mahjong-tally', root).textContent = `${game.remaining} tiles · ${pairs.length} pairs available`;
     $('[data-action="undo"]', root).disabled = !game.history.length;
@@ -99,7 +110,7 @@ function parseDest(key) { const [kind, index] = key.split('-'); return { kind: k
 const cardLabel = card => `${rankName(card.rank)} of ${suitName(card.suit)}`;
 function cardMarkup(card, source, selected, position = 0) {
   const key = sourceKey(source), label = card.up ? cardLabel(card) : 'Face-down card';
-  return `<button type="button" id="sol-card-${key}" class="playing-card ${card.up ? 'face-up' : 'card-back'} ${card.suit % 2 ? 'red-card' : ''} ${selected ? 'selected-card' : ''}" data-source="${key}" style="--card-position:${position}" draggable="${card.up}" aria-label="${label}${source.kind === 'tableau' ? `, column ${source.index + 1}` : `, ${source.kind}`}" aria-pressed="${selected}" ${card.up ? '' : 'disabled'}>${card.up ? `<span class="card-corner">${rankName(card.rank)}<i>${SUITS[card.suit]}</i></span><span class="card-suit">${SUITS[card.suit]}</span><span class="card-corner card-corner-bottom">${rankName(card.rank)}<i>${SUITS[card.suit]}</i></span>` : ''}</button>`;
+  return `<button type="button" id="sol-card-${key}" class="playing-card ${card.up ? 'face-up' : 'card-back'} ${card.suit % 2 ? 'red-card' : ''} ${selected ? 'selected-card' : ''}" data-source="${key}" data-vars="--card-position:${position}" draggable="${card.up}" aria-label="${label}${source.kind === 'tableau' ? `, column ${source.index + 1}` : `, ${source.kind}`}" aria-pressed="${selected}" ${card.up ? '' : 'disabled'}>${card.up ? `<span class="card-corner">${rankName(card.rank)}<i>${SUITS[card.suit]}</i></span><span class="card-suit">${SUITS[card.suit]}</span><span class="card-corner card-corner-bottom">${rankName(card.rank)}<i>${SUITS[card.suit]}</i></span>` : ''}</button>`;
 }
 function mountSolitaire(root) {
   root.innerHTML = `<div class="game-toolbar">${control('new', 'New deal')}${control('undo', 'Undo')}${control('hint', 'Hint')}${control('foundation', 'To foundation')}${control('finish', 'Auto finish')}<span class="game-tally" id="solitaire-tally"></span></div><p class="game-message" id="solitaire-message" role="status"></p><div class="solitaire-scroll"><div class="solitaire-table" id="solitaire-table" role="group" aria-label="Klondike solitaire table"></div></div><p class="game-help">Draw one card from the stock. Build columns downward in alternating colors; only Kings fill empty columns. Build each foundation from Ace to King by suit. Tap a card, then its destination—or drag it. Double-click a top card to send it to a foundation.</p>`;
@@ -109,7 +120,7 @@ function mountSolitaire(root) {
     const chosen = source => Boolean(selected && selected.kind === source.kind && selected.index === source.index && (source.kind !== 'tableau' || source.card >= selected.card));
     const waste = game.waste.at(-1);
     const top = `<div class="solitaire-top"><div class="sol-slot"><button type="button" id="sol-stock" class="playing-card stock-card ${game.stock.length ? 'card-back' : 'empty-card'}" data-action="draw" aria-label="${game.stock.length ? `Draw a card, ${game.stock.length} remaining` : 'Recycle waste into stock'}" ${game.stock.length || game.waste.length ? '' : 'disabled'}>${game.stock.length ? '' : '↻'}</button><span class="sol-pile-label">Stock ${game.stock.length}</span></div><div class="sol-slot">${waste ? cardMarkup(waste, { kind: 'waste' }, chosen({ kind: 'waste' })) : '<div class="sol-empty" aria-hidden="true"></div>'}<span class="sol-pile-label">Waste</span></div><div class="sol-spacer"></div>${game.foundations.map((pile, index) => `<div class="sol-slot" data-dest="f-${index}"><button type="button" class="playing-card ${pile.length ? 'face-up' : 'empty-card'} ${index % 2 ? 'red-card' : ''} ${selected?.kind === 'foundation' && selected.index === index ? 'selected-card' : ''} ${hintDestination?.kind === 'foundation' && hintDestination.index === index ? 'hint-dest' : ''}" id="sol-foundation-${index}" data-foundation="${index}" aria-label="${suitName(index)} foundation, ${pile.length ? rankName(pile.length) : 'empty'}">${pile.length ? `<span class="card-corner">${rankName(pile.length)}<i>${SUITS[index]}</i></span>` : ''}<span class="card-suit">${SUITS[index]}</span></button><span class="sol-pile-label">${SUITS[index]}</span></div>`).join('')}</div>`;
-    const columns = `<div class="solitaire-columns">${game.tableau.map((pile, index) => `<div class="sol-column ${hintDestination?.kind === 'tableau' && hintDestination.index === index ? 'hint-dest' : ''}" data-dest="t-${index}" style="--pile-length:${Math.max(1, pile.length)}"><button type="button" id="sol-empty-${index}" class="sol-empty" data-empty="${index}" aria-label="Move selected cards to column ${index + 1}" ${pile.length ? 'tabindex="-1" aria-hidden="true"' : ''}></button>${pile.map((card, position) => cardMarkup(card, { kind: 'tableau', index, card: position }, chosen({ kind: 'tableau', index, card: position }), position)).join('')}</div>`).join('')}</div>`;
+    const columns = `<div class="solitaire-columns">${game.tableau.map((pile, index) => `<div class="sol-column ${hintDestination?.kind === 'tableau' && hintDestination.index === index ? 'hint-dest' : ''}" data-dest="t-${index}" data-vars="--pile-length:${Math.max(1, pile.length)}"><button type="button" id="sol-empty-${index}" class="sol-empty" data-empty="${index}" aria-label="Move selected cards to column ${index + 1}" ${pile.length ? 'tabindex="-1" aria-hidden="true"' : ''}></button>${pile.map((card, position) => cardMarkup(card, { kind: 'tableau', index, card: position }, chosen({ kind: 'tableau', index, card: position }), position)).join('')}</div>`).join('')}</div>`;
     redraw(board, top + columns);
     $('#solitaire-tally', root).textContent = `Score ${game.score} · ${game.moves} moves`;
     $('[data-action="undo"]', root).disabled = !game.history.length;

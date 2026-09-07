@@ -244,6 +244,7 @@
     if (['github', 'linkedin'].includes(target)) openBrowser(target);
     else if (target === 'browser') openBrowser();
     else if (target === 'portfolio') openPortfolio();
+    else if (games[target]) games[target].show();
     else if (['work', 'expertise', 'experience', 'credentials', 'activity', 'contact'].includes(target)) {
       openPortfolio();
       history.replaceState(null, '', `#${target}`);
@@ -251,6 +252,16 @@
     }
   });
   $('.skip-link').addEventListener('click', openPortfolio);
+  // A direct link to a section, such as one from a resume, opens the portfolio right away.
+  // While the window is already open, in-page navigation keeps its normal smooth scrolling.
+  function openHashTarget() {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target || !portfolio.element.contains(target) || (portfolio.open && !portfolio.minimized)) return;
+    openPortfolio();
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  openHashTarget();
+  window.addEventListener('hashchange', openHashTarget);
   function updateClock() { $('#desktop-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()); }
   updateClock();
   setInterval(updateClock, 30000);

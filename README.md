@@ -27,4 +27,4 @@ Set the Pages source to the repository root on the default branch, then configur
 - Main content: `index.html`
 - Visual system: `styles.css`
 - GitHub data and interactions: `script.js`
-- Generated hero artwork: `assets/forensic-map.png`
+- Generated hero artwork: `assets/forensic-map.webp` (hero background) and `assets/forensic-map-og.jpg` (1200×630 social preview)

@@ -1,0 +1,350 @@
+/* Desktop controls are isolated from the portfolio and its GitHub feed. */
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const start = $('#start-menu');
+  const startButton = $('#start-button');
+  const apps = [];
+  let activeApp = null;
+  let focusSequence = 0;
+
+  function desktopSize() {
+    return { width: document.documentElement.clientWidth, height: Math.max(0, window.innerHeight - $('.desktop-taskbar').offsetHeight) };
+  }
+
+  function boundedRect(rect) {
+    const desktop = desktopSize();
+    const width = Math.min(rect.width, desktop.width);
+    const height = Math.min(rect.height, desktop.height);
+    return { width, height, left: Math.max(0, Math.min(desktop.width - width, rect.left)), top: Math.max(0, Math.min(desktop.height - height, rect.top)) };
+  }
+
+  function writeRect(element, rect) {
+    Object.assign(element.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, right: 'auto', bottom: 'auto' });
+  }
+
+  function setStart(open) {
+    start.classList.toggle('open', open);
+    start.inert = !open;
+    start.setAttribute('aria-hidden', String(!open));
+    startButton.setAttribute('aria-expanded', String(open));
+  }
+
+  // Pointer capture keeps a drag continuous, including when crossing window content.
+  // Cancel and lost-capture share cleanup so an interrupted gesture never stays active.
+  function makeDraggable(handle, begin, move, finish) {
+    let gesture = null;
+    let suppressUntil = 0;
+    function end(event) {
+      if (!gesture || (event.pointerId != null && event.pointerId !== gesture.id)) return;
+      const completed = gesture;
+      gesture = null;
+      handle.classList.remove('is-dragging');
+      document.body.classList.remove('desktop-dragging');
+      if (handle.hasPointerCapture(completed.id)) handle.releasePointerCapture(completed.id);
+      if (completed.moved) {
+        suppressUntil = performance.now() + 450;
+        finish?.(completed.data);
+      }
+    }
+    handle.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.isPrimary === false || gesture || event.target.closest('.window-actions')) return;
+      const data = begin(event);
+      if (!data) return;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, data, moved: false };
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (!gesture.moved && Math.hypot(dx, dy) < 6) return;
+      event.preventDefault();
+      gesture.moved = true;
+      handle.classList.add('is-dragging');
+      document.body.classList.add('desktop-dragging');
+      move(gesture.data, dx, dy, event);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => handle.addEventListener(type, end));
+    window.addEventListener('blur', end);
+    window.addEventListener('resize', end);
+    handle.addEventListener('dragstart', event => event.preventDefault());
+    handle.addEventListener('click', event => {
+      if (event.detail !== 0 && performance.now() < suppressUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    handle.addEventListener('dblclick', event => {
+      if (performance.now() < suppressUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    return () => performance.now() < suppressUntil;
+  }
+
+  function focusApp(app) {
+    activeApp = app;
+    if (app) app.lastFocused = ++focusSequence;
+    [...apps].sort((a, b) => a.lastFocused - b.lastFocused).forEach((item, index) => {
+      const active = item === app;
+      item.element.style.zIndex = String(20 + index);
+      item.element.classList.toggle('active-window', active);
+      item.task.classList.toggle('active', active);
+      item.task.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function registerApp(id, taskId, launcherId) {
+    const element = document.getElementById(id);
+    const titlebar = $('.portfolio-titlebar', element);
+    const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, maximized: false, open: false, minimized: false, lastFocused: 0 };
+    apps.push(app);
+
+    app.fit = () => {
+      if (!app.rect) app.rect = boundedRect(element.getBoundingClientRect());
+      const desktop = desktopSize();
+      app.rect = boundedRect(app.rect);
+      writeRect(element, app.maximized ? { left: 0, top: 0, ...desktop } : app.rect);
+    };
+    app.show = () => {
+      app.open = true;
+      app.minimized = false;
+      element.classList.remove('is-closed', 'is-minimized');
+      element.inert = false;
+      element.setAttribute('aria-hidden', 'false');
+      app.task.hidden = false;
+      app.fit();
+      focusApp(app);
+      setStart(false);
+      titlebar.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('desktop:opened', { detail: { app: id } }));
+    };
+    app.hide = (close = false) => {
+      app.open = !close;
+      app.minimized = !close;
+      element.classList.toggle('is-closed', close);
+      element.classList.toggle('is-minimized', !close);
+      element.inert = true;
+      element.setAttribute('aria-hidden', 'true');
+      app.task.hidden = close;
+      if (activeApp === app) focusApp(apps.filter(item => item !== app && item.open && !item.minimized).sort((a, b) => b.lastFocused - a.lastFocused)[0] || null);
+      (close ? app.launcher : app.task).focus({ preventScroll: true });
+    };
+    app.maximize = () => {
+      app.maximized = !app.maximized;
+      element.classList.toggle('maximized', app.maximized);
+      const button = $('[data-window-action="maximize"]', element);
+      button.setAttribute('aria-label', `${app.maximized ? 'Restore' : 'Maximize'} ${id.replace('-app', '')}`);
+      button.textContent = app.maximized ? '❐' : '□';
+      app.fit();
+    };
+    element.addEventListener('pointerdown', () => { focusApp(app); setStart(false); });
+    element.addEventListener('focusin', () => focusApp(app));
+    app.task.addEventListener('click', () => app === activeApp && !app.minimized ? app.hide() : app.show());
+    all('[data-window-action]', element).forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.windowAction;
+      if (action === 'minimize') app.hide();
+      if (action === 'close') app.hide(true);
+      if (action === 'maximize') app.maximize();
+    }));
+    makeDraggable(titlebar, () => {
+      if (app.maximized) return null;
+      return { ...app.rect };
+    }, (rect, dx, dy) => {
+      app.rect = boundedRect({ ...rect, left: rect.left + dx, top: rect.top + dy });
+      writeRect(element, app.rect);
+    });
+    titlebar.addEventListener('dblclick', event => { if (!event.target.closest('button')) app.maximize(); });
+    titlebar.addEventListener('keydown', event => {
+      if (event.target !== titlebar || app.maximized || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 1 : 10;
+      app.rect = boundedRect({ ...app.rect, left: app.rect.left + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), top: app.rect.top + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0) });
+      writeRect(element, app.rect);
+    });
+    return app;
+  }
+
+  const portfolio = registerApp('portfolio-app', 'taskbar-app', 'desktop-portfolio-icon');
+  const browser = registerApp('browser-app', 'taskbar-browser', 'desktop-browser-icon');
+  const terminal = registerApp('terminal-app', 'taskbar-terminal', 'desktop-terminal-icon');
+  const games = Object.fromEntries(['mahjongg', 'solitaire', 'mines'].map(name => [name, registerApp(`${name}-app`, `taskbar-${name}`, `desktop-${name}-icon`)]));
+  let firstPortfolioOpen = true;
+  function openPortfolio() {
+    portfolio.show();
+    if (firstPortfolioOpen) {
+      firstPortfolioOpen = false;
+      // A bookmarked section is honored only after the visitor opens the app.
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && portfolio.element.contains(target)) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+
+  all('[data-shortcut]').forEach((container, shortcutIndex) => {
+    const icon = $('.desktop-icon', container);
+    const key = container.dataset.shortcut === 'portfolio' ? 'dakota-desktop-icon-position' : `dakota-${container.dataset.shortcut}-icon-position`;
+    let placedByVisitor = false;
+    function defaultPosition() {
+      const rows = Math.max(1, Math.min(3, Math.floor((desktopSize().height - 26) / 156)));
+      place(18 + Math.floor(shortcutIndex / rows) * 132, 26 + (shortcutIndex % rows) * 156);
+    }
+    function place(left, top) {
+      const rect = boundedRect({ left, top, width: container.offsetWidth, height: container.offsetHeight });
+      container.style.left = `${rect.left}px`;
+      container.style.top = `${rect.top}px`;
+    }
+    function save() {
+      placedByVisitor = true;
+      try { localStorage.setItem(key, JSON.stringify({ x: container.offsetLeft, y: container.offsetTop })); } catch {}
+    }
+    try {
+      const position = JSON.parse(localStorage.getItem(key));
+      if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) { place(position.x, position.y); placedByVisitor = true; }
+    } catch {}
+    if (!placedByVisitor) defaultPosition();
+    const launchers = { portfolio: openPortfolio, browser: () => openBrowser(), terminal: () => terminal.show(), ...Object.fromEntries(Object.entries(games).map(([name, app]) => [name, () => app.show()])) };
+    const launch = () => launchers[container.dataset.shortcut]?.();
+    makeDraggable(icon, () => {
+      all('.desktop-icon').forEach(item => item.classList.toggle('selected', item === icon));
+      return { left: container.offsetLeft, top: container.offsetTop };
+    }, (origin, dx, dy) => place(origin.left + dx, origin.top + dy), save);
+    icon.addEventListener('click', event => {
+      icon.classList.add('selected');
+      // Native keyboard activation has detail 0; touch/pen use one tap.
+      if (event.detail === 0 || event.pointerType === 'touch' || event.pointerType === 'pen' || matchMedia('(pointer: coarse)').matches) launch();
+    });
+    icon.addEventListener('dblclick', launch);
+    icon.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 1 : 10;
+      place(container.offsetLeft + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), container.offsetTop + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0));
+      save();
+    });
+    window.addEventListener('resize', () => placedByVisitor ? place(container.offsetLeft, container.offsetTop) : defaultPosition());
+  });
+  window.addEventListener('resize', () => apps.forEach(app => { if (app.rect) app.fit(); }));
+
+  startButton.addEventListener('click', () => setStart(start.inert));
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.start-menu, .start-button')) setStart(false);
+    if (!event.target.closest('.desktop-icon, .portfolio-app, .desktop-taskbar, .start-menu')) all('.desktop-icon').forEach(icon => icon.classList.remove('selected'));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !start.inert) { setStart(false); startButton.focus(); }
+  });
+  all('[data-desktop-open]').forEach(button => button.addEventListener('click', openPortfolio));
+  all('[data-terminal-open]').forEach(button => button.addEventListener('click', () => terminal.show()));
+  all('[data-game-open]').forEach(button => button.addEventListener('click', () => games[button.dataset.gameOpen]?.show()));
+  document.addEventListener('desktop:terminal-exit', () => terminal.hide(true));
+  document.addEventListener('desktop:launch', event => {
+    const target = event.detail?.target;
+    if (['github', 'linkedin'].includes(target)) openBrowser(target);
+    else if (target === 'browser') openBrowser();
+    else if (target === 'portfolio') openPortfolio();
+    else if (games[target]) games[target].show();
+    else if (['work', 'expertise', 'experience', 'credentials', 'activity', 'contact'].includes(target)) {
+      openPortfolio();
+      history.replaceState(null, '', `#${target}`);
+      document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  });
+  $('.skip-link').addEventListener('click', openPortfolio);
+  // A direct link to a section, such as one from a resume, opens the portfolio right away.
+  // While the window is already open, in-page navigation keeps its normal smooth scrolling.
+  function openHashTarget() {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target || !portfolio.element.contains(target) || (portfolio.open && !portfolio.minimized)) return;
+    openPortfolio();
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  openHashTarget();
+  window.addEventListener('hashchange', openHashTarget);
+  function updateClock() { $('#desktop-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()); }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  const destinations = { github: 'https://github.com/Slay3r00', linkedin: 'https://www.linkedin.com/in/dakota-lafeber2' };
+  let selectedProfile = 'github';
+  let githubLive = false;
+  function selectProfile(profile) {
+    selectedProfile = destinations[profile] ? profile : 'github';
+    const name = selectedProfile === 'github' ? 'GitHub' : 'LinkedIn';
+    $('#browser-address').value = destinations[selectedProfile];
+    $('#browser-external').href = destinations[selectedProfile];
+    $('#browser-window-title').textContent = `${name} — Web Browser`;
+    $('#browser-source-label').textContent = selectedProfile === 'github' ? (githubLive ? 'GitHub API · Live profile preview' : 'GitHub · Saved profile preview') : 'LinkedIn · Profile details provided by DaKota';
+    all('[data-browser-tab]').forEach(tab => {
+      const selected = tab.dataset.browserTab === selectedProfile;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  function openBrowser(profile = selectedProfile) { selectProfile(profile); browser.show(); }
+  all('[data-browser-open]').forEach(button => button.addEventListener('click', () => openBrowser(button.dataset.browserOpen)));
+  all('[data-browser-tab]').forEach(tab => {
+    tab.addEventListener('click', () => selectProfile(tab.dataset.browserTab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'github' : event.key === 'End' ? 'linkedin' : selectedProfile === 'github' ? 'linkedin' : 'github';
+      selectProfile(next);
+      $(`#browser-tab-${next}`).focus();
+    });
+  });
+  // Profile links open inside the desktop; modified clicks retain normal link behavior.
+  portfolio.element.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const destination = Object.keys(destinations).find(key => link.href.replace(/\/$/, '') === destinations[key]);
+    if (destination) { event.preventDefault(); openBrowser(destination); }
+  });
+
+  function textElement(tag, value, className) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    return element;
+  }
+  all('.timeline-row').forEach(row => {
+    const entry = textElement('div', '', 'profile-entry');
+    entry.append(textElement('h4', $('.timeline-role h3', row).textContent), textElement('p', $('.timeline-role p', row).textContent), textElement('p', $('.timeline-date', row).textContent, 'profile-metadata'));
+    $('#browser-linkedin-experience').append(entry);
+  });
+  all('.credential-card').forEach(card => {
+    const entry = textElement('div', '', 'profile-entry');
+    const title = $('.credential-card[data-credential="ecdfp"]') === card ? 'Certified Digital Forensics Professional (eCDFP)' : $('strong', card).textContent;
+    entry.append(textElement('h4', title), textElement('p', $('em', card).textContent), textElement('p', $('.credential-year', card).textContent, 'profile-metadata'));
+    $('#browser-linkedin-credentials').append(entry);
+  });
+  document.addEventListener('desktop:github', event => {
+    const { profile, repos, live } = event.detail;
+    githubLive = live;
+    $('#browser-github-state').textContent = live ? 'Updated from the GitHub API' : 'Saved repository snapshot · Live data may be unavailable';
+    if (profile) {
+      $('#browser-github-bio').textContent = profile.bio || 'Digital forensics, cybersecurity, and open-source tools.';
+      $('#browser-github-stats').textContent = `${profile.public_repos} repositories · ${profile.followers} followers`;
+    }
+    const entries = repos.slice(0, 12).map(repo => {
+      const entry = textElement('article', '', 'browser-repo');
+      const link = textElement('a', repo.name);
+      // Only GitHub repository destinations from the public feed are linked.
+      try {
+        const url = new URL(repo.html_url);
+        if (url.protocol === 'https:' && url.hostname === 'github.com') link.href = url.href;
+      } catch {}
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const title = document.createElement('h4');
+      title.append(link);
+      entry.append(title, textElement('p', repo.description || 'Open-source project on GitHub.'), textElement('p', `${repo.language || 'Repository'} · ${repo.stargazers_count || 0} stars${repo.fork ? ' · Fork' : ''}`, 'profile-metadata'));
+      return entry;
+    });
+    $('#browser-github-repos').replaceChildren(...entries);
+    if (!entries.length) $('#browser-github-state').textContent = 'No public repositories to show.';
+    selectProfile(selectedProfile);
+  });
+})();

@@ -1,4 +1,4 @@
-import { mkdir, copyFile, cp, readFile, access } from 'node:fs/promises';
+import { mkdir, rm, copyFile, cp, readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +9,8 @@ for (const [, reference] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (/^(https?:|mailto:)/.test(reference)) continue;
   await access(join(root, reference.split('?')[0]));
 }
+// Start from an empty dist so removed assets do not linger in the deploy.
+await rm(join(root, 'dist'), { recursive: true, force: true });
 await mkdir(join(root, 'dist'), { recursive: true });
 await Promise.all(files.map(file => copyFile(join(root, file), join(root, 'dist', file))));
 await cp(join(root, 'assets'), join(root, 'dist', 'assets'), { recursive: true });

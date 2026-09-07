@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g7qLs6lRdh2h15OByGhiLVrJO/kASyvWaDl/pKq7+8U='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#10100f" />
     <meta
       name="description"
@@ -15,7 +17,11 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dakotalafeber.dev" />
-    <meta property="og:image" content="https://dakotalafeber.dev/assets/forensic-map.png" />
+    <meta property="og:image" content="https://dakotalafeber.dev/assets/forensic-map-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abstract forensic map artwork for dakotalafeber.dev" />
+    <meta name="twitter:image" content="https://dakotalafeber.dev/assets/forensic-map-og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dakotalafeber.dev" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=dl2" />
@@ -26,11 +32,11 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20260906" />
-    <link rel="stylesheet" href="refined.css?v=20260906-cards2" />
+    <link rel="stylesheet" href="styles.css?v=20260907" />
+    <link rel="stylesheet" href="refined.css?v=20260907" />
     <link rel="stylesheet" href="desktop.css?v=2001-games1" />
     <link rel="stylesheet" href="terminal.css?v=2001-2" />
-    <link rel="stylesheet" href="games.css?v=2001-games1" />
+    <link rel="stylesheet" href="games.css?v=20260907" />
   </head>
   <body class="desktop-mode">
     <a class="skip-link" href="#work">Skip to projects</a>
@@ -51,30 +57,27 @@
       <div class="desktop-brand" aria-hidden="true">
         <span>DAKOTA</span>
         <strong>OS</strong>
-        <small>Professional · Build 2001</small>
+        <small>Professional · Build 1999</small>
       </div>
 
       <div class="desktop-icons" data-shortcut="portfolio">
-        <button class="desktop-icon desktop-icon-portfolio" id="desktop-portfolio-icon" type="button" aria-label="Open DaKota.dev portfolio" aria-describedby="portfolio-icon-hint">
+        <button class="desktop-icon desktop-icon-portfolio" id="desktop-portfolio-icon" type="button" aria-label="Open DaKota.dev portfolio">
           <span class="desktop-icon-image"><img src="favicon.svg?v=dl2" alt="" width="58" height="58" draggable="false" /></span>
           <span class="desktop-icon-label">DaKota.dev</span>
         </button>
-        <p class="desktop-instruction" id="portfolio-icon-hint"><span class="desktop-mouse-instruction">Double-click</span><span class="desktop-touch-instruction">Tap</span> to open<br />Drag to move</p>
       </div>
       <div class="desktop-icons browser-shortcut" data-shortcut="browser">
-        <button class="desktop-icon" id="desktop-browser-icon" type="button" aria-label="Open Web Browser" aria-describedby="browser-icon-hint">
+        <button class="desktop-icon" id="desktop-browser-icon" type="button" aria-label="Open Web Browser">
           <span class="desktop-icon-image"><img src="assets/browser.svg" alt="" width="58" height="58" draggable="false" /></span>
           <span class="desktop-icon-label">Web Browser</span>
         </button>
-        <p class="desktop-instruction" id="browser-icon-hint">LinkedIn &amp; GitHub</p>
       </div>
 
       <div class="desktop-icons terminal-shortcut" data-shortcut="terminal">
-        <button class="desktop-icon" id="desktop-terminal-icon" type="button" aria-label="Open Terminal" aria-describedby="terminal-icon-hint">
+        <button class="desktop-icon" id="desktop-terminal-icon" type="button" aria-label="Open Terminal">
           <span class="desktop-icon-image"><img src="assets/terminal.svg" alt="" width="58" height="58" draggable="false" /></span>
           <span class="desktop-icon-label">Terminal</span>
         </button>
-        <p class="desktop-instruction" id="terminal-icon-hint">Type help to explore</p>
       </div>
       <div class="desktop-icons mahjongg-shortcut" data-shortcut="mahjongg">
         <button class="desktop-icon" id="desktop-mahjongg-icon" type="button" aria-label="Open Mahjongg"><span class="desktop-icon-image"><img src="assets/mahjongg.svg" alt="" width="58" height="58" draggable="false" /></span><span class="desktop-icon-label">Mahjongg</span></button>
@@ -603,7 +606,7 @@
               <span class="inspect">Inspect record ↗</span>
             </button>
             <button class="credential-card reveal" type="button" data-credential="ncl">
-              <span class="credential-year">MAY 2023</span>
+              <span class="credential-year">MAY 2024</span>
               <span class="credential-seal"><i>NCL</i></span>
               <strong>NCL Spring 2024 Team Game</strong>
               <em>Cyber Skyline</em>
@@ -781,7 +784,7 @@
       </div>
       <div class="terminal-surface" id="terminal-surface">
         <div class="terminal-output" id="terminal-output" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions text" tabindex="0">
-          <div class="terminal-welcome"><strong>DaKota OS [Version 2001.1]</strong><p>Portfolio terminal. Commands run in this browser.</p><p>Type <b>help</b> to see what you can do.</p></div>
+          <div class="terminal-welcome"><strong>DaKota OS [Version 1999.1]</strong><p>Portfolio terminal. Commands run in this browser.</p><p>Type <b>help</b> to see what you can do.</p></div>
         </div>
         <form id="terminal-form" class="terminal-prompt" autocomplete="off">
           <label for="terminal-input" id="terminal-prompt-label">C:\Users\Guest&gt;</label>
@@ -842,9 +845,9 @@
       </div>
     </dialog>
 
-    <script src="desktop.js?v=2001-games1" defer></script>
-    <script src="script.js?v=20260906-desktop3" defer></script>
-    <script type="module" src="terminal.js?v=2001-2"></script>
-    <script type="module" src="games.js?v=2001-games1"></script>
+    <script src="desktop.js?v=20260907" defer></script>
+    <script src="script.js?v=20260907" defer></script>
+    <script type="module" src="terminal.js?v=20260907"></script>
+    <script type="module" src="games.js?v=20260907"></script>
   </body>
 </html>

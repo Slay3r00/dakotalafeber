@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g7qLs6lRdh2h15OByGhiLVrJO/kASyvWaDl/pKq7+8U='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#10100f" />
+    <meta
+      name="description"
+      content="DaKota LaFeber — cybersecurity, digital forensics, and AI engineering. CTO at BBS Radio TV and builder at Veritas Digital Forensics."
+    />
+    <meta property="og:title" content="DaKota LaFeber — Digital Forensics & AI" />
+    <meta
+      property="og:description"
+      content="Building trustworthy tools at the intersection of digital forensics, security, and AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dakotalafeber.dev" />
+    <meta property="og:image" content="https://dakotalafeber.dev/assets/forensic-map-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abstract forensic map artwork for dakotalafeber.dev" />
+    <meta name="twitter:image" content="https://dakotalafeber.dev/assets/forensic-map-og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://dakotalafeber.dev" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=dl2" />
+    <title>DaKota LaFeber — Digital Forensics & AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260907" />
+    <link rel="stylesheet" href="refined.css?v=20260907" />
+    <link rel="stylesheet" href="desktop.css?v=2001-games1" />
+    <link rel="stylesheet" href="terminal.css?v=2001-2" />
+    <link rel="stylesheet" href="games.css?v=20260907" />
+  </head>
+  <body class="desktop-mode">
+    <a class="skip-link" href="#work">Skip to projects</a>
+    <script>
+      // Restore the saved theme before first paint so there is no dark-to-light flash.
+      try {
+        if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+      } catch (error) {}
+    </script>
+
+    <div class="desktop-environment" aria-label="DaKota OS desktop">
+      <div class="desktop-wallpaper" aria-hidden="true">
+        <span class="wallpaper-orb orb-one"></span>
+        <span class="wallpaper-orb orb-two"></span>
+        <span class="wallpaper-grid"></span>
+      </div>
+
+      <div class="desktop-brand" aria-hidden="true">
+        <span>DAKOTA</span>
+        <strong>OS</strong>
+        <small>Professional · Build 1999</small>
+      </div>
+
+      <div class="desktop-icons" data-shortcut="portfolio">
+        <button class="desktop-icon desktop-icon-portfolio" id="desktop-portfolio-icon" type="button" aria-label="Open DaKota.dev portfolio">
+          <span class="desktop-icon-image"><img src="favicon.svg?v=dl2" alt="" width="58" height="58" draggable="false" /></span>
+          <span class="desktop-icon-label">DaKota.dev</span>
+        </button>
+      </div>
+      <div class="desktop-icons browser-shortcut" data-shortcut="browser">
+        <button class="desktop-icon" id="desktop-browser-icon" type="button" aria-label="Open Web Browser">
+          <span class="desktop-icon-image"><img src="assets/browser.svg" alt="" width="58" height="58" draggable="false" /></span>
+          <span class="desktop-icon-label">Web Browser</span>
+        </button>
+      </div>
+
+      <div class="desktop-icons terminal-shortcut" data-shortcut="terminal">
+        <button class="desktop-icon" id="desktop-terminal-icon" type="button" aria-label="Open Terminal">
+          <span class="desktop-icon-image"><img src="assets/terminal.svg" alt="" width="58" height="58" draggable="false" /></span>
+          <span class="desktop-icon-label">Terminal</span>
+        </button>
+      </div>
+      <div class="desktop-icons mahjongg-shortcut" data-shortcut="mahjongg">
+        <button class="desktop-icon" id="desktop-mahjongg-icon" type="button" aria-label="Open Mahjongg"><span class="desktop-icon-image"><img src="assets/mahjongg.svg" alt="" width="58" height="58" draggable="false" /></span><span class="desktop-icon-label">Mahjongg</span></button>
+      </div>
+      <div class="desktop-icons solitaire-shortcut" data-shortcut="solitaire">
+        <button class="desktop-icon" id="desktop-solitaire-icon" type="button" aria-label="Open Solitaire"><span class="desktop-icon-image"><img src="assets/solitaire.svg" alt="" width="58" height="58" draggable="false" /></span><span class="desktop-icon-label">Solitaire</span></button>
+      </div>
+      <div class="desktop-icons mines-shortcut" data-shortcut="mines">
+        <button class="desktop-icon" id="desktop-mines-icon" type="button" aria-label="Open Mines"><span class="desktop-icon-image"><img src="assets/mines.svg" alt="" width="58" height="58" draggable="false" /></span><span class="desktop-icon-label">Mines</span></button>
+      </div>
+    </div>
+      <aside class="start-menu" id="start-menu" aria-hidden="true" inert>
+        <div class="start-menu-user">
+          <img src="favicon.svg?v=dl2" alt="" width="44" height="44" />
+          <strong>DaKota LaFeber</strong>
+        </div>
+        <div class="start-menu-links">
+          <button type="button" data-desktop-open><img src="favicon.svg?v=dl2" alt="" /><span><strong>DaKota.dev</strong><small>Open portfolio</small></span></button>
+          <button type="button" data-browser-open="github"><span class="shortcut-glyph">GH</span><span><strong>GitHub</strong><small>Open in Web Browser</small></span></button>
+          <button type="button" data-browser-open="linkedin"><span class="shortcut-glyph">in</span><span><strong>LinkedIn</strong><small>Open in Web Browser</small></span></button>
+          <button type="button" data-terminal-open><img src="assets/terminal.svg" alt="" /><span><strong>Terminal</strong><small>Explore with commands</small></span></button>
+          <button type="button" data-game-open="mahjongg"><img src="assets/mahjongg.svg" alt="" /><span><strong>Mahjongg</strong><small>Match the tiles</small></span></button>
+          <button type="button" data-game-open="solitaire"><img src="assets/solitaire.svg" alt="" /><span><strong>Solitaire</strong><small>Klondike · draw one</small></span></button>
+          <button type="button" data-game-open="mines"><img src="assets/mines.svg" alt="" /><span><strong>Mines</strong><small>Classic minesweeper</small></span></button>
+        </div>
+        <div class="start-menu-footer"><span>◉</span> Secure local session</div>
+      </aside>
+
+      <div class="desktop-taskbar">
+        <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark">DL</span><strong>start</strong></button>
+        <div class="taskbar-divider" aria-hidden="true"></div>
+        <div class="taskbar-tasks" aria-label="Open applications">
+        <button class="taskbar-app" id="taskbar-app" type="button" aria-label="DaKota.dev portfolio" title="DaKota.dev portfolio" hidden><img src="favicon.svg?v=dl2" alt="" /><span>DaKota.dev — Portfolio</span></button>
+        <button class="taskbar-app" id="taskbar-browser" type="button" aria-label="Web Browser" title="Web Browser" hidden><img src="assets/browser.svg" alt="" /><span>Web Browser</span></button>
+        <button class="taskbar-app" id="taskbar-terminal" type="button" aria-label="Terminal" title="Terminal" hidden><img src="assets/terminal.svg" alt="" /><span>Terminal</span></button>
+        <button class="taskbar-app" id="taskbar-mahjongg" type="button" aria-label="Mahjongg" title="Mahjongg" hidden><img src="assets/mahjongg.svg" alt="" /><span>Mahjongg</span></button>
+        <button class="taskbar-app" id="taskbar-solitaire" type="button" aria-label="Solitaire" title="Solitaire" hidden><img src="assets/solitaire.svg" alt="" /><span>Solitaire</span></button>
+        <button class="taskbar-app" id="taskbar-mines" type="button" aria-label="Mines" title="Mines" hidden><img src="assets/mines.svg" alt="" /><span>Mines</span></button>
+        </div>
+        <div class="system-tray"><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
+      </div>
+
+    <div class="portfolio-app is-closed" id="portfolio-app" role="region" aria-label="Portfolio window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" id="portfolio-titlebar" tabindex="0" aria-label="Portfolio title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="favicon.svg?v=dl2" alt="" width="22" height="22" /><strong>DaKota.dev — Portfolio</strong></div>
+        <div class="window-actions" aria-label="Window controls">
+          <button type="button" data-window-action="minimize" aria-label="Minimize portfolio">_</button>
+          <button type="button" data-window-action="maximize" aria-label="Maximize portfolio">□</button>
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close portfolio">×</button>
+        </div>
+      </div>
+      <div class="portfolio-window-body">
+    <div class="boot-screen" aria-hidden="true">
+      <div class="boot-mark">DL<span>00</span></div>
+      <div class="boot-track"><span></span></div>
+      <p>ESTABLISHING SECURE CONNECTION</p>
+    </div>
+
+    <div class="cursor" aria-hidden="true"><span></span></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <a class="wordmark magnetic" href="#top" aria-label="DaKota Lafeber home">
+        <span class="mark-box" aria-hidden="true"><img src="favicon.svg?v=dl2" alt="" width="44" height="44" /></span>
+        <span class="wordmark-text">DAKOTA<br />LAFEBER</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Field log</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#activity">Activity</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="theme-toggle magnetic" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <span class="theme-icon">◐</span>
+          <span class="theme-label">DARK</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <p class="eyebrow">Navigate dossier</p>
+        <a href="#work"><span>01</span> Work</a>
+        <a href="#expertise"><span>02</span> Expertise</a>
+        <a href="#experience"><span>03</span> Field log</a>
+        <a href="#credentials"><span>04</span> Credentials</a>
+        <a href="#activity"><span>05</span> Activity</a>
+        <a href="#contact"><span>06</span> Contact</a>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="scanline" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <div class="hero-kicker reveal">
+            <span class="live-dot"></span>
+            <span>Houston, TX</span>
+            <span class="slash">/</span>
+            <span>Digital forensics · Security · AI</span>
+          </div>
+          <h1 id="hero-title" class="reveal">
+            <span>DaKota</span>
+            <span>LaFeber<em>.</em></span>
+          </h1>
+          <p class="hero-statement reveal">Complex evidence.<br /><em>Clear thinking.</em></p>
+          <div class="hero-bottom reveal">
+            <p class="hero-intro">
+              I turn digital evidence and difficult engineering problems into
+              <strong>tools people can trust.</strong>
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary magnetic" href="#work">
+                Explore the work <span>↘</span>
+              </a>
+              <a
+                class="button button-ghost magnetic"
+                href="https://github.com/Slay3r00"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-meta reveal">
+          <div class="hero-card tilt-card">
+            <div class="hero-card-top">
+              <span>THE PERSON BEHIND THE WORK</span>
+              <span class="status-led"></span>
+            </div>
+            <div class="avatar-wrap">
+              <img
+                src="https://avatars.githubusercontent.com/u/168938028?v=4"
+                alt="DaKota LaFeber"
+                width="280"
+                height="280"
+              />
+              <div class="avatar-target" aria-hidden="true"></div>
+            </div>
+            <div class="identity-lines">
+              <span>CHIEF TECHNOLOGY OFFICER</span>
+              <strong>BBS RADIO TV</strong>
+              <span>GITHUB / SLAY3R00</span>
+            </div>
+          </div>
+          <div class="hero-coordinates">
+            <span>29.7604° N</span>
+            <span>95.3698° W</span>
+            <span id="local-time">--:--:-- CST</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#signal" aria-label="Scroll to introduction">
+          <span>EXPLORE THE PORTFOLIO</span>
+          <i></i>
+        </a>
+      </section>
+
+      <section class="signal-strip" id="signal" aria-label="Areas of practice">
+        <div class="ticker">
+          <div class="ticker-track">
+            <span>DIGITAL FORENSICS</span><i>✣</i>
+            <span>AI ENGINEERING</span><i>✣</i>
+            <span>CYBERSECURITY</span><i>✣</i>
+            <span>MOBILE ANALYSIS</span><i>✣</i>
+            <span>OPEN SOURCE</span><i>✣</i>
+            <span>DIGITAL FORENSICS</span><i>✣</i>
+            <span>AI ENGINEERING</span><i>✣</i>
+            <span>CYBERSECURITY</span><i>✣</i>
+            <span>MOBILE ANALYSIS</span><i>✣</i>
+            <span>OPEN SOURCE</span><i>✣</i>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto section-shell">
+        <div class="section-index reveal">00 / OPERATING PRINCIPLE</div>
+        <div class="manifesto-copy reveal">
+          <p>
+            The best security tooling makes complex evidence
+            <span class="highlight">legible, local, and defensible.</span>
+          </p>
+          <p class="manifesto-note">
+            From mobile forensic pipelines to creator platforms, I turn difficult
+            technical systems into tools people can actually operate and trust.
+          </p>
+        </div>
+      </section>
+
+      <section class="work section-shell" id="work" aria-labelledby="work-title">
+        <header class="section-heading reveal">
+          <div>
+            <p class="eyebrow">01 / SELECTED BUILDS</p>
+            <h2 id="work-title">Proof, not promises.</h2>
+          </div>
+          <p>
+            Public experiments, forensic utilities, and collaborative open-source
+            systems—pulled live from GitHub.
+          </p>
+        </header>
+
+        <article class="feature-project reveal" data-project="suiteDFIR">
+          <div class="feature-visual">
+            <div class="forensic-window tilt-card">
+              <div class="window-bar">
+                <span><i></i><i></i><i></i></span>
+                <b>suiteDFIR / WORKFLOW</b>
+                <em>INTERACTIVE OVERVIEW</em>
+              </div>
+              <div class="window-content">
+                <aside class="workflow-controls" role="group" aria-label="Explore the forensic workflow">
+                  <button type="button" class="active" data-stage="acquire" aria-pressed="true">01 Acquire</button>
+                  <button type="button" data-stage="parse" aria-pressed="false">02 Parse</button>
+                  <button type="button" data-stage="correlate" aria-pressed="false">03 Correlate</button>
+                  <button type="button" data-stage="report" aria-pressed="false">04 Report</button>
+                </aside>
+                <div class="workflow-panel" aria-live="polite">
+                  <span class="workflow-label">01 / ACQUIRE</span>
+                  <div class="workflow-diagram" aria-hidden="true"><span>iOS</span><i>→</i><b>LOCAL CASE</b><i>←</i><span>Android</span></div>
+                  <h4 id="workflow-title">Start with the source.</h4>
+                  <p id="workflow-description">Bring mobile backups into a local case workspace. Keep the evidence and the analysis on your own machine.</p>
+                  <div class="workflow-footer"><span>ILLUSTRATIVE WORKFLOW</span><span>01—04</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="project-number">01</span>
+          </div>
+          <div class="feature-copy">
+            <div class="project-tags">
+              <span>Digital forensics</span><span>Desktop</span><span>Open source</span>
+            </div>
+            <h3>suiteDFIR</h3>
+            <p class="feature-lede">
+              A privacy-first mobile forensics platform that makes professional
+              workflows more accessible.
+            </p>
+            <p>
+              Co-developed as a single local workflow for extracting backups,
+              parsing iOS and Android artifacts, reconstructing timelines,
+              visualizing geospatial data, and managing cases.
+            </p>
+            <div class="project-stack">
+              <span>Python</span><span>React</span><span>Electron</span><span>iLEAPP</span><span>aLEAPP</span>
+            </div>
+            <a
+              class="text-link magnetic"
+              href="https://github.com/JacobeContreras/suiteDFIR"
+              target="_blank"
+              rel="noreferrer"
+            >View repository <span>↗</span></a>
+          </div>
+        </article>
+
+        <div class="repo-toolbar reveal">
+          <div class="repo-filters" role="group" aria-label="Filter GitHub repositories">
+            <button class="repo-filter active" type="button" data-filter="all">All work</button>
+            <button class="repo-filter" type="button" data-filter="original">Original</button>
+            <button class="repo-filter" type="button" data-filter="fork">Collaborations</button>
+          </div>
+          <p class="api-state"><span></span> <b id="api-status">CONNECTING TO GITHUB API</b></p>
+        </div>
+
+        <label class="repo-search"><span>Find a project</span><input id="repo-search" type="search" placeholder="Search repositories, languages, or topics…" autocomplete="off" /></label>
+        <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
+        <p class="repo-empty" id="repo-empty" hidden>No projects match. Try another search or choose All work.</p>
+        <div class="repo-footer reveal">
+          <span id="repo-count">09 PUBLIC REPOSITORIES</span>
+          <a href="https://github.com/Slay3r00?tab=repositories" target="_blank" rel="noreferrer">
+            View the complete GitHub archive ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+        <div class="section-shell">
+          <header class="section-heading light reveal">
+            <div>
+              <p class="eyebrow">02 / CAPABILITIES</p>
+              <h2 id="expertise-title">Built for the edge cases.</h2>
+            </div>
+            <p>Technical depth paired with an operator’s instinct for usable systems.</p>
+          </header>
+
+          <div class="expertise-grid">
+            <article class="expertise-card reveal">
+              <div class="expertise-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="card-index">01</p>
+              <h3>Digital<br />Forensics</h3>
+              <p>Recover, parse, correlate, and present digital evidence without compromising integrity.</p>
+              <ul>
+                <li>Mobile device extraction</li>
+                <li>iOS & Android artifacts</li>
+                <li>Timeline reconstruction</li>
+                <li>Evidence provenance</li>
+              </ul>
+            </article>
+            <article class="expertise-card reveal">
+              <div class="expertise-icon radar" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="card-index">02</p>
+              <h3>Security<br />Engineering</h3>
+              <p>Threat-minded engineering grounded in ethical hacking, cloud security, and resilient design.</p>
+              <ul>
+                <li>Ethical hacking</li>
+                <li>Cloud fundamentals</li>
+                <li>Security architecture</li>
+                <li>Incident analysis</li>
+              </ul>
+            </article>
+            <article class="expertise-card reveal">
+              <div class="expertise-icon nodes" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="card-index">03</p>
+              <h3>AI & Product<br />Systems</h3>
+              <p>AI-assisted platforms that make sophisticated workflows approachable to non-technical users.</p>
+              <ul>
+                <li>Applied AI workflows</li>
+                <li>MCP integrations</li>
+                <li>Creator platforms</li>
+                <li>Full-stack product</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="experience section-shell" id="experience" aria-labelledby="experience-title">
+        <header class="section-heading reveal">
+          <div>
+            <p class="eyebrow">03 / FIELD LOG</p>
+            <h2 id="experience-title">From signal to system.</h2>
+          </div>
+          <p>A selected professional history spanning technology leadership, forensic products, and cybersecurity.</p>
+        </header>
+
+        <div class="timeline">
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>JUL 2026—NOW</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Chief Technology Officer</h3>
+              <p>BBS Radio TV · Houston, Texas</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Leading technical operations and the build-out of an AI-assisted
+                content creator studio connecting profiles, shows, campaigns,
+                analytics, scheduling, and multi-platform publishing.
+              </p>
+              <div><span>AI PLATFORMS</span><span>MEDIA SYSTEMS</span><span>TECH LEADERSHIP</span></div>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>FEB 2025—MAY 2026</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Founder</h3>
+              <p>Veritas Digital Forensics LLC · San Francisco, California</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Founded and operated an independent digital forensics and cybersecurity
+                consultancy serving corporate clients, law firms, and individual consumers.
+              </p>
+              <div><span>DFIR</span><span>CLIENT DELIVERY</span><span>COMPANY LEADERSHIP</span></div>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>SEP 2024—AUG 2025</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Penetration Tester</h3>
+              <p>Resilient Software Security · United States</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Conducted web application penetration tests, documented vulnerabilities,
+                and collaborated on remediation to strengthen security posture.
+              </p>
+              <div><span>PENETRATION TESTING</span><span>WEB SECURITY</span><span>REPORTING</span></div>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>AUG—NOV 2024</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Cybersecurity Intern</h3>
+              <p>Omen CyberSecurity LLC · United States</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Developed practical security experience through applied defensive and
+                offensive cybersecurity work in a professional environment.
+              </p>
+              <div><span>CYBERSECURITY</span><span>SECURITY OPERATIONS</span><span>FIELD EXPERIENCE</span></div>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>SEP 2023—AUG 2024</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Penetration Tester</h3>
+              <p>Bugcrowd · United States</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Participated in crowdsourced security testing and responsible vulnerability
+                research across real-world targets.
+              </p>
+              <div><span>BUG BOUNTY</span><span>VULNERABILITY RESEARCH</span><span>RESPONSIBLE DISCLOSURE</span></div>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal">
+            <div class="timeline-date"><span>MAR—APR 2024</span><i></i></div>
+            <div class="timeline-role">
+              <h3>Player</h3>
+              <p>National Cyber League · United States</p>
+            </div>
+            <div class="timeline-detail">
+              <p>
+                Competed in challenge-based cybersecurity exercises spanning investigation,
+                enumeration, exploitation, and defense.
+              </p>
+              <div><span>CYBER COMPETITION</span><span>CTF</span><span>PROBLEM SOLVING</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="career-notes reveal">
+          <div>
+            <span>EDUCATION</span>
+            <p>B.S. Cybersecurity &amp; Information Assurance · Western Governors University</p>
+            <p>A.S. Cybersecurity · Butte College</p>
+          </div>
+          <div>
+            <span>LEADERSHIP</span>
+            <p>President · ACM Chapter / Computer Science Club</p>
+            <a href="https://www.linkedin.com/in/dakota-lafeber2" target="_blank" rel="noreferrer">Full profile on LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="credentials" id="credentials" aria-labelledby="credentials-title">
+        <div class="section-shell">
+          <header class="section-heading light reveal">
+            <div>
+              <p class="eyebrow">04 / VERIFIED LEARNING</p>
+              <h2 id="credentials-title">Credentials in the field.</h2>
+            </div>
+            <p>Click any credential to inspect the record.</p>
+          </header>
+
+          <div class="credential-filters" role="group" aria-label="Filter credentials">
+            <button type="button" class="active" data-category="all" aria-pressed="true">All credentials <span>11</span></button>
+            <button type="button" data-category="security" aria-pressed="false">Security</button>
+            <button type="button" data-category="forensics" aria-pressed="false">Digital forensics</button>
+            <button type="button" data-category="cloud" aria-pressed="false">Cloud &amp; IT</button>
+          </div>
+          <div class="credential-grid" id="credential-grid">
+            <button class="credential-card featured reveal" type="button" data-credential="isc2">
+              <span class="credential-year">JUN 2026—JUN 2029</span>
+              <span class="credential-seal"><i>CC</i></span>
+              <strong>Certified in Cybersecurity (CC)</strong>
+              <em>ISC2</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card featured reveal" type="button" data-credential="ecdfp">
+              <span class="credential-year">JUL 2025</span>
+              <span class="credential-seal"><i>INE</i></span>
+              <strong>Certified Digital Forensics Professional</strong>
+              <em>INE</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="cisco-dns">
+              <span class="credential-year">DEC 2024</span>
+              <span class="credential-seal"><i>DNS</i></span>
+              <strong>Offensive Security Capture the Flag — DNS Event</strong>
+              <em>Cisco</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="cisco-ceh">
+              <span class="credential-year">DEC 2024</span>
+              <span class="credential-seal"><i>CEH</i></span>
+              <strong>Certificate in Ethical Hacking</strong>
+              <em>Cisco</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="aws">
+              <span class="credential-year">MAY 2024</span>
+              <span class="credential-seal"><i>AW</i></span>
+              <strong>AWS Academy Graduate — Cloud Foundations</strong>
+              <em>Amazon Web Services</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="paloalto">
+              <span class="credential-year">APR 2024</span>
+              <span class="credential-seal"><i>CS</i></span>
+              <strong>Cloud Security Fundamentals</strong>
+              <em>Palo Alto Networks</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="uscc">
+              <span class="credential-year">AUG 2024</span>
+              <span class="credential-seal"><i>US</i></span>
+              <strong>USCC Cyber Camp</strong>
+              <em>USCC</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="ncl">
+              <span class="credential-year">MAY 2024</span>
+              <span class="credential-seal"><i>NCL</i></span>
+              <strong>NCL Spring 2024 Team Game</strong>
+              <em>Cyber Skyline</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="cisco-ethical-hacker">
+              <span class="credential-year">APR 2024</span>
+              <span class="credential-seal"><i>EH</i></span>
+              <strong>Ethical Hacker</strong>
+              <em>Cisco</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="google-cloud">
+              <span class="credential-year">APR 2024</span>
+              <span class="credential-seal"><i>GC</i></span>
+              <strong>Google Cloud Essentials</strong>
+              <em>Google</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+            <button class="credential-card reveal" type="button" data-credential="cisco-it">
+              <span class="credential-year">DEC 2023</span>
+              <span class="credential-seal"><i>IT</i></span>
+              <strong>IT Essentials</strong>
+              <em>Cisco</em>
+              <span class="inspect">Inspect record ↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics section-shell" aria-label="Live GitHub metrics">
+        <div class="metric reveal">
+          <span class="metric-value" id="metric-repos">09</span>
+          <p>public repositories</p>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-value" id="metric-followers">16</span>
+          <p>GitHub followers</p>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-value">11</span>
+          <p>field credentials</p>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-value">01</span>
+          <p>operating principle: integrity</p>
+        </div>
+      </section>
+
+      <section class="activity section-shell" id="activity" aria-labelledby="activity-title">
+        <header class="section-heading reveal">
+          <div>
+            <p class="eyebrow">05 / RECENT ACTIVITY</p>
+            <h2 id="activity-title">Fresh off the wire.</h2>
+          </div>
+          <p>
+            Commits, pull requests, issues, and stars from the public event
+            stream—refreshed live from the GitHub API on every visit.
+          </p>
+        </header>
+
+        <div class="activity-toolbar reveal">
+          <span id="activity-count">-- EVENTS / LAST 90 DAYS</span>
+          <p class="api-state"><span></span> <b id="activity-status">CONNECTING TO GITHUB API</b></p>
+        </div>
+
+        <ol class="activity-log reveal" id="activity-log"></ol>
+
+        <div class="repo-footer reveal">
+          <span>PUBLIC EVENT STREAM / SLAY3R00 · TIMESTAMPS IN UTC</span>
+          <a href="https://github.com/Slay3r00" target="_blank" rel="noreferrer">
+            Follow the full feed on GitHub ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-map" aria-hidden="true"></div>
+        <div class="contact-orbit" aria-hidden="true"><span></span><i></i></div>
+        <div class="section-shell contact-inner">
+          <p class="eyebrow reveal">06 / OPEN CHANNEL</p>
+          <h2 id="contact-title" class="reveal">Let’s build something<br /><em>worth trusting.</em></h2>
+          <p class="contact-copy reveal">
+            Have a digital forensics, cybersecurity, AI, or technical leadership challenge?
+            The channel is open.
+          </p>
+          <div class="contact-actions reveal">
+            <a
+              class="button button-primary magnetic"
+              href="https://www.linkedin.com/in/dakota-lafeber2"
+              target="_blank"
+              rel="noreferrer"
+            >Connect on LinkedIn <span>↗</span></a>
+            <a
+              class="button button-outline magnetic"
+              href="https://github.com/Slay3r00"
+              target="_blank"
+              rel="noreferrer"
+            >Follow the work <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-identity">
+        <span class="mark-box" aria-hidden="true"><img src="favicon.svg?v=dl2" alt="" width="44" height="44" /></span>
+        <p>DaKota LaFeber<br /><small>Digital forensics · Security · AI</small></p>
+      </div>
+      <p class="footer-status"><span class="live-dot"></span> SYSTEMS NOMINAL</p>
+      <div class="footer-links">
+        <a href="https://github.com/Slay3r00" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/dakota-lafeber2" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <p class="copyright">© <span id="copyright-year"></span> DAKOTALAFEBER.DEV / BUILT WITH INTENT</p>
+    </footer>
+      </div>
+    </div>
+
+    <section class="portfolio-app browser-app is-closed" id="browser-app" role="region" aria-label="Web Browser window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Browser title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/browser.svg" alt="" width="22" height="22" draggable="false" /><strong id="browser-window-title">Web Browser</strong></div>
+        <div class="window-actions" aria-label="Browser window controls">
+          <button type="button" data-window-action="minimize" aria-label="Minimize browser">_</button>
+          <button type="button" data-window-action="maximize" aria-label="Maximize browser">□</button>
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close browser">×</button>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <label for="browser-address">Address</label>
+        <input id="browser-address" type="url" readonly value="https://github.com/Slay3r00" />
+        <a id="browser-external" href="https://github.com/Slay3r00" target="_blank" rel="noopener noreferrer">View external ↗</a>
+      </div>
+      <div class="browser-tabs" role="tablist" aria-label="Profile pages">
+        <button id="browser-tab-github" role="tab" aria-selected="true" aria-controls="browser-page-github" type="button" data-browser-tab="github">GitHub</button>
+        <button id="browser-tab-linkedin" role="tab" aria-selected="false" aria-controls="browser-page-linkedin" tabindex="-1" type="button" data-browser-tab="linkedin">LinkedIn</button>
+      </div>
+      <div class="browser-pages">
+        <article class="profile-page github-page" id="browser-page-github" role="tabpanel" aria-labelledby="browser-tab-github" tabindex="0">
+          <div class="profile-service"><strong>GitHub</strong><span>Public profile preview</span></div>
+          <div class="github-profile-layout">
+            <aside class="github-profile-summary">
+              <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/168938028?v=4" alt="DaKota LaFeber" width="180" height="180" />
+              <h2>DaKota LaFeber</h2><p class="profile-handle">Slay3r00</p>
+              <p id="browser-github-bio">Digital forensics, cybersecurity, and open-source tools.</p>
+              <p id="browser-github-stats" class="profile-metadata">Public GitHub repositories</p>
+            </aside>
+            <section class="github-projects" aria-labelledby="browser-repos-title"><h3 id="browser-repos-title">Repositories</h3><p id="browser-github-state" class="profile-metadata" role="status">Loading GitHub profile…</p><div id="browser-github-repos" class="browser-repo-list"></div></section>
+          </div>
+        </article>
+        <article class="profile-page linkedin-page" id="browser-page-linkedin" role="tabpanel" aria-labelledby="browser-tab-linkedin" tabindex="0" hidden>
+          <div class="profile-service"><strong>Linked<span>in</span></strong><span>Professional profile preview</span></div>
+          <div class="linkedin-cover" aria-hidden="true"></div>
+          <div class="linkedin-profile-card">
+            <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/168938028?v=4" alt="DaKota LaFeber" width="110" height="110" />
+            <h2>DaKota LaFeber</h2><p>Chief Technology Officer at BBS Radio TV</p><p>Digital forensics · Cybersecurity · AI engineering</p><p class="profile-metadata">Houston, Texas</p>
+          </div>
+          <section class="linkedin-section"><h3>About</h3><p>I turn digital evidence and difficult engineering problems into tools people can trust. My work spans mobile forensics, security engineering, applied AI, and technical leadership.</p></section>
+          <section class="linkedin-section"><h3>Experience</h3><div id="browser-linkedin-experience"></div></section>
+          <section class="linkedin-section"><h3>Licenses &amp; certifications</h3><div id="browser-linkedin-credentials"></div></section>
+        </article>
+      </div>
+      <footer class="browser-status"><span id="browser-source-label">Profile preview</span><span>View external opens the full site in a new tab.</span></footer>
+    </section>
+
+    <section class="portfolio-app terminal-app is-closed" id="terminal-app" role="region" aria-label="Terminal window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Terminal title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/terminal.svg" alt="" width="22" height="22" draggable="false" /><strong>Terminal — DaKota OS</strong></div>
+        <div class="window-actions" aria-label="Terminal window controls">
+          <button type="button" data-window-action="minimize" aria-label="Minimize terminal">_</button>
+          <button type="button" data-window-action="maximize" aria-label="Maximize terminal">□</button>
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close terminal">×</button>
+        </div>
+      </div>
+      <div class="terminal-surface" id="terminal-surface">
+        <div class="terminal-output" id="terminal-output" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions text" tabindex="0">
+          <div class="terminal-welcome"><strong>DaKota OS [Version 1999.1]</strong><p>Portfolio terminal. Commands run in this browser.</p><p>Type <b>help</b> to see what you can do.</p></div>
+        </div>
+        <form id="terminal-form" class="terminal-prompt" autocomplete="off">
+          <label for="terminal-input" id="terminal-prompt-label">C:\Users\Guest&gt;</label>
+          <div class="terminal-command-row"><input id="terminal-input" name="command" type="text" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal command" aria-describedby="terminal-keyboard-help" /><button type="submit" aria-label="Run command">Run ↵</button></div>
+        </form>
+      </div>
+      <div class="terminal-quick-commands" role="group" aria-label="Try a terminal command"><button type="button" data-terminal-command="help">help</button><button type="button" data-terminal-command="projects">projects</button><button type="button" data-terminal-command="credentials">credentials</button><button type="button" data-terminal-command="open portfolio">open portfolio</button></div>
+      <footer class="terminal-status" id="terminal-keyboard-help"><span>↑ ↓ history · Tab complete · Ctrl+L clear</span><span id="terminal-session-state">Guest session</span></footer>
+    </section>
+
+    <section class="portfolio-app game-app is-closed" id="mahjongg-app" role="region" aria-label="Mahjongg window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Mahjongg title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/mahjongg.svg" alt="" width="22" height="22" draggable="false" /><strong>Mahjongg — DaKota OS</strong></div>
+        <div class="window-actions" aria-label="Mahjongg window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mahjongg">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mahjongg">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mahjongg">×</button></div>
+      </div>
+      <div class="game-body" id="mahjongg-game"><p class="game-message">Loading Mahjongg…</p></div>
+    </section>
+
+    <section class="portfolio-app game-app is-closed" id="solitaire-app" role="region" aria-label="Solitaire window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Solitaire title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/solitaire.svg" alt="" width="22" height="22" draggable="false" /><strong>Solitaire — DaKota OS</strong></div>
+        <div class="window-actions" aria-label="Solitaire window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Solitaire">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Solitaire">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Solitaire">×</button></div>
+      </div>
+      <div class="game-body" id="solitaire-game"><p class="game-message">Loading Solitaire…</p></div>
+    </section>
+
+    <section class="portfolio-app game-app is-closed" id="mines-app" role="region" aria-label="Mines window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Mines title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/mines.svg" alt="" width="22" height="22" draggable="false" /><strong>Mines — DaKota OS</strong></div>
+        <div class="window-actions" aria-label="Mines window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mines">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mines">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mines">×</button></div>
+      </div>
+      <div class="game-body" id="mines-game"><p class="game-message">Loading Mines…</p></div>
+    </section>
+
+    <dialog class="credential-modal" id="credential-modal" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Close credential details">×</button>
+      <div class="modal-code">CREDENTIAL / <span id="modal-code">ISC2-CC</span></div>
+      <div class="modal-seal"><span id="modal-initials">CC</span></div>
+      <p class="eyebrow" id="modal-issuer">ISC2</p>
+      <h2 id="modal-title">Certified in Cybersecurity</h2>
+      <p id="modal-detail"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-actions">
+        <a
+          class="button button-primary"
+          id="modal-credential"
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+        >View credential <span>↗</span></a>
+        <a
+          class="button button-outline"
+          id="modal-linkedin"
+          href="https://www.linkedin.com/in/dakota-lafeber2/details/certifications/"
+          target="_blank"
+          rel="noreferrer"
+        >View on LinkedIn <span>↗</span></a>
+      </div>
+    </dialog>
+
+    <script src="desktop.js?v=20260907" defer></script>
+    <script src="script.js?v=20260907" defer></script>
+    <script type="module" src="terminal.js?v=20260907"></script>
+    <script type="module" src="games.js?v=20260907"></script>
+  </body>
+</html>

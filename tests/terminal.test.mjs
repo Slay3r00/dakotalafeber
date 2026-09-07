@@ -42,7 +42,7 @@ test('browse the virtual files using Windows or Unix style paths', () => {
 
 test('desktop launch actions are limited to supported destinations', () => {
   const shell = session();
-  for (const target of ['portfolio', 'browser', 'github', 'linkedin', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact']) {
+  for (const target of ['portfolio', 'browser', 'github', 'linkedin', 'mahjongg', 'solitaire', 'mines', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact']) {
     assert.equal(shell.run(`open ${target}`).target, target);
   }
   assert.equal(shell.run('github').target, 'github');

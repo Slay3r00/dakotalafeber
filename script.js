@@ -165,6 +165,7 @@ const credentials = {
     title: "Offensive Security Capture the Flag — DNS Event",
     detail: "Challenge-based offensive security work focused on DNS investigation, enumeration, exploitation paths, and defensive understanding.",
     meta: ["ISSUED DEC 2024", "OFFENSIVE SECURITY", "CAPTURE THE FLAG", "DNS"],
+    url: "https://www.credly.com/badges/b46a105e-05a3-47b6-a076-90c4e6f58ddc",
   },
   "cisco-ceh": {
     code: "CISCO-EH",
@@ -173,6 +174,7 @@ const credentials = {
     title: "Cisco Certificate in Ethical Hacking",
     detail: "Applied study in ethical hacking methods, offensive security concepts, and responsible vulnerability analysis.",
     meta: ["ISSUED DEC 2024", "ETHICAL HACKING", "OFFENSIVE SECURITY"],
+    url: "https://www.credly.com/badges/6d762b12-e2d9-4a53-ac45-64e58628ed19",
   },
   aws: {
     code: "AWS-ACF",
@@ -181,6 +183,7 @@ const credentials = {
     title: "AWS Academy Graduate — AWS Academy Cloud Foundations",
     detail: "Foundational cloud fluency spanning AWS architecture, core services, security, pricing, and support.",
     meta: ["ISSUED MAY 2024", "CLOUD", "AWS ACADEMY GRADUATE"],
+    url: "https://www.credly.com/badges/42fd490c-4eee-4dc4-950a-9ba80a9e166e",
   },
   paloalto: {
     code: "PAN-CSF",
@@ -204,7 +207,8 @@ const credentials = {
     issuer: "Cyber Skyline",
     title: "NCL Spring 2024 Team Game",
     detail: "Team-based National Cyber League competition credential demonstrating applied cybersecurity problem solving under challenge conditions.",
-    meta: ["ISSUED MAY 2023", "CREDENTIAL AFFCQ5DFCE58", "VAPT", "TEAM GAME"],
+    meta: ["ISSUED MAY 2024", "CREDENTIAL AFFCQ5DFCE58", "VAPT", "TEAM GAME"],
+    url: "https://cyberskyline.com/report/AFFCQ5DFCE58",
   },
   "cisco-ethical-hacker": {
     code: "CISCO-EH-2024",
@@ -213,6 +217,7 @@ const credentials = {
     title: "Ethical Hacker",
     detail: "Training in ethical hacking methodology, vulnerability assessment, penetration testing, and responsible security practice.",
     meta: ["ISSUED APR 2024", "ETHICAL HACKING", "VAPT"],
+    url: "https://www.credly.com/badges/db0f3efe-2690-4e72-b1ae-400fe77bb134",
   },
   "google-cloud": {
     code: "GOOGLE-GCE",
@@ -229,6 +234,7 @@ const credentials = {
     title: "IT Essentials",
     detail: "Core technical knowledge of computer hardware, operating systems, networking, troubleshooting, and IT support workflows.",
     meta: ["ISSUED DEC 2023", "IT FUNDAMENTALS", "TROUBLESHOOTING"],
+    url: "https://www.credly.com/badges/974d4cf5-38fa-4edb-b75f-27cf78b8d78e",
   },
 };
 

@@ -71,6 +71,8 @@
 .sol-column .playing-card { top:calc(var(--card-position) * var(--card-step)); }
 .playing-card.selected-card { outline:3px solid #ffd95e; outline-offset:-3px; background:#fff2bc; }
 .playing-card.face-up:hover { filter:brightness(.96); }
+/* Face-down cards and covered placeholders pass clicks through to the column, so a run can be dropped anywhere on it. */
+.sol-column .playing-card.card-back,.sol-column .sol-empty[aria-hidden="true"] { pointer-events:none; }
 .hint-dest { outline:3px dashed #ffd95e; outline-offset:2px; border-radius:5px; }
 .stock-card.empty-card { font-size:32px; }
 

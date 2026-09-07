@@ -369,7 +369,7 @@ img {
   opacity: 0.72;
   background:
     linear-gradient(90deg, var(--ink) 0%, rgba(17, 17, 15, 0.8) 38%, rgba(17, 17, 15, 0.1) 100%),
-    url("assets/forensic-map.png") right center / cover no-repeat;
+    url("assets/forensic-map.webp") right center / cover no-repeat;
   transform: scale(1.035);
   transition: transform 0.2s linear;
 }
@@ -787,7 +787,7 @@ img {
   inset: 0;
   content: "";
   opacity: 0.35;
-  background: url("assets/forensic-map.png") center / cover;
+  background: url("assets/forensic-map.webp") center / cover;
   filter: grayscale(1);
 }
 
@@ -1574,7 +1574,7 @@ img {
   position: absolute;
   inset: 0;
   opacity: 0.42;
-  background: linear-gradient(90deg, rgba(17, 17, 15, 0.9) 0%, rgba(17, 17, 15, 0.15) 100%), url("assets/forensic-map.png") center / cover;
+  background: linear-gradient(90deg, rgba(17, 17, 15, 0.9) 0%, rgba(17, 17, 15, 0.15) 100%), url("assets/forensic-map.webp") center / cover;
 }
 
 .contact::before {
