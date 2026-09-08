@@ -1,7 +1,7 @@
 // A small command interpreter for portfolio content and desktop actions.
 // It has no operating-system, network-command, or JavaScript evaluation interface.
 const HOME = 'C:\\Users\\Guest';
-const TARGETS = ['portfolio', 'browser', 'github', 'linkedin', 'mahjongg', 'solitaire', 'mines', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact'];
+const TARGETS = ['portfolio', 'browser', 'github', 'linkedin', 'mahjongg', 'solitaire', 'mines', 'settings', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact'];
 const COMMANDS = {
   help: 'help [command]       Show commands or usage for one command',
   about: 'about                Read about DaKota and his work',
@@ -46,15 +46,17 @@ function tokenize(line) {
   return args;
 }
 
-export function createTerminal(getData, now = () => new Date()) {
+export function createTerminal(getData, now = () => new Date(), getTheme = () => 'windows') {
   let cwd = '/';
   const history = [];
-  const displayPath = path => HOME + (path === '/' ? '' : path.replaceAll('/', '\\'));
+  const displayPath = path => getTheme() === 'linux' ? '/home/guest' + (path === '/' ? '' : path) : HOME + (path === '/' ? '' : path.replaceAll('/', '\\'));
   function resolvePath(value = '.') {
     let path = value.replaceAll('\\', '/');
     if (/^C:\/Users\/Guest(?:\/|$)/i.test(path)) path = path.slice(HOME.length) || '/';
     else if (/^[a-z]:/i.test(path)) throw new Error('This terminal contains the portfolio files in C:\\Users\\Guest.');
     if (path === '~') path = '/';
+    else if (path.startsWith('~/')) path = path.slice(1);
+    if (/^\/home\/guest(?:\/|$)/i.test(path)) path = path.slice('/home/guest'.length) || '/';
     const parts = path.startsWith('/') ? [] : cwd.split('/').filter(Boolean);
     for (const part of path.split('/')) {
       if (!part || part === '.') continue;
@@ -168,5 +170,5 @@ export function createTerminal(getData, now = () => new Date()) {
     candidates = candidates.filter(candidate => candidate.startsWith(partial.toLowerCase()));
     return { value: candidates.length === 1 ? rawCommand + space + candidates[0] : line, candidates };
   }
-  return { run, complete, get prompt() { return displayPath(cwd) + '>'; }, get history() { return [...history]; } };
+  return { run, complete, get prompt() { return getTheme() === 'linux' ? `guest@dakota:~${cwd === '/' ? '' : cwd}$` : displayPath(cwd) + '>'; }, get history() { return [...history]; } };
 }

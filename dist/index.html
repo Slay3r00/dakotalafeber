@@ -38,6 +38,8 @@
     <link rel="stylesheet" href="terminal.css?v=2001-2" />
     <link rel="stylesheet" href="games.css?v=20260907" />
     <link rel="stylesheet" href="cursor.css?v=windows99-1" />
+    <link rel="stylesheet" href="settings.css?v=desktop-themes1" />
+    <script src="settings.js?v=desktop-themes1"></script>
   </head>
   <body class="desktop-mode">
     <a class="skip-link" href="#work">Skip to projects</a>
@@ -103,6 +105,7 @@
           <button type="button" data-game-open="mahjongg"><img src="assets/mahjongg.svg" alt="" /><span><strong>Mahjongg</strong><small>Match the tiles</small></span></button>
           <button type="button" data-game-open="solitaire"><img src="assets/solitaire.svg" alt="" /><span><strong>Solitaire</strong><small>Klondike · draw one</small></span></button>
           <button type="button" data-game-open="mines"><img src="assets/mines.svg" alt="" /><span><strong>Mines</strong><small>Classic minesweeper</small></span></button>
+          <button type="button" id="start-settings" data-settings-open><img src="assets/settings.svg" alt="" /><span><strong>Settings</strong><small>Theme, wallpaper &amp; preferences</small></span></button>
         </div>
         <div class="start-menu-footer"><span>◉</span> Secure local session</div>
       </aside>
@@ -117,6 +120,7 @@
         <button class="taskbar-app" id="taskbar-mahjongg" type="button" aria-label="Mahjongg" title="Mahjongg" hidden><img src="assets/mahjongg.svg" alt="" /><span>Mahjongg</span></button>
         <button class="taskbar-app" id="taskbar-solitaire" type="button" aria-label="Solitaire" title="Solitaire" hidden><img src="assets/solitaire.svg" alt="" /><span>Solitaire</span></button>
         <button class="taskbar-app" id="taskbar-mines" type="button" aria-label="Mines" title="Mines" hidden><img src="assets/mines.svg" alt="" /><span>Mines</span></button>
+        <button class="taskbar-app" id="taskbar-settings" type="button" aria-label="Settings" title="Settings" hidden><img src="assets/settings.svg" alt="" /><span>Settings</span></button>
         </div>
         <div class="system-tray"><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
       </div>
@@ -820,6 +824,34 @@
       <div class="game-body" id="mines-game"><p class="game-message">Loading Mines…</p></div>
     </section>
 
+    <section class="portfolio-app is-closed" id="settings-app" role="region" aria-label="Desktop settings window" aria-hidden="true" inert>
+      <div class="portfolio-titlebar" tabindex="0" aria-label="Settings title bar. Drag or use arrow keys to move; double-click to maximize.">
+        <div class="portfolio-title"><img src="assets/settings.svg" alt="" width="22" height="22" draggable="false" /><strong>Settings — DaKota OS</strong></div>
+        <div class="window-actions" aria-label="Settings window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Settings">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Settings">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Settings">×</button></div>
+      </div>
+      <div class="settings-body">
+        <div class="settings-heading"><img src="assets/settings.svg" alt="" width="48" height="48" /><div><h2>Make yourself at home.</h2><p>Choose how your desktop looks and feels.</p></div></div>
+        <form id="desktop-settings-form">
+          <fieldset class="settings-fieldset">
+            <legend>Desktop theme</legend>
+            <div class="desktop-theme-options">
+              <label class="desktop-theme-choice"><input type="radio" name="desktop-theme" value="windows" data-preference="theme" checked /><span class="theme-choice-card"><span class="theme-preview windows-preview" aria-hidden="true"><span class="preview-window"></span><span class="preview-panel"></span></span><strong>Windows</strong></span></label>
+              <label class="desktop-theme-choice"><input type="radio" name="desktop-theme" value="linux" data-preference="theme" /><span class="theme-choice-card"><span class="theme-preview linux-preview" aria-hidden="true"><span class="preview-window"></span><span class="preview-panel"></span></span><strong>Linux</strong></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-fieldset">
+            <legend>Appearance &amp; comfort</legend>
+            <label class="settings-row"><span><strong>Wallpaper</strong><small>A backdrop for your desktop.</small></span><select data-preference="wallpaper"><option value="theme">Theme default</option><option value="teal">Teal</option><option value="dusk">Dusk</option><option value="midnight">Midnight</option></select></label>
+            <label class="settings-row"><span><strong>Cursor</strong><small>Classic in Windows; system in Linux.</small></span><select data-preference="cursor"><option value="theme">Match desktop</option><option value="system">System cursor</option></select></label>
+            <label class="settings-row"><span><strong>Reduce motion</strong><small>Limit animations and pointer effects. Your device’s reduced-motion preference is always respected.</small></span><input type="checkbox" data-preference="reduceMotion" /></label>
+            <label class="settings-row"><span><strong>24-hour clock</strong><small>Show 18:30 instead of 6:30 PM.</small></span><input type="checkbox" data-preference="clock24" /></label>
+          </fieldset>
+          <div class="settings-actions"><button type="button" id="settings-arrange">Arrange desktop icons</button><button type="button" id="settings-reset">Restore default settings</button></div>
+          <p class="settings-status" id="settings-status" role="status">Changes apply instantly and are saved on this device.</p>
+        </form>
+      </div>
+    </section>
+
     <dialog class="credential-modal" id="credential-modal" aria-labelledby="modal-title">
       <button class="modal-close" type="button" aria-label="Close credential details">×</button>
       <div class="modal-code">CREDENTIAL / <span id="modal-code">ISC2-CC</span></div>
@@ -846,9 +878,9 @@
       </div>
     </dialog>
 
-    <script src="desktop.js?v=20260907" defer></script>
-    <script src="script.js?v=20260907" defer></script>
-    <script type="module" src="terminal.js?v=20260907"></script>
+    <script src="desktop.js?v=desktop-themes1" defer></script>
+    <script src="script.js?v=desktop-themes1" defer></script>
+    <script type="module" src="terminal.js?v=desktop-themes1"></script>
     <script type="module" src="games.js?v=20260907"></script>
   </body>
 </html>

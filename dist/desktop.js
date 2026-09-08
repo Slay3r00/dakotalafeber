@@ -171,6 +171,7 @@
   const browser = registerApp('browser-app', 'taskbar-browser', 'desktop-browser-icon');
   const terminal = registerApp('terminal-app', 'taskbar-terminal', 'desktop-terminal-icon');
   const games = Object.fromEntries(['mahjongg', 'solitaire', 'mines'].map(name => [name, registerApp(`${name}-app`, `taskbar-${name}`, `desktop-${name}-icon`)]));
+  const settings = registerApp('settings-app', 'taskbar-settings', 'start-button');
   let firstPortfolioOpen = true;
   function openPortfolio() {
     portfolio.show();
@@ -224,6 +225,11 @@
       save();
     });
     window.addEventListener('resize', () => placedByVisitor ? place(container.offsetLeft, container.offsetTop) : defaultPosition());
+    document.addEventListener('desktop:arrange-icons', () => {
+      placedByVisitor = false;
+      try { localStorage.removeItem(key); } catch {}
+      defaultPosition();
+    });
   });
   window.addEventListener('resize', () => apps.forEach(app => { if (app.rect) app.fit(); }));
 
@@ -237,6 +243,7 @@
   });
   all('[data-desktop-open]').forEach(button => button.addEventListener('click', openPortfolio));
   all('[data-terminal-open]').forEach(button => button.addEventListener('click', () => terminal.show()));
+  all('[data-settings-open]').forEach(button => button.addEventListener('click', () => settings.show()));
   all('[data-game-open]').forEach(button => button.addEventListener('click', () => games[button.dataset.gameOpen]?.show()));
   document.addEventListener('desktop:terminal-exit', () => terminal.hide(true));
   document.addEventListener('desktop:launch', event => {
@@ -244,6 +251,7 @@
     if (['github', 'linkedin'].includes(target)) openBrowser(target);
     else if (target === 'browser') openBrowser();
     else if (target === 'portfolio') openPortfolio();
+    else if (target === 'settings') settings.show();
     else if (games[target]) games[target].show();
     else if (['work', 'expertise', 'experience', 'credentials', 'activity', 'contact'].includes(target)) {
       openPortfolio();
@@ -262,7 +270,14 @@
   }
   openHashTarget();
   window.addEventListener('hashchange', openHashTarget);
-  function updateClock() { $('#desktop-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()); }
+  function updateClock() {
+    const clock24 = window.desktopPreferences?.get().clock24;
+    $('#desktop-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: clock24 ? 'h23' : 'h12' }).format(new Date());
+  }
+  document.addEventListener('desktop:preferences', () => {
+    updateClock();
+    apps.forEach(app => { if (app.rect) app.fit(); });
+  });
   updateClock();
   setInterval(updateClock, 30000);
 

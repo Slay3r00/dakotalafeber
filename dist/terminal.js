@@ -1,4 +1,4 @@
-import { createTerminal } from './terminal-core.mjs?v=20260907';
+import { createTerminal } from './terminal-core.mjs?v=desktop-themes1';
 
 const app = document.getElementById('terminal-app');
 const form = document.getElementById('terminal-form');
@@ -25,7 +25,14 @@ function getData() {
   };
 }
 
-const terminal = createTerminal(getData);
+const terminal = createTerminal(getData, undefined, () => window.desktopPreferences?.get().theme || 'windows');
+function syncDesktopTheme() {
+  promptLabel.textContent = terminal.prompt;
+  const welcome = output.querySelector('.terminal-welcome strong');
+  if (welcome) welcome.textContent = window.desktopPreferences?.get().theme === 'linux' ? 'DaKota Linux · Portfolio shell' : 'DaKota OS [Version 1999.1]';
+}
+document.addEventListener('desktop:preferences', syncDesktopTheme);
+syncDesktopTheme();
 let historyIndex = 0;
 let draft = '';
 function scrollToPrompt() { surface.scrollTop = surface.scrollHeight; }

@@ -346,6 +346,7 @@ if (finePointer) {
   let cursorY = pointerY;
 
   window.addEventListener("mousemove", (event) => {
+    if (document.documentElement.dataset.desktopMotion === 'reduced') return;
     pointerX = event.clientX;
     pointerY = event.clientY;
     const heroArt = document.querySelector(".hero-art");
@@ -369,6 +370,7 @@ if (finePointer) {
 
   document.querySelectorAll(".magnetic").forEach((element) => {
     element.addEventListener("mousemove", (event) => {
+      if (document.documentElement.dataset.desktopMotion === 'reduced') return;
       const box = element.getBoundingClientRect();
       const x = event.clientX - box.left - box.width / 2;
       const y = event.clientY - box.top - box.height / 2;
@@ -381,6 +383,7 @@ if (finePointer) {
 
   document.querySelectorAll(".tilt-card").forEach((card) => {
     card.addEventListener("mousemove", (event) => {
+      if (document.documentElement.dataset.desktopMotion === 'reduced') return;
       const box = card.getBoundingClientRect();
       const rx = ((event.clientY - box.top) / box.height - 0.5) * -8;
       const ry = ((event.clientX - box.left) / box.width - 0.5) * 8;
