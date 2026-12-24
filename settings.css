@@ -66,8 +66,8 @@
 [data-desktop-theme='linux'] .start-menu-user img { border:0; }
 [data-desktop-theme='linux'] .start-menu-user strong { text-shadow:none; font-size:17px; }
 [data-desktop-theme='linux'] .start-menu-links { background:#202724; }
-[data-desktop-theme='linux'] .start-menu-links :is(a,button) { color:#edf2ef; border-radius:5px; font-family:Arial,sans-serif; }
-[data-desktop-theme='linux'] .start-menu-links :is(a,button):hover { color:#fff; background:#394d3d; }
+[data-desktop-theme='linux'] .start-menu-links button { color:#edf2ef; border-radius:5px; font-family:Arial,sans-serif; }
+[data-desktop-theme='linux'] .start-menu-links button:hover { color:#fff; background:#394d3d; }
 [data-desktop-theme='linux'] .start-menu-links small { color:#b4c3ba; }
 [data-desktop-theme='linux'] .shortcut-glyph { background:#445b4a; }
 [data-desktop-theme='linux'] .start-menu-footer { color:#b4c3ba; background:#28352c; }

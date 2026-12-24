@@ -139,108 +139,6 @@ const fallbackActivity = [
   },
 ];
 
-const credentials = {
-  isc2: {
-    code: "ISC2-CC",
-    initials: "CC",
-    issuer: "ISC2",
-    title: "Certified in Cybersecurity (CC)",
-    detail: "Validates foundational knowledge across cybersecurity principles, governance, risk management, compliance, access controls, network security, and security operations.",
-    meta: ["ISSUED JUN 2026", "EXPIRES JUN 2029", "CYBERSECURITY", "GRC"],
-    url: "https://www.credly.com/badges/a97fb0a9-f112-4462-977b-678cb0203c21/linked_in_profile",
-  },
-  ecdfp: {
-    code: "INE-ECDFP",
-    initials: "INE",
-    issuer: "INE",
-    title: "Certified Digital Forensics Professional",
-    detail: "Professional-level digital forensics credential covering evidence acquisition, forensic analysis, investigative workflows, and clear technical report writing.",
-    meta: ["ISSUED JUL 2025", "CREDENTIAL 154073205", "DIGITAL FORENSICS", "REPORT WRITING"],
-    url: "https://certs.ine.com/363b2b96-df73-4fdc-b6bb-1a6de5a023f7",
-  },
-  "cisco-dns": {
-    code: "CISCO-DNS-CTF",
-    initials: "DNS",
-    issuer: "Cisco",
-    title: "Offensive Security Capture the Flag — DNS Event",
-    detail: "Challenge-based offensive security work focused on DNS investigation, enumeration, exploitation paths, and defensive understanding.",
-    meta: ["ISSUED DEC 2024", "OFFENSIVE SECURITY", "CAPTURE THE FLAG", "DNS"],
-    url: "https://www.credly.com/badges/b46a105e-05a3-47b6-a076-90c4e6f58ddc",
-  },
-  "cisco-eh-certificate": {
-    code: "CISCO-EH",
-    initials: "EH",
-    issuer: "Cisco",
-    title: "Cisco Certificate in Ethical Hacking",
-    detail: "Applied study in ethical hacking methods, offensive security concepts, and responsible vulnerability analysis.",
-    meta: ["ISSUED DEC 2024", "ETHICAL HACKING", "OFFENSIVE SECURITY"],
-    url: "https://www.credly.com/badges/6d762b12-e2d9-4a53-ac45-64e58628ed19",
-  },
-  aws: {
-    code: "AWS-ACF",
-    initials: "AW",
-    issuer: "Amazon Web Services",
-    title: "AWS Academy Graduate — AWS Academy Cloud Foundations",
-    detail: "Foundational cloud fluency spanning AWS architecture, core services, security, pricing, and support.",
-    meta: ["ISSUED MAY 2024", "CLOUD", "AWS ACADEMY GRADUATE"],
-    url: "https://www.credly.com/badges/42fd490c-4eee-4dc4-950a-9ba80a9e166e",
-  },
-  paloalto: {
-    code: "PAN-CSF",
-    initials: "CS",
-    issuer: "Palo Alto Networks",
-    title: "Cloud Security Fundamentals",
-    detail: "Core practices for securing cloud environments, understanding modern threats, and applying cloud security controls.",
-    meta: ["ISSUED APR 2024", "CREDENTIAL 308971836", "CLOUD SECURITY"],
-  },
-  uscc: {
-    code: "USCC-CAMP",
-    initials: "US",
-    issuer: "USCC",
-    title: "USCC Cyber Camp",
-    detail: "Intensive hands-on cybersecurity training and challenge-based learning through the US Cyber Challenge program.",
-    meta: ["ISSUED AUG 2024", "CYBER CAMP", "HANDS-ON"],
-  },
-  ncl: {
-    code: "NCL-TEAM",
-    initials: "NCL",
-    issuer: "Cyber Skyline",
-    title: "NCL Spring 2024 Team Game",
-    detail: "Team-based National Cyber League competition credential demonstrating applied cybersecurity problem solving under challenge conditions.",
-    meta: ["ISSUED MAY 2024", "CREDENTIAL AFFCQ5DFCE58", "VAPT", "TEAM GAME"],
-    url: "https://cyberskyline.com/report/AFFCQ5DFCE58",
-  },
-  "cisco-ethical-hacker": {
-    code: "CISCO-EH-2024",
-    initials: "EH",
-    issuer: "Cisco",
-    title: "Ethical Hacker",
-    detail: "Training in ethical hacking methodology, vulnerability assessment, penetration testing, and responsible security practice.",
-    meta: ["ISSUED APR 2024", "ETHICAL HACKING", "VAPT"],
-    url: "https://www.credly.com/badges/db0f3efe-2690-4e72-b1ae-400fe77bb134",
-  },
-  "google-cloud": {
-    code: "GOOGLE-GCE",
-    initials: "GC",
-    issuer: "Google",
-    title: "Google Cloud Essentials",
-    detail: "Foundational understanding of Google Cloud Platform services, cloud concepts, and practical cloud workflows.",
-    meta: ["ISSUED APR 2024", "CREDENTIAL 8753305", "GOOGLE CLOUD PLATFORM"],
-  },
-  "cisco-it": {
-    code: "CISCO-ITE",
-    initials: "IT",
-    issuer: "Cisco",
-    title: "IT Essentials",
-    detail: "Core technical knowledge of computer hardware, operating systems, networking, troubleshooting, and IT support workflows.",
-    meta: ["ISSUED DEC 2023", "IT FUNDAMENTALS", "TROUBLESHOOTING"],
-    url: "https://www.credly.com/badges/974d4cf5-38fa-4edb-b75f-27cf78b8d78e",
-  },
-};
-
-const boot = document.querySelector(".boot-screen");
-window.setTimeout(() => boot?.classList.add("done"), 850);
-
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
 const timeElement = document.getElementById("local-time");
@@ -276,7 +174,6 @@ document.querySelectorAll(".reveal").forEach((element, index) => {
 
 const header = document.querySelector(".site-header");
 const progress = document.querySelector(".scroll-progress");
-let lastScroll = 0;
 
 function handleScroll() {
   const current = portfolioWindowBody?.scrollTop ?? window.scrollY;
@@ -285,8 +182,6 @@ function handleScroll() {
     : document.documentElement.scrollHeight - window.innerHeight;
   progress.style.width = `${max > 0 ? (current / max) * 100 : 0}%`;
   header.classList.toggle("fixed", current > 100);
-  header.classList.toggle("hidden", current > lastScroll && current > 500 && !document.body.classList.contains("menu-open"));
-  lastScroll = current;
 }
 
 (portfolioWindowBody || window).addEventListener("scroll", handleScroll, { passive: true });
@@ -339,33 +234,14 @@ themeButton.addEventListener("click", () => {
 
 const finePointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
 if (finePointer) {
-  const cursor = document.querySelector(".cursor");
-  let pointerX = window.innerWidth / 2;
-  let pointerY = window.innerHeight / 2;
-  let cursorX = pointerX;
-  let cursorY = pointerY;
-
   window.addEventListener("mousemove", (event) => {
     if (document.documentElement.dataset.desktopMotion === 'reduced') return;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
     const heroArt = document.querySelector(".hero-art");
     if ((portfolioWindowBody?.scrollTop ?? window.scrollY) < window.innerHeight && heroArt) {
       const dx = (event.clientX / window.innerWidth - 0.5) * 10;
       const dy = (event.clientY / window.innerHeight - 0.5) * 7;
       heroArt.style.transform = `scale(1.035) translate(${dx}px, ${dy}px)`;
     }
-  });
-
-  // CSS image cursors follow the pointer exactly, including inside dialog top layers.
-
-  // Delegated so links rendered later (repo cards, activity rows) get the hover cursor too.
-  document.addEventListener("mouseover", (event) => {
-    if (event.target.closest("a, button, .tilt-card")) cursor.classList.add("hover");
-  });
-  document.addEventListener("mouseout", (event) => {
-    const source = event.target.closest("a, button, .tilt-card");
-    if (source && !source.contains(event.relatedTarget)) cursor.classList.remove("hover");
   });
 
   document.querySelectorAll(".magnetic").forEach((element) => {
@@ -796,32 +672,35 @@ loadActivity();
 
 const modal = document.getElementById("credential-modal");
 
-function openCredential(key) {
-  const record = credentials[key];
-  if (!record) return;
-  document.getElementById("modal-code").textContent = record.code;
-  document.getElementById("modal-initials").textContent = record.initials;
-  document.getElementById("modal-issuer").textContent = record.issuer;
-  document.getElementById("modal-title").textContent = record.title;
-  document.getElementById("modal-detail").textContent = record.detail;
-  const meta = document.getElementById("modal-meta");
-  meta.replaceChildren(...record.meta.map((item) => {
+// Each credential card in index.html holds its complete record; nothing is repeated here.
+function openCredential(card) {
+  const text = (selector) => card.querySelector(selector).textContent.trim();
+  const { code, credentialId, url } = card.dataset;
+  const [issued, expires] = text(".credential-year").split("—");
+  const tags = [...card.querySelectorAll(".credential-record i")].map((item) => item.textContent);
+  const facts = [`ISSUED ${issued}`, expires && `EXPIRES ${expires}`, credentialId && `CREDENTIAL ${credentialId}`, ...tags].filter(Boolean);
+  document.getElementById("modal-code").textContent = code;
+  document.getElementById("modal-initials").textContent = text(".credential-seal");
+  document.getElementById("modal-issuer").textContent = text("em");
+  document.getElementById("modal-title").textContent = text("strong");
+  document.getElementById("modal-detail").textContent = text(".credential-record span");
+  document.getElementById("modal-meta").replaceChildren(...facts.map((fact) => {
     const span = document.createElement("span");
-    span.textContent = item;
+    span.textContent = fact;
     return span;
   }));
   const credentialLink = document.getElementById("modal-credential");
   const linkedinLink = document.getElementById("modal-linkedin");
-  credentialLink.hidden = !record.url;
-  credentialLink.href = record.url || "#";
-  linkedinLink.classList.toggle("button-primary", !record.url);
-  linkedinLink.classList.toggle("button-outline", Boolean(record.url));
+  credentialLink.hidden = !url;
+  credentialLink.href = url || "#";
+  linkedinLink.classList.toggle("button-primary", !url);
+  linkedinLink.classList.toggle("button-outline", Boolean(url));
   document.body.classList.add("modal-open");
   modal.showModal();
 }
 
 document.querySelectorAll(".credential-card").forEach((card) => {
-  card.addEventListener("click", () => openCredential(card.dataset.credential));
+  card.addEventListener("click", () => openCredential(card));
 });
 
 function closeCredential() {
@@ -858,15 +737,15 @@ document.querySelectorAll("[data-stage]").forEach((button) => {
   });
 });
 
-const credentialCategories = { isc2:"security", ecdfp:"forensics", "cisco-dns":"security", "cisco-eh-certificate":"security", aws:"cloud", paloalto:"cloud", uscc:"security", ncl:"security", "cisco-ethical-hacker":"security", "google-cloud":"cloud", "cisco-it":"cloud" };
-document.querySelectorAll("[data-category]").forEach((button) => {
+const categoryButtons = document.querySelectorAll(".credential-filters [data-category]");
+categoryButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-category]").forEach((item) => {
+    categoryButtons.forEach((item) => {
       item.classList.toggle("active", item === button);
       item.setAttribute("aria-pressed", String(item === button));
     });
     document.querySelectorAll(".credential-card").forEach((card) => {
-      card.hidden = button.dataset.category !== "all" && credentialCategories[card.dataset.credential] !== button.dataset.category;
+      card.hidden = button.dataset.category !== "all" && card.dataset.category !== button.dataset.category;
       if (!card.hidden) card.classList.add("visible");
     });
   });

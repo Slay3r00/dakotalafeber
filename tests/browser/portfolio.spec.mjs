@@ -57,7 +57,7 @@ test('saved project data is used when GitHub refuses the request', async ({ brow
 test('credentials filter by category and open their record', async ({ page }) => {
   await page.goto('/');
   await openApp(page, 'portfolio');
-  await page.locator('[data-category="forensics"]').click();
+  await page.locator('.credential-filters [data-category="forensics"]').click();
   await expect(page.locator('.credential-card:visible')).toHaveCount(1);
   await page.locator('.credential-card:visible').click();
   await expect(page.locator('#credential-modal')).toBeVisible();

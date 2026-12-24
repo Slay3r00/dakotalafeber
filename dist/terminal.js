@@ -1,4 +1,4 @@
-import { createTerminal } from './terminal-core.mjs?v=desktop-themes1';
+import { createTerminal } from './terminal-core.mjs?v=a4fd80eb';
 
 const app = document.getElementById('terminal-app');
 const form = document.getElementById('terminal-form');
@@ -15,10 +15,10 @@ const all = selector => [...document.querySelectorAll(selector)];
 
 function getData() {
   return {
-    about: `DaKota LaFeber\nChief Technology Officer · BBS Radio TV\nHouston, Texas\n\n${text('.hero-intro')}\n\n${text('.manifesto-note')}`,
+    about: `DaKota LaFeber\n${text('.timeline-role h3')}\n${text('.timeline-role p')}\n\n${text('.hero-intro')}\n\n${text('.manifesto-note')}`,
     skills: all('.expertise-card').map(card => `${text('h3', card)}\n${[...card.querySelectorAll('li')].map(item => '  • ' + item.textContent.trim()).join('\n')}`).join('\n\n'),
     experience: all('.timeline-row').map(row => `${text('.timeline-role h3', row)}\n${text('.timeline-role p', row)}\n${text('.timeline-date', row)}\n${text('.timeline-detail p', row)}`).join('\n\n'),
-    credentials: all('.credential-card').map(card => `${text('strong', card)}${card.dataset.credential === 'ecdfp' ? ' (eCDFP)' : ''}\n${text('em', card)} · ${text('.credential-year', card)}`).join('\n\n'),
+    credentials: all('.credential-card').map(card => `${text('strong', card)}\n${text('em', card)} · ${text('.credential-year', card)}`).join('\n\n'),
     links: 'Portfolio: https://dakotalafeber.dev\nGitHub: https://github.com/Slay3r00\nLinkedIn: https://www.linkedin.com/in/dakota-lafeber2\n\nUse open portfolio, github, or linkedin to open a desktop app.',
     source: text('#api-status') || 'Loading GitHub data',
     repos: all('#repo-grid .repo-card').map(card => ({ name: text('h3', card), description: text('p', card), language: text('.repo-meta span', card), url: card.href })),

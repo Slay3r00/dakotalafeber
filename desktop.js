@@ -333,6 +333,9 @@
     if (className) element.className = className;
     return element;
   }
+  // The first row of the timeline is the current job; every other mention is filled from it.
+  const [company] = $('.timeline-role p').textContent.split(' · ');
+  $('#browser-linkedin-role').textContent = `${$('.timeline-role h3').textContent} at ${company}`;
   all('.timeline-row').forEach(row => {
     const entry = textElement('div', '', 'profile-entry');
     entry.append(textElement('h4', $('.timeline-role h3', row).textContent), textElement('p', $('.timeline-role p', row).textContent), textElement('p', $('.timeline-date', row).textContent, 'profile-metadata'));
@@ -340,8 +343,7 @@
   });
   all('.credential-card').forEach(card => {
     const entry = textElement('div', '', 'profile-entry');
-    const title = $('.credential-card[data-credential="ecdfp"]') === card ? 'Certified Digital Forensics Professional (eCDFP)' : $('strong', card).textContent;
-    entry.append(textElement('h4', title), textElement('p', $('em', card).textContent), textElement('p', $('.credential-year', card).textContent, 'profile-metadata'));
+    entry.append(textElement('h4', $('strong', card).textContent), textElement('p', $('em', card).textContent), textElement('p', $('.credential-year', card).textContent, 'profile-metadata'));
     $('#browser-linkedin-credentials').append(entry);
   });
   document.addEventListener('desktop:github', event => {

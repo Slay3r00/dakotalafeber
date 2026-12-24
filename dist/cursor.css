@@ -2,9 +2,9 @@
    precisely and continue to work above modal dialog top layers. */
 @media (pointer:fine) {
   :root {
-    --windows-arrow:url("assets/windows-arrow.svg") 2 2;
-    --windows-hand:url("assets/windows-hand.svg") 14 3;
-    --windows-text:url("assets/windows-text.svg") 16 16;
+    --windows-arrow:url("assets/windows-arrow.svg?v=5e37f618") 2 2;
+    --windows-hand:url("assets/windows-hand.svg?v=777567d0") 14 3;
+    --windows-text:url("assets/windows-text.svg?v=886b1d4e") 16 16;
   }
 
   html,body,body.modal-open,.credential-modal,.credential-modal::backdrop,

@@ -66,8 +66,6 @@ body.desktop-mode {
 .desktop-icon-image img { width:58px; height:58px; }
 .desktop-icon-label { padding:2px 4px; }
 .desktop-icon.selected .desktop-icon-label { background:#0b4fbd; outline:1px dotted #fff; }
-.desktop-instruction { position:static; margin:6px 0 0; width:100%; text-align:center; color:rgba(255,255,255,.88); font:12px/1.5 Tahoma,Verdana,sans-serif; text-shadow:1px 1px 2px #00375c; pointer-events:none; }
-.desktop-touch-instruction { display:none; }
 
 .desktop-taskbar { position:fixed; z-index:80; left:0; right:0; bottom:0; height:40px; display:flex; align-items:center; gap:3px; color:#fff; background:linear-gradient(#3169e7 0%,#1e52cd 50%,#1943b3 100%); border-top:2px solid #3f83f7; box-shadow:0 -1px #0b3a9e; font-family:Tahoma,Verdana,sans-serif; }
 .start-button { align-self:stretch; min-width:106px; padding:0 15px 1px 10px; display:flex; align-items:center; gap:7px; color:#fff; border:0; border-radius:0 14px 14px 0; background:linear-gradient(#5eb34a,#2f8f27 56%,#1f7520); box-shadow:inset -2px 0 3px rgba(4,70,9,.6),inset 0 2px rgba(255,255,255,.3); font:italic 700 18px/1 Tahoma,Verdana,sans-serif; text-shadow:1px 1px #174c14; }
@@ -89,14 +87,14 @@ body.desktop-mode {
 .start-menu-user img { width:48px; height:48px; border:2px solid #fff; border-radius:5px; }
 .start-menu-user strong { font-size:18px; text-shadow:1px 1px #123b80; }
 .start-menu-links { padding:10px 7px; background:#fff; }
-.start-menu-links a,.start-menu-links button { width:100%; min-height:58px; padding:7px 10px; display:flex; align-items:center; gap:12px; color:#191919; text-decoration:none; border:0; background:transparent; text-align:left; font-family:Tahoma,sans-serif; }
-.start-menu-links a:hover,.start-menu-links button:hover { color:#fff; background:#316ac5; }
+.start-menu-links button { width:100%; min-height:58px; padding:7px 10px; display:flex; align-items:center; gap:12px; color:#191919; text-decoration:none; border:0; background:transparent; text-align:left; font-family:Tahoma,sans-serif; }
+.start-menu-links button:hover { color:#fff; background:#316ac5; }
 .start-menu-links img,.shortcut-glyph { width:36px; height:36px; flex:0 0 auto; }
 .shortcut-glyph { display:grid; place-items:center; color:#fff; background:#2862bc; border-radius:4px; font-weight:700; }
 .start-menu-links span:last-child { display:grid; gap:3px; }
 .start-menu-links strong { font-size:14px; }
 .start-menu-links small { font-size:12px; color:#626262; }
-.start-menu-links :is(a,button):hover small { color:#eaf2ff; }
+.start-menu-links button:hover small { color:#eaf2ff; }
 .start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:12px; text-align:right; }
 .start-menu-footer span { color:#70ff6d; }
 
@@ -139,11 +137,6 @@ body.desktop-mode {
   .taskbar-app { padding-inline:6px; }
   .window-actions button { width:32px; height:30px; }
   .portfolio-titlebar { flex-basis:40px; }
-}
-
-@media (pointer:coarse) {
-  .desktop-mouse-instruction { display:none; }
-  .desktop-touch-instruction { display:inline; }
 }
 
 .browser-app { top:56px; left:max(40px,calc((100vw - 960px)/2)); width:min(960px,calc(100vw - 80px)); height:calc(100dvh - 130px); font-family:Tahoma,Verdana,sans-serif; }

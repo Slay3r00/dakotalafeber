@@ -1,8 +1,8 @@
 # dakotalafeber.dev
 
-Interactive portfolio for DaKota LaFeber, built as a dependency-free static site.
+DaKota LaFeber's interactive portfolio: a small desktop that runs in the browser, with the portfolio, a profile browser, a terminal, three games and a settings app. It is plain HTML, CSS and JavaScript, with nothing to install in production.
 
-## Run locally
+## Run it
 
 ```bash
 npm run dev
@@ -10,21 +10,41 @@ npm run dev
 
 Then open `http://localhost:4173`.
 
-## Deploy
+## Test it
 
-The repository is ready for GitHub Pages. `CNAME` points Pages to `dakotalafeber.dev`.
-Set the Pages source to the repository root on the default branch, then configure the domain's DNS records to point to GitHub Pages.
+```bash
+npm install
+npm test
+npx playwright install chromium
+npm run test:browser
+```
 
-## Content model
+- `npm test` checks the game, terminal and settings logic, and that the page's content agrees with itself.
+- `npm run test:browser` checks the desktop, portfolio and accessibility in a real browser. It starts its own server and never contacts GitHub. To use a browser you already have, set `BROWSER_PATH` to its executable and skip the Playwright download.
 
-- GitHub profile and repositories are loaded live from the public GitHub API.
-- The "Recent activity" section streams the public events feed (pushes, pull requests, issues, stars, forks, releases) from `/users/Slay3r00/events/public`. GitHub keeps roughly 90 days of public events. Pull request titles are looked up separately because the events feed omits them.
-- Local fallback snapshots keep the project grid and activity log usable during API rate limits (60 requests/hour per IP, unauthenticated) or network failures. The status pill under each section shows whether data is live or cached.
-- Career and certification data is curated from DaKota's public LinkedIn profile and BBS Radio TV profile.
+## Build and publish
 
-## Editing
+```bash
+npm run build
+```
 
-- Main content: `index.html`
-- Visual system: `styles.css`
-- GitHub data and interactions: `script.js`
-- Generated hero artwork: `assets/forensic-map.webp` (hero background) and `assets/forensic-map-og.jpg` (1200×630 social preview)
+This writes the finished site to `dist/`. It follows every link from `index.html`, stops if a file is missing, and gives each file a version based on its content. Any static host can serve `dist/`. The current host reads the committed copy, so rebuild and commit `dist/` with every change.
+
+## Where things are
+
+| To change | Edit |
+|---|---|
+| Any text, job, credential or link | `index.html` |
+| The portfolio's look | `portfolio.css` |
+| Portfolio behavior and GitHub data | `script.js` |
+| Windows, icons, taskbar and profile browser | `desktop.js`, `desktop.css` |
+| Themes, wallpaper and preferences | `settings.js`, `settings.css`, `cursor.css` |
+| Terminal | `terminal.js`, `terminal.css`, commands in `terminal-core.mjs` |
+| Games | `games.js`, `games.css`, rules in `games-core.mjs` |
+| The page shown without JavaScript | `noscript.css` |
+
+`index.html` is the only place content lives. The terminal, the profile browser and the credential details all read from it. The first row of the timeline is the current job.
+
+## GitHub data
+
+Projects load from the public GitHub API, which allows 60 requests an hour for each visitor. A saved snapshot in `script.js` is shown first and stays if GitHub is unavailable.

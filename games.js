@@ -1,4 +1,4 @@
-import { Mines, Mahjong, Solitaire, SUITS, rankName, suitName } from './games-core.mjs?v=games1';
+import { Mines, Mahjong, Solitaire, SUITS, rankName, suitName } from './games-core.mjs';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 function redraw(board, html) {
