@@ -1,0 +1,9 @@
+/* Loaded only when JavaScript is off: the desktop needs it, so show the portfolio as a plain page. */
+html, body.desktop-mode { height:auto; overflow:visible; }
+.desktop-environment, .desktop-taskbar, .start-menu, .portfolio-titlebar, .portfolio-app:not(#portfolio-app),
+.mobile-menu, .menu-toggle, .theme-toggle, .workflow-controls, .repo-toolbar, .repo-search, .credential-filters, .activity { display:none; }
+#portfolio-app { position:static; display:block; width:auto; height:auto; overflow:visible; visibility:visible; pointer-events:auto; contain:none; border:0; border-radius:0; box-shadow:none; }
+#portfolio-app .portfolio-window-body { overflow:visible; }
+#portfolio-app .reveal { opacity:1; transform:none; }
+#portfolio-app .credential-card { pointer-events:none; }
+#portfolio-app .inspect { display:none; }

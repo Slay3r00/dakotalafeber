@@ -1,0 +1,59 @@
+{
+ "total_count": 26,
+ "items": [
+  {
+   "number": 1734,
+   "title": "Oura: anchor parsing to the Oura container and report source files",
+   "html_url": "https://github.com/abrignoni/iLEAPP/pull/1734",
+   "repository_url": "https://api.github.com/repos/abrignoni/iLEAPP",
+   "pull_request": {
+    "merged_at": "2026-08-10T03:54:00Z"
+   }
+  },
+  {
+   "number": 19,
+   "title": "Yarn 4 pinning, Node 24 CI, and Linux ARM64 support",
+   "html_url": "https://github.com/jacobecontreras/suiteDFIR/pull/19",
+   "repository_url": "https://api.github.com/repos/jacobecontreras/suiteDFIR",
+   "pull_request": {
+    "merged_at": "2026-07-20T20:53:24Z"
+   }
+  },
+  {
+   "number": 1634,
+   "title": "Add: Oura Ring artifact parser",
+   "html_url": "https://github.com/abrignoni/iLEAPP/pull/1634",
+   "repository_url": "https://api.github.com/repos/abrignoni/iLEAPP",
+   "pull_request": {
+    "merged_at": "2026-07-01T20:00:36Z"
+   }
+  },
+  {
+   "number": 1,
+   "title": "feat: photo metadata extraction via Photos.sqlite and EXIF fallback",
+   "html_url": "https://github.com/jacobecontreras/photoGrep/pull/1",
+   "repository_url": "https://api.github.com/repos/jacobecontreras/photoGrep",
+   "pull_request": {
+    "merged_at": "2026-04-08T11:32:40Z"
+   }
+  },
+  {
+   "number": 8,
+   "title": "added device auto-detection",
+   "html_url": "https://github.com/jacobecontreras/suiteDFIR/pull/8",
+   "repository_url": "https://api.github.com/repos/jacobecontreras/suiteDFIR",
+   "pull_request": {
+    "merged_at": "2026-01-03T09:09:19Z"
+   }
+  },
+  {
+   "number": 6,
+   "title": "updated timezone dropbox to allow search and added timezone offsets",
+   "html_url": "https://github.com/jacobecontreras/suiteDFIR/pull/6",
+   "repository_url": "https://api.github.com/repos/jacobecontreras/suiteDFIR",
+   "pull_request": {
+    "merged_at": "2026-01-03T08:07:16Z"
+   }
+  }
+ ]
+}

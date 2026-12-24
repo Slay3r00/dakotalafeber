@@ -1,0 +1,92 @@
+[
+ {
+  "name": "dakotalafeber",
+  "description": "Portfolio site for dakotalafeber.dev \u2014 digital forensics, security, and AI",
+  "language": "CSS",
+  "fork": false,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/dakotalafeber",
+  "updated_at": "2026-09-05T23:06:31Z"
+ },
+ {
+  "name": "iLEAPP",
+  "description": "iOS Logs, Events, And Plist Parser",
+  "language": "Python",
+  "fork": true,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/iLEAPP",
+  "updated_at": "2026-08-10T02:16:43Z"
+ },
+ {
+  "name": "suiteDFIR",
+  "description": "A private, local digital forensics platform for mobile backup, extraction, and analysis, built on iLEAPP, ALEAPP, and libimobiledevice.",
+  "language": "Python",
+  "fork": true,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/suiteDFIR",
+  "updated_at": "2026-08-03T03:17:17Z"
+ },
+ {
+  "name": "ileappMCP",
+  "description": "MCP server for iLEAPP",
+  "language": null,
+  "fork": false,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/ileappMCP",
+  "updated_at": "2026-05-03T07:09:21Z"
+ },
+ {
+  "name": "iBackup-Tool",
+  "description": null,
+  "language": null,
+  "fork": true,
+  "stargazers_count": 1,
+  "html_url": "https://github.com/Slay3r00/iBackup-Tool",
+  "updated_at": "2026-01-20T19:59:12Z"
+ },
+ {
+  "name": "iOS-Toolkit",
+  "description": "Implementation of MVT for iOS",
+  "language": null,
+  "fork": true,
+  "stargazers_count": 1,
+  "html_url": "https://github.com/Slay3r00/iOS-Toolkit",
+  "updated_at": "2026-01-20T19:59:05Z"
+ },
+ {
+  "name": "BinaryCookieParser",
+  "description": "A tool to extract and parse data from Google Chrome Cookies.binarycookies files",
+  "language": "Python",
+  "fork": false,
+  "stargazers_count": 2,
+  "html_url": "https://github.com/Slay3r00/BinaryCookieParser",
+  "updated_at": "2026-01-20T19:58:53Z"
+ },
+ {
+  "name": "PixelForensics",
+  "description": "Forensics-grade image metadata and provenance analysis for identifying infringing content.",
+  "language": "Python",
+  "fork": false,
+  "stargazers_count": 2,
+  "html_url": "https://github.com/Slay3r00/PixelForensics",
+  "updated_at": "2026-01-20T19:58:42Z"
+ },
+ {
+  "name": "OSX_Forensics",
+  "description": null,
+  "language": "Python",
+  "fork": false,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/OSX_Forensics",
+  "updated_at": "2026-01-17T19:11:24Z"
+ },
+ {
+  "name": "git_good",
+  "description": "git practice repo",
+  "language": null,
+  "fork": false,
+  "stargazers_count": 0,
+  "html_url": "https://github.com/Slay3r00/git_good",
+  "updated_at": "2024-07-29T23:56:17Z"
+ }
+]

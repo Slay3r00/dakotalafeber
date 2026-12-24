@@ -26,8 +26,8 @@
     if (startLabel) startLabel.textContent = linux ? 'Applications' : 'start';
     const brand = document.querySelector('.desktop-brand small');
     if (brand) brand.textContent = linux ? 'Linux desktop · Personal edition' : 'Professional · Build 1999';
-    const start = document.getElementById('start-button');
-    if (start) start.setAttribute('aria-label', linux ? 'Open Applications menu' : 'Open Start menu');
+    const menu = document.getElementById('start-menu');
+    if (menu) menu.setAttribute('aria-label', linux ? 'Applications menu' : 'Start menu');
     for (const input of document.querySelectorAll('[data-preference]')) {
       const value = preferences[input.dataset.preference];
       if (input.type === 'radio') input.checked = input.value === value;

@@ -81,7 +81,7 @@ body.desktop-mode {
 .taskbar-app img { width:21px; height:21px; }
 .taskbar-app.active { background:#123c91; box-shadow:inset 1px 1px 2px rgba(0,0,0,.35); }
 .system-tray { margin-left:auto; align-self:stretch; min-width:105px; padding:0 12px; display:flex; align-items:center; justify-content:flex-end; gap:10px; background:linear-gradient(#20a5e8,#1183cd 55%,#0d73bd); border-left:1px solid #0f4da3; box-shadow:inset 1px 0 rgba(255,255,255,.25); font:12px Tahoma,sans-serif; }
-.tray-status { color:#6dff6a; font-size:10px; text-shadow:0 0 5px #fff; }
+.tray-status { color:#6dff6a; font-size:12px; text-shadow:0 0 5px #fff; }
 
 .start-menu { position:fixed; z-index:81; left:0; bottom:40px; width:min(390px,calc(100vw - 12px)); max-height:calc(100dvh - 40px); overflow:auto; color:#151515; background:var(--xp-panel); border:2px solid #1748b5; border-radius:8px 8px 0 0; box-shadow:5px -5px 18px rgba(0,25,86,.35); transform:translateY(calc(100% + 48px)); visibility:hidden; transition:transform .16s ease,visibility .16s; font-family:Tahoma,Verdana,sans-serif; }
 .start-menu.open { transform:none; visibility:visible; }
@@ -95,9 +95,9 @@ body.desktop-mode {
 .shortcut-glyph { display:grid; place-items:center; color:#fff; background:#2862bc; border-radius:4px; font-weight:700; }
 .start-menu-links span:last-child { display:grid; gap:3px; }
 .start-menu-links strong { font-size:14px; }
-.start-menu-links small { font-size:11px; color:#626262; }
+.start-menu-links small { font-size:12px; color:#626262; }
 .start-menu-links :is(a,button):hover small { color:#eaf2ff; }
-.start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:11px; text-align:right; }
+.start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:12px; text-align:right; }
 .start-menu-footer span { color:#70ff6d; }
 
 .portfolio-app { position:fixed; z-index:20; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100dvh - 100px); display:flex; flex-direction:column; overflow:hidden; contain:layout paint; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; }
@@ -129,7 +129,6 @@ body.desktop-mode {
 @media (max-width:650px) {
   .desktop-brand { right:18px; bottom:82px; }
   .desktop-brand span,.desktop-brand strong { font-size:2.4rem; }
-  .desktop-brand small { font-size:10px; }
   .portfolio-app { inset:5px 5px 45px; width:auto; height:auto; border-width:2px; }
   .portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; }
   .taskbar-app { min-width:0; flex:1; }

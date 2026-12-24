@@ -7,6 +7,8 @@
   const apps = [];
   let activeApp = null;
   let focusSequence = 0;
+  // Small screens show every window full size; the stylesheet positions them.
+  const compact = window.matchMedia('(max-width: 650px)');
 
   function desktopSize() {
     return { width: document.documentElement.clientWidth, height: Math.max(0, window.innerHeight - $('.desktop-taskbar').offsetHeight) };
@@ -101,12 +103,21 @@
     const titlebar = $('.portfolio-titlebar', element);
     const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, maximized: false, open: false, minimized: false, lastFocused: 0 };
     apps.push(app);
+    // Closed windows leave the page's reading order. Set here so the portfolio stays readable without JavaScript.
+    element.inert = true;
+    element.setAttribute('aria-hidden', 'true');
 
+    // app.rect holds only what the visitor chose by moving the window. Fitting to a smaller
+    // browser never changes it, so the window returns to its place when there is room again.
     app.fit = () => {
-      if (!app.rect) app.rect = boundedRect(element.getBoundingClientRect());
-      const desktop = desktopSize();
-      app.rect = boundedRect(app.rect);
-      writeRect(element, app.maximized ? { left: 0, top: 0, ...desktop } : app.rect);
+      if (app.maximized) writeRect(element, { left: 0, top: 0, ...desktopSize() });
+      else if (app.rect && !compact.matches) writeRect(element, boundedRect(app.rect));
+      else ['left', 'top', 'width', 'height', 'right', 'bottom'].forEach(name => element.style.removeProperty(name));
+    };
+    app.moveTo = (start, dx, dy) => {
+      const { left, top } = boundedRect({ ...start, left: start.left + dx, top: start.top + dy });
+      app.rect = { ...(app.rect || start), left, top };
+      app.fit();
     };
     app.show = () => {
       app.open = true;
@@ -150,19 +161,17 @@
       if (action === 'maximize') app.maximize();
     }));
     makeDraggable(titlebar, () => {
-      if (app.maximized) return null;
-      return { ...app.rect };
-    }, (rect, dx, dy) => {
-      app.rect = boundedRect({ ...rect, left: rect.left + dx, top: rect.top + dy });
-      writeRect(element, app.rect);
-    });
+      if (app.maximized || compact.matches) return null;
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return { left, top, width, height };
+    }, app.moveTo);
     titlebar.addEventListener('dblclick', event => { if (!event.target.closest('button')) app.maximize(); });
     titlebar.addEventListener('keydown', event => {
-      if (event.target !== titlebar || app.maximized || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      if (event.target !== titlebar || app.maximized || compact.matches || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
       event.preventDefault();
       const step = event.shiftKey ? 1 : 10;
-      app.rect = boundedRect({ ...app.rect, left: app.rect.left + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), top: app.rect.top + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0) });
-      writeRect(element, app.rect);
+      const { left, top, width, height } = element.getBoundingClientRect();
+      app.moveTo({ left, top, width, height }, event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0, event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0);
     });
     return app;
   }
@@ -231,7 +240,7 @@
       defaultPosition();
     });
   });
-  window.addEventListener('resize', () => apps.forEach(app => { if (app.rect) app.fit(); }));
+  window.addEventListener('resize', () => apps.forEach(app => app.fit()));
 
   startButton.addEventListener('click', () => setStart(start.inert));
   document.addEventListener('pointerdown', event => {
@@ -276,7 +285,7 @@
   }
   document.addEventListener('desktop:preferences', () => {
     updateClock();
-    apps.forEach(app => { if (app.rect) app.fit(); });
+    apps.forEach(app => app.fit());
   });
   updateClock();
   setInterval(updateClock, 30000);

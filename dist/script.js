@@ -167,9 +167,9 @@ const credentials = {
     meta: ["ISSUED DEC 2024", "OFFENSIVE SECURITY", "CAPTURE THE FLAG", "DNS"],
     url: "https://www.credly.com/badges/b46a105e-05a3-47b6-a076-90c4e6f58ddc",
   },
-  "cisco-ceh": {
+  "cisco-eh-certificate": {
     code: "CISCO-EH",
-    initials: "CEH",
+    initials: "EH",
     issuer: "Cisco",
     title: "Cisco Certificate in Ethical Hacking",
     detail: "Applied study in ethical hacking methods, offensive security concepts, and responsible vulnerability analysis.",
@@ -387,11 +387,10 @@ if (finePointer) {
       const box = card.getBoundingClientRect();
       const rx = ((event.clientY - box.top) / box.height - 0.5) * -8;
       const ry = ((event.clientX - box.left) / box.width - 0.5) * 8;
-      const baseRotation = card.classList.contains("forensic-window") ? "rotate(-2deg) " : "";
-      card.style.transform = `${baseRotation}perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
     });
     card.addEventListener("mouseleave", () => {
-      card.style.transform = card.classList.contains("forensic-window") ? "rotate(-2deg)" : "";
+      card.style.transform = "";
     });
   });
 }
@@ -859,7 +858,7 @@ document.querySelectorAll("[data-stage]").forEach((button) => {
   });
 });
 
-const credentialCategories = { isc2:"security", ecdfp:"forensics", "cisco-dns":"security", "cisco-ceh":"security", aws:"cloud", paloalto:"cloud", uscc:"security", ncl:"security", "cisco-ethical-hacker":"security", "google-cloud":"cloud", "cisco-it":"cloud" };
+const credentialCategories = { isc2:"security", ecdfp:"forensics", "cisco-dns":"security", "cisco-eh-certificate":"security", aws:"cloud", paloalto:"cloud", uscc:"security", ncl:"security", "cisco-ethical-hacker":"security", "google-cloud":"cloud", "cisco-it":"cloud" };
 document.querySelectorAll("[data-category]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-category]").forEach((item) => {

@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#10100f" />
     <meta
       name="description"
-      content="DaKota LaFeber — cybersecurity, digital forensics, and AI engineering. CTO at BBS Radio TV and builder at Veritas Digital Forensics."
+      content="DaKota LaFeber — cybersecurity, digital forensics, and AI engineering. Chief Technology Officer at BBS Radio TV."
     />
     <meta property="og:title" content="DaKota LaFeber — Digital Forensics & AI" />
     <meta
@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="games.css?v=20260907" />
     <link rel="stylesheet" href="cursor.css?v=windows99-1" />
     <link rel="stylesheet" href="settings.css?v=desktop-themes1" />
+    <noscript><link rel="stylesheet" href="noscript.css" /></noscript>
     <script src="settings.js?v=desktop-themes1"></script>
   </head>
   <body class="desktop-mode">
@@ -50,7 +51,7 @@
       } catch (error) {}
     </script>
 
-    <div class="desktop-environment" aria-label="DaKota OS desktop">
+    <div class="desktop-environment" role="region" aria-label="Desktop">
       <div class="desktop-wallpaper" aria-hidden="true">
         <span class="wallpaper-orb orb-one"></span>
         <span class="wallpaper-orb orb-two"></span>
@@ -92,7 +93,7 @@
         <button class="desktop-icon" id="desktop-mines-icon" type="button" aria-label="Open Mines"><span class="desktop-icon-image"><img src="assets/mines.svg" alt="" width="58" height="58" draggable="false" /></span><span class="desktop-icon-label">Mines</span></button>
       </div>
     </div>
-      <aside class="start-menu" id="start-menu" aria-hidden="true" inert>
+      <nav class="start-menu" id="start-menu" aria-label="Start menu" aria-hidden="true" inert>
         <div class="start-menu-user">
           <img src="favicon.svg?v=dl2" alt="" width="44" height="44" />
           <strong>DaKota LaFeber</strong>
@@ -108,12 +109,12 @@
           <button type="button" id="start-settings" data-settings-open><img src="assets/settings.svg" alt="" /><span><strong>Settings</strong><small>Theme, wallpaper &amp; preferences</small></span></button>
         </div>
         <div class="start-menu-footer"><span>◉</span> Secure local session</div>
-      </aside>
+      </nav>
 
-      <div class="desktop-taskbar">
-        <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark">DL</span><strong>start</strong></button>
+      <div class="desktop-taskbar" role="region" aria-label="Taskbar">
+        <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark" aria-hidden="true">DL</span><strong>start</strong></button>
         <div class="taskbar-divider" aria-hidden="true"></div>
-        <div class="taskbar-tasks" aria-label="Open applications">
+        <div class="taskbar-tasks" role="group" aria-label="Open applications">
         <button class="taskbar-app" id="taskbar-app" type="button" aria-label="DaKota.dev portfolio" title="DaKota.dev portfolio" hidden><img src="favicon.svg?v=dl2" alt="" /><span>DaKota.dev — Portfolio</span></button>
         <button class="taskbar-app" id="taskbar-browser" type="button" aria-label="Web Browser" title="Web Browser" hidden><img src="assets/browser.svg" alt="" /><span>Web Browser</span></button>
         <button class="taskbar-app" id="taskbar-terminal" type="button" aria-label="Terminal" title="Terminal" hidden><img src="assets/terminal.svg" alt="" /><span>Terminal</span></button>
@@ -125,10 +126,10 @@
         <div class="system-tray"><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
       </div>
 
-    <div class="portfolio-app is-closed" id="portfolio-app" role="region" aria-label="Portfolio window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" id="portfolio-titlebar" tabindex="0" aria-label="Portfolio title bar. Drag or use arrow keys to move; double-click to maximize.">
+    <div class="portfolio-app is-closed" id="portfolio-app">
+      <div class="portfolio-titlebar" id="portfolio-titlebar" role="group" tabindex="0" aria-label="Portfolio title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="favicon.svg?v=dl2" alt="" width="22" height="22" /><strong>DaKota.dev — Portfolio</strong></div>
-        <div class="window-actions" aria-label="Window controls">
+        <div class="window-actions" role="group" aria-label="Window controls">
           <button type="button" data-window-action="minimize" aria-label="Minimize portfolio">_</button>
           <button type="button" data-window-action="maximize" aria-label="Maximize portfolio">□</button>
           <button class="window-close" type="button" data-window-action="close" aria-label="Close portfolio">×</button>
@@ -145,7 +146,8 @@
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
 
-    <header class="site-header" id="top">
+    <div id="top"></div>
+    <header class="site-header">
       <a class="wordmark magnetic" href="#top" aria-label="DaKota Lafeber home">
         <span class="mark-box" aria-hidden="true"><img src="favicon.svg?v=dl2" alt="" width="44" height="44" /></span>
         <span class="wordmark-text">DAKOTA<br />LAFEBER</span>
@@ -308,16 +310,16 @@
                 <em>INTERACTIVE OVERVIEW</em>
               </div>
               <div class="window-content">
-                <aside class="workflow-controls" role="group" aria-label="Explore the forensic workflow">
+                <div class="workflow-controls" role="group" aria-label="Explore the forensic workflow">
                   <button type="button" class="active" data-stage="acquire" aria-pressed="true">01 Acquire</button>
                   <button type="button" data-stage="parse" aria-pressed="false">02 Parse</button>
                   <button type="button" data-stage="correlate" aria-pressed="false">03 Correlate</button>
                   <button type="button" data-stage="report" aria-pressed="false">04 Report</button>
-                </aside>
+                </div>
                 <div class="workflow-panel" aria-live="polite">
                   <span class="workflow-label">01 / ACQUIRE</span>
                   <div class="workflow-diagram" aria-hidden="true"><span>iOS</span><i>→</i><b>LOCAL CASE</b><i>←</i><span>Android</span></div>
-                  <h4 id="workflow-title">Start with the source.</h4>
+                  <h3 id="workflow-title">Start with the source.</h3>
                   <p id="workflow-description">Bring mobile backups into a local case workspace. Keep the evidence and the analysis on your own machine.</p>
                   <div class="workflow-footer"><span>ILLUSTRATIVE WORKFLOW</span><span>01—04</span></div>
                 </div>
@@ -582,9 +584,9 @@
               <em>Cisco</em>
               <span class="inspect">Inspect record ↗</span>
             </button>
-            <button class="credential-card reveal" type="button" data-credential="cisco-ceh">
+            <button class="credential-card reveal" type="button" data-credential="cisco-eh-certificate">
               <span class="credential-year">DEC 2024</span>
-              <span class="credential-seal"><i>CEH</i></span>
+              <span class="credential-seal"><i>EH</i></span>
               <strong>Certificate in Ethical Hacking</strong>
               <em>Cisco</em>
               <span class="inspect">Inspect record ↗</span>
@@ -733,9 +735,9 @@
     </div>
 
     <section class="portfolio-app browser-app is-closed" id="browser-app" role="region" aria-label="Web Browser window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Browser title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Browser title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/browser.svg" alt="" width="22" height="22" draggable="false" /><strong id="browser-window-title">Web Browser</strong></div>
-        <div class="window-actions" aria-label="Browser window controls">
+        <div class="window-actions" role="group" aria-label="Browser window controls">
           <button type="button" data-window-action="minimize" aria-label="Minimize browser">_</button>
           <button type="button" data-window-action="maximize" aria-label="Maximize browser">□</button>
           <button class="window-close" type="button" data-window-action="close" aria-label="Close browser">×</button>
@@ -751,7 +753,7 @@
         <button id="browser-tab-linkedin" role="tab" aria-selected="false" aria-controls="browser-page-linkedin" tabindex="-1" type="button" data-browser-tab="linkedin">LinkedIn</button>
       </div>
       <div class="browser-pages">
-        <article class="profile-page github-page" id="browser-page-github" role="tabpanel" aria-labelledby="browser-tab-github" tabindex="0">
+        <div class="profile-page github-page" id="browser-page-github" role="tabpanel" aria-labelledby="browser-tab-github" tabindex="0">
           <div class="profile-service"><strong>GitHub</strong><span>Public profile preview</span></div>
           <div class="github-profile-layout">
             <aside class="github-profile-summary">
@@ -762,8 +764,8 @@
             </aside>
             <section class="github-projects" aria-labelledby="browser-repos-title"><h3 id="browser-repos-title">Repositories</h3><p id="browser-github-state" class="profile-metadata" role="status">Loading GitHub profile…</p><div id="browser-github-repos" class="browser-repo-list"></div></section>
           </div>
-        </article>
-        <article class="profile-page linkedin-page" id="browser-page-linkedin" role="tabpanel" aria-labelledby="browser-tab-linkedin" tabindex="0" hidden>
+        </div>
+        <div class="profile-page linkedin-page" id="browser-page-linkedin" role="tabpanel" aria-labelledby="browser-tab-linkedin" tabindex="0" hidden>
           <div class="profile-service"><strong>Linked<span>in</span></strong><span>Professional profile preview</span></div>
           <div class="linkedin-cover" aria-hidden="true"></div>
           <div class="linkedin-profile-card">
@@ -773,15 +775,15 @@
           <section class="linkedin-section"><h3>About</h3><p>I turn digital evidence and difficult engineering problems into tools people can trust. My work spans mobile forensics, security engineering, applied AI, and technical leadership.</p></section>
           <section class="linkedin-section"><h3>Experience</h3><div id="browser-linkedin-experience"></div></section>
           <section class="linkedin-section"><h3>Licenses &amp; certifications</h3><div id="browser-linkedin-credentials"></div></section>
-        </article>
+        </div>
       </div>
-      <footer class="browser-status"><span id="browser-source-label">Profile preview</span><span>View external opens the full site in a new tab.</span></footer>
+      <div class="browser-status"><span id="browser-source-label">Profile preview</span><span>View external opens the full site in a new tab.</span></div>
     </section>
 
     <section class="portfolio-app terminal-app is-closed" id="terminal-app" role="region" aria-label="Terminal window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Terminal title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Terminal title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/terminal.svg" alt="" width="22" height="22" draggable="false" /><strong>Terminal — DaKota OS</strong></div>
-        <div class="window-actions" aria-label="Terminal window controls">
+        <div class="window-actions" role="group" aria-label="Terminal window controls">
           <button type="button" data-window-action="minimize" aria-label="Minimize terminal">_</button>
           <button type="button" data-window-action="maximize" aria-label="Maximize terminal">□</button>
           <button class="window-close" type="button" data-window-action="close" aria-label="Close terminal">×</button>
@@ -797,37 +799,37 @@
         </form>
       </div>
       <div class="terminal-quick-commands" role="group" aria-label="Try a terminal command"><button type="button" data-terminal-command="help">help</button><button type="button" data-terminal-command="projects">projects</button><button type="button" data-terminal-command="credentials">credentials</button><button type="button" data-terminal-command="open portfolio">open portfolio</button></div>
-      <footer class="terminal-status" id="terminal-keyboard-help"><span>↑ ↓ history · Tab complete · Ctrl+L clear</span><span id="terminal-session-state">Guest session</span></footer>
+      <div class="terminal-status" id="terminal-keyboard-help"><span>↑ ↓ history · Tab complete · Ctrl+L clear</span><span id="terminal-session-state">Guest session</span></div>
     </section>
 
     <section class="portfolio-app game-app is-closed" id="mahjongg-app" role="region" aria-label="Mahjongg window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Mahjongg title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Mahjongg title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/mahjongg.svg" alt="" width="22" height="22" draggable="false" /><strong>Mahjongg — DaKota OS</strong></div>
-        <div class="window-actions" aria-label="Mahjongg window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mahjongg">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mahjongg">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mahjongg">×</button></div>
+        <div class="window-actions" role="group" aria-label="Mahjongg window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mahjongg">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mahjongg">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mahjongg">×</button></div>
       </div>
       <div class="game-body" id="mahjongg-game"><p class="game-message">Loading Mahjongg…</p></div>
     </section>
 
     <section class="portfolio-app game-app is-closed" id="solitaire-app" role="region" aria-label="Solitaire window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Solitaire title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Solitaire title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/solitaire.svg" alt="" width="22" height="22" draggable="false" /><strong>Solitaire — DaKota OS</strong></div>
-        <div class="window-actions" aria-label="Solitaire window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Solitaire">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Solitaire">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Solitaire">×</button></div>
+        <div class="window-actions" role="group" aria-label="Solitaire window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Solitaire">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Solitaire">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Solitaire">×</button></div>
       </div>
       <div class="game-body" id="solitaire-game"><p class="game-message">Loading Solitaire…</p></div>
     </section>
 
     <section class="portfolio-app game-app is-closed" id="mines-app" role="region" aria-label="Mines window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Mines title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Mines title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/mines.svg" alt="" width="22" height="22" draggable="false" /><strong>Mines — DaKota OS</strong></div>
-        <div class="window-actions" aria-label="Mines window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mines">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mines">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mines">×</button></div>
+        <div class="window-actions" role="group" aria-label="Mines window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Mines">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Mines">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Mines">×</button></div>
       </div>
       <div class="game-body" id="mines-game"><p class="game-message">Loading Mines…</p></div>
     </section>
 
     <section class="portfolio-app is-closed" id="settings-app" role="region" aria-label="Desktop settings window" aria-hidden="true" inert>
-      <div class="portfolio-titlebar" tabindex="0" aria-label="Settings title bar. Drag or use arrow keys to move; double-click to maximize.">
+      <div class="portfolio-titlebar" role="group" tabindex="0" aria-label="Settings title bar. Drag or use arrow keys to move; double-click to maximize.">
         <div class="portfolio-title"><img src="assets/settings.svg" alt="" width="22" height="22" draggable="false" /><strong>Settings — DaKota OS</strong></div>
-        <div class="window-actions" aria-label="Settings window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Settings">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Settings">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Settings">×</button></div>
+        <div class="window-actions" role="group" aria-label="Settings window controls"><button type="button" data-window-action="minimize" aria-label="Minimize Settings">_</button><button type="button" data-window-action="maximize" aria-label="Maximize Settings">□</button><button class="window-close" type="button" data-window-action="close" aria-label="Close Settings">×</button></div>
       </div>
       <div class="settings-body">
         <div class="settings-heading"><img src="assets/settings.svg" alt="" width="48" height="48" /><div><h2>Make yourself at home.</h2><p>Choose how your desktop looks and feels.</p></div></div>

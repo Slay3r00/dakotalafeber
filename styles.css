@@ -843,7 +843,7 @@ img {
   min-height: 330px;
 }
 
-.window-content aside {
+.window-content .workflow-controls {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -853,7 +853,7 @@ img {
   background: rgba(0, 0, 0, 0.18);
 }
 
-.window-content aside .active { color: var(--orange); }
+.window-content .workflow-controls .active { color: var(--orange); }
 
 .case-map {
   position: relative;
@@ -1747,7 +1747,7 @@ body.light-mode .credential-modal::backdrop {
   .section-heading h2 { font-size: 2.8rem; }
   .feature-visual { min-height: 355px; padding: 20px; }
   .window-content { grid-template-columns: 84px 1fr; min-height: 240px; }
-  .window-content aside { gap: 13px; padding: 17px 8px; font-size: 0.4rem; }
+  .window-content .workflow-controls { gap: 13px; padding: 17px 8px; font-size: 0.4rem; }
   .window-bar em { display: none; }
   .case-readout { right: 9px; bottom: 9px; }
   .repo-toolbar { align-items: flex-start; gap: 20px; flex-direction: column; }

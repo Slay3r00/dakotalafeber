@@ -14,6 +14,7 @@
 .game-help { margin:0; padding:16px 18px; font-size:14px; line-height:1.7; color:#d2e4d8; }
 .game-app :focus-visible { outline:3px solid #ffc959; outline-offset:2px; }
 .desktop-dragging .game-body { pointer-events:none; }
+[data-glyph]::before { content:attr(data-glyph); }
 
 /* Mines: raised squares and LED counters, like the desktop original. */
 #mines-app { width:min(610px,calc(100vw - 60px)); left:max(30px,calc((100vw - 610px)/2)); }

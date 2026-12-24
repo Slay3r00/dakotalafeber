@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const files = ['index.html', 'styles.css', 'refined.css', 'desktop.css', 'desktop.js', 'settings.css', 'settings.js', 'terminal.css', 'terminal.js', 'terminal-core.mjs', 'games.css', 'games.js', 'games-core.mjs', 'cursor.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll'];
+const files = ['index.html', 'styles.css', 'refined.css', 'desktop.css', 'desktop.js', 'settings.css', 'settings.js', 'terminal.css', 'terminal.js', 'terminal-core.mjs', 'games.css', 'games.js', 'games-core.mjs', 'cursor.css', 'noscript.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll'];
 const html = await readFile(join(root, 'index.html'), 'utf8');
 for (const [, reference] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (/^(https?:|mailto:)/.test(reference)) continue;
