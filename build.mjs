@@ -1,17 +1,17 @@
 import { mkdir, rm, cp, readFile, writeFile, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { join, extname } from 'node:path';
+import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const dist = join(root, 'dist');
 // Files nothing links to. Everything else is found by following references from index.html.
-const standalone = ['robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll'];
+const standalone = ['robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll', 'vendor/three.LICENSE.txt'];
 const patterns = {
   '.html': /(?<=(?:src|href)=")(?!https?:|mailto:|data:|#)[^"]+(?=")/g,
   '.css': /(?<=url\(")(?!https?:|data:)[^"]+(?="\))/g,
-  '.js': /(?<=from ')\.\/[^']+(?=')/g,
-  '.mjs': /(?<=from ')\.\/[^']+(?=')/g,
+  '.js': /(?<=(?:from |import\()')\.\/[^']+(?=')/g,
+  '.mjs': /(?<=(?:from |import\()')\.\/[^']+(?=')/g,
 };
 const published = new Map();
 
@@ -26,6 +26,7 @@ async function publish(file) {
       const versions = new Map();
       for (const [reference] of text.matchAll(pattern)) versions.set(reference, await publish(reference.replace(/^\.\//, '').split('?')[0]));
       content = text.replace(pattern, reference => `${reference.split('?')[0]}?v=${versions.get(reference)}`);
+      await mkdir(dirname(join(dist, file)), { recursive: true });
       await writeFile(join(dist, file), content);
     }
     return createHash('sha256').update(content).digest('hex').slice(0, 8);
@@ -35,7 +36,7 @@ async function publish(file) {
 
 // Start from an empty dist so removed files do not linger in the deploy.
 await rm(dist, { recursive: true, force: true });
-await mkdir(dist, { recursive: true });
+await mkdir(join(dist, 'vendor'), { recursive: true });
 await cp(join(root, 'assets'), join(dist, 'assets'), { recursive: true });
 await copyFile(join(root, 'favicon.svg'), join(dist, 'favicon.svg'));
 await Promise.all(standalone.map(file => copyFile(join(root, file), join(dist, file))));

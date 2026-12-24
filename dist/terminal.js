@@ -1,4 +1,4 @@
-import { createTerminal } from './terminal-core.mjs?v=a4fd80eb';
+import { createTerminal } from './terminal-core.mjs?v=6287d2bb';
 
 const app = document.getElementById('terminal-app');
 const form = document.getElementById('terminal-form');

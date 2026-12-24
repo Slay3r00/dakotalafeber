@@ -1,7 +1,7 @@
 // A small command interpreter for portfolio content and desktop actions.
 // It has no operating-system, network-command, or JavaScript evaluation interface.
 const HOME = 'C:\\Users\\Guest';
-const TARGETS = ['portfolio', 'browser', 'github', 'linkedin', 'mahjongg', 'solitaire', 'mines', 'settings', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact'];
+const TARGETS = ['portfolio', 'browser', 'github', 'linkedin', 'mahjongg', 'solitaire', 'mines', 'settings', 'work', 'expertise', 'experience', 'credentials', 'activity', 'contact', 'office'];
 const COMMANDS = {
   help: 'help [command]       Show commands or usage for one command',
   about: 'about                Read about DaKota and his work',

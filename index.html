@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="games.css" />
     <link rel="stylesheet" href="cursor.css" />
     <link rel="stylesheet" href="settings.css" />
+    <link rel="stylesheet" href="office.css" />
     <noscript><link rel="stylesheet" href="noscript.css" /></noscript>
     <script src="settings.js"></script>
   </head>
@@ -49,6 +50,31 @@
         if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
       } catch (error) {}
     </script>
+
+    <section class="office" id="office" aria-label="Home office">
+      <canvas role="img" aria-label="A 3D home cybersecurity office with a desk and three screens, a server rack, a forensic workbench, a case board, framed credentials and a couch."></canvas>
+      <div class="office-plate">
+        <h1>DaKota LaFeber</h1>
+        <p>Digital forensics · Security · AI</p>
+      </div>
+      <button class="office-skip" type="button">Skip to the desktop</button>
+      <div class="office-controls">
+        <div class="office-prompt" hidden>
+          <button class="office-act" type="button"><span></span><kbd aria-hidden="true">E</kbd></button>
+          <button class="office-second" type="button" hidden></button>
+        </div>
+        <div class="office-places" role="group" aria-label="Walk to">
+          <button type="button" data-place-name="computer">Computer</button>
+          <button type="button" data-place-name="cases">Case board</button>
+          <button type="button" data-place-name="credentials">Credentials</button>
+          <button type="button" data-place-name="couch">Couch</button>
+          <button type="button" data-place-name="lights">Lights</button>
+        </div>
+        <p class="office-help"><span class="for-mouse">Click anywhere to walk there, or use the arrow keys. Drag to look around.</span><span class="for-touch">Tap anywhere to walk there. Drag to look around.</span></p>
+      </div>
+      <p class="sr-only" role="status"></p>
+      <div class="office-loading"><p>Unlocking the office…</p><span></span></div>
+    </section>
 
     <div class="desktop-environment" role="region" aria-label="Desktop">
       <div class="desktop-wallpaper" aria-hidden="true">
@@ -64,7 +90,7 @@
       </div>
 
       <section class="desktop-intro" aria-labelledby="desktop-name">
-        <img src="https://avatars.githubusercontent.com/u/168938028?v=4" alt="" width="132" height="132" draggable="false" />
+        <img src="https://avatars.githubusercontent.com/u/168938028?v=4" crossorigin="anonymous" alt="" width="132" height="132" draggable="false" />
         <div>
           <h1 id="desktop-name">DaKota LaFeber</h1>
           <p class="intro-role">Chief Technology Officer · BBS Radio TV</p>
@@ -120,6 +146,7 @@
           <button type="button" data-game-open="solitaire"><img src="assets/solitaire.svg" alt="" /><span><strong>Solitaire</strong><small>Klondike · draw one</small></span></button>
           <button type="button" data-game-open="mines"><img src="assets/mines.svg" alt="" /><span><strong>Mines</strong><small>Classic minesweeper</small></span></button>
           <button type="button" id="start-settings" data-settings-open><img src="assets/settings.svg" alt="" /><span><strong>Settings</strong><small>Theme, wallpaper &amp; preferences</small></span></button>
+          <button type="button" data-office-open><img src="assets/office.svg" alt="" /><span><strong>Back to the office</strong><small>Step away from the screen</small></span></button>
         </div>
         <div class="start-menu-footer"><span>◉</span> Secure local session</div>
       </nav>
@@ -136,7 +163,7 @@
         <button class="taskbar-app" id="taskbar-mines" type="button" aria-label="Mines" title="Mines" hidden><img src="assets/mines.svg" alt="" /><span>Mines</span></button>
         <button class="taskbar-app" id="taskbar-settings" type="button" aria-label="Settings" title="Settings" hidden><img src="assets/settings.svg" alt="" /><span>Settings</span></button>
         </div>
-        <div class="system-tray"><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
+        <div class="system-tray"><button class="tray-office" type="button" data-office-open aria-label="Back to the office" title="Back to the office"><img src="assets/office.svg" alt="" /></button><span class="tray-status" title="Portfolio system online">●</span><time id="desktop-clock">--:--</time></div>
       </div>
 
     <div class="portfolio-app is-closed" id="portfolio-app">
@@ -896,6 +923,7 @@
             <label class="settings-row"><span><strong>Cursor</strong><small>Classic in Windows; system in Linux.</small></span><select data-preference="cursor"><option value="theme">Match desktop</option><option value="system">System cursor</option></select></label>
             <label class="settings-row"><span><strong>Reduce motion</strong><small>Limit animations and pointer effects. Your device’s reduced-motion preference is always respected.</small></span><input type="checkbox" data-preference="reduceMotion" /></label>
             <label class="settings-row"><span><strong>24-hour clock</strong><small>Show 18:30 instead of 6:30 PM.</small></span><input type="checkbox" data-preference="clock24" /></label>
+            <label class="settings-row office-setting"><span><strong>Start in the office</strong><small>Begin each visit in the 3D office instead of on the desktop.</small></span><input type="checkbox" data-preference="office" /></label>
           </fieldset>
           <div class="settings-actions"><button type="button" id="settings-arrange">Arrange desktop icons</button><button type="button" id="settings-reset">Restore default settings</button></div>
           <p class="settings-status" id="settings-status" role="status">Changes apply instantly and are saved on this device.</p>
@@ -933,5 +961,6 @@
     <script src="script.js" defer></script>
     <script type="module" src="terminal.js"></script>
     <script type="module" src="games.js"></script>
+    <script type="module" src="office.js"></script>
   </body>
 </html>

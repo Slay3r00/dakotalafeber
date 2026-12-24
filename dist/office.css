@@ -1,0 +1,65 @@
+/* The 3D home office that welcomes visitors. The desktop stays laid out behind it, but hidden. */
+.office { display:none; position:fixed; inset:0; z-index:3000; overflow:hidden; color:#f3f1ec; background:#0e121b; font-family:Manrope,Arial,sans-serif; user-select:none; }
+[data-place="office"] .office, .office.is-leaving { display:block; }
+[data-place="office"] body > :not(#office), [data-place="office"] body > :not(#office) * { visibility:hidden !important; }
+.office.is-leaving { opacity:0; pointer-events:none; transition:opacity .32s ease; }
+[data-office="off"] [data-office-open], [data-office="off"] .office-setting { display:none; }
+
+.office canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; outline:none; }
+.office canvas:active { cursor:grabbing; }
+.office canvas.is-place { cursor:pointer; }
+.office button { min-height:44px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#f3f1ec; background:rgba(17,21,31,.78); font:600 15px/1.2 Manrope,Arial,sans-serif; cursor:pointer; backdrop-filter:blur(10px); }
+.office button:hover { background:rgba(44,52,72,.9); }
+.office button:focus-visible { outline:3px solid #ffd2bf; outline-offset:3px; }
+
+.office-plate { position:absolute; top:max(22px,env(safe-area-inset-top)); left:26px; max-width:calc(100% - 250px); pointer-events:none; text-shadow:0 2px 14px #0e121b; }
+.office-plate h1 { margin:0; font:700 clamp(20px,2.1vw,30px)/1.15 Manrope,Arial,sans-serif; letter-spacing:-.02em; }
+.office-plate p { margin:5px 0 0; color:#ffb79f; font:500 clamp(13px,1vw,15px)/1.4 Manrope,Arial,sans-serif; }
+.office .office-skip { position:absolute; top:max(20px,env(safe-area-inset-top)); right:24px; padding:10px 20px; }
+
+.office-controls { position:absolute; left:0; right:0; grid-template-columns:minmax(0,1fr); bottom:max(20px,env(safe-area-inset-bottom)); display:grid; justify-items:center; gap:14px; padding:0 16px; pointer-events:none; }
+.office-controls button { pointer-events:auto; }
+.office-prompt { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.office-prompt[hidden] { display:none; }
+.office .office-act { display:flex; align-items:center; gap:12px; min-height:52px; padding:12px 26px; border-color:#ffb298; color:#17120f; background:#ff7a4d; font-size:17px; font-weight:700; box-shadow:0 8px 30px rgba(255,90,40,.35); }
+.office .office-act:hover { background:#ff936d; }
+.office-act kbd { padding:2px 8px; border-radius:5px; background:rgba(23,18,15,.16); font:500 13px/1.5 "DM Mono",monospace; }
+.office .office-second { min-height:52px; padding:12px 22px; }
+.office .office-second[hidden] { display:none; }
+.office-places { display:flex; justify-content:center; gap:4px; max-width:100%; padding:5px; border:1px solid rgba(255,255,255,.14); border-radius:999px; background:rgba(17,21,31,.78); backdrop-filter:blur(10px); }
+.office .office-places button { padding:8px 17px; border-color:transparent; background:none; backdrop-filter:none; white-space:nowrap; }
+.office .office-places button:hover { background:rgba(255,255,255,.13); }
+.office-help { margin:0; color:#d5d9e2; font-size:14px; line-height:1.5; text-align:center; text-shadow:0 1px 8px #0e121b,0 0 3px #0e121b; transition:opacity .6s ease 5s; }
+.office.is-used .office-help { opacity:0; }
+.office-help .for-touch { display:none; }
+
+.office-plate, .office-skip, .office-controls { transition:opacity .35s ease,visibility .35s; }
+.office[data-view="screen"] :is(.office-plate, .office-skip, .office-controls) { opacity:0; visibility:hidden; }
+
+.office-loading { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:18px; background:#0e121b; transition:opacity .6s ease,visibility .6s; }
+.office-loading p { margin:0; color:#d5d9e2; font-size:16px; }
+.office-loading span { width:180px; height:3px; overflow:hidden; border-radius:3px; background:#2a3142; }
+.office-loading span::after { content:""; display:block; width:40%; height:100%; border-radius:3px; background:#ff7a4d; animation:office-load 1.2s ease-in-out infinite alternate; }
+@keyframes office-load { to { transform:translateX(150%); } }
+.office.is-ready .office-loading { opacity:0; visibility:hidden; pointer-events:none; }
+.office:not(.is-ready) .office-controls { visibility:hidden; }
+
+.tray-office { display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:4px; background:none; cursor:pointer; }
+.tray-office:hover { background:rgba(255,255,255,.22); }
+.tray-office img { width:22px; height:22px; }
+
+@media (pointer:coarse) {
+  .office-help .for-mouse, .office-act kbd { display:none; }
+  .office-help .for-touch { display:inline; }
+}
+@media (max-width:650px) {
+  .office-plate { left:18px; max-width:calc(100% - 180px); }
+  .office .office-skip { right:14px; padding:9px 15px; font-size:14px; }
+  .office-places { width:100%; justify-content:space-between; gap:0; border-radius:16px; }
+  .office .office-places button { flex:1 1 auto; padding:8px 3px; border-radius:12px; font-size:13px; }
+  .office-controls { gap:12px; padding:0 10px; bottom:max(12px,env(safe-area-inset-bottom)); }
+  .office .office-act { font-size:16px; padding:12px 22px; }
+}
+@media (max-width:350px) { .office-places { flex-wrap:wrap; } }
+@media (max-height:480px) { .office-help { display:none; } .office-controls { gap:8px; bottom:8px; } }
+[data-desktop-motion="reduced"] .office *, [data-desktop-motion="reduced"] .office *::after { animation:none; transition:none; }

@@ -13,7 +13,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     viewport: { width: 1440, height: 900 },
-    launchOptions: process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {},
+    // The 3D office also has to run on machines without a graphics card.
+    launchOptions: { args: ['--enable-unsafe-swiftshader'], ...(process.env.BROWSER_PATH && { executablePath: process.env.BROWSER_PATH }) },
   },
   webServer: { command: `python3 -m http.server ${port} --bind 127.0.0.1`, port, reuseExistingServer: false, stdout: 'ignore', stderr: 'ignore' },
 });

@@ -1,7 +1,7 @@
 /* Restore desktop preferences before first paint; initialize controls when ready. */
 (() => {
   const key = 'dakota-desktop-settings';
-  const defaults = { theme: 'windows', wallpaper: 'theme', cursor: 'theme', reduceMotion: false, clock24: false };
+  const defaults = { theme: 'windows', wallpaper: 'theme', cursor: 'theme', reduceMotion: false, clock24: false, office: true };
   const choices = { theme: ['windows', 'linux'], wallpaper: ['theme', 'teal', 'dusk', 'midnight'], cursor: ['theme', 'system'] };
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let saved = true;
@@ -9,11 +9,18 @@
     const result = { ...defaults };
     if (!value || typeof value !== 'object' || Array.isArray(value)) return result;
     for (const [name, options] of Object.entries(choices)) if (options.includes(value[name])) result[name] = value[name];
-    for (const name of ['reduceMotion', 'clock24']) if (typeof value[name] === 'boolean') result[name] = value[name];
+    for (const name of ['reduceMotion', 'clock24', 'office']) if (typeof value[name] === 'boolean') result[name] = value[name];
     return result;
   }
   let preferences = { ...defaults };
   try { preferences = normalize(JSON.parse(localStorage.getItem(key))); } catch { saved = false; }
+
+  // Visits begin in the office. A link to a section, a refresh at the desk and data saving go straight to the desktop.
+  let place = 'desktop';
+  try {
+    if (preferences.office && location.hash.length < 2 && !navigator.connection?.saveData && !sessionStorage.getItem('dakota-office-visited')) place = 'office';
+  } catch {}
+  document.documentElement.dataset.place = place;
 
   function apply() {
     const root = document.documentElement;

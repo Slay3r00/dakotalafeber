@@ -8,7 +8,7 @@ const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 export async function offline(page, { github = true } = {}) {
   await page.route(url => url.hostname !== '127.0.0.1', route => {
     const url = new URL(route.request().url());
-    if (url.hostname === 'avatars.githubusercontent.com') return route.fulfill({ contentType: 'image/png', body: pixel });
+    if (url.hostname === 'avatars.githubusercontent.com') return route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: pixel });
     if (url.hostname !== 'api.github.com') return route.fulfill({ contentType: 'text/css', body: '' });
     if (!github) return route.fulfill({ status: 403, body: '{}' });
     const file = url.pathname.startsWith('/search/') ? 'merged.json' : url.pathname.endsWith('/repos') ? 'repos.json' : 'profile.json';
@@ -16,8 +16,11 @@ export async function offline(page, { github = true } = {}) {
   });
 }
 
+// Visits normally begin in the 3D office. Tests begin at the desktop unless they set `startAt: 'office'`.
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  startAt: ['desktop', { option: true }],
+  page: async ({ page, startAt }, use) => {
+    if (startAt === 'desktop') await page.addInitScript(() => sessionStorage.setItem('dakota-office-visited', 'yes'));
     const problems = [];
     page.on('pageerror', error => problems.push(error.message));
     page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
