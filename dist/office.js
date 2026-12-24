@@ -73,7 +73,7 @@ function unavailable() {
 
 function load() {
   loading ||= (async () => {
-    const [{ createOffice }, { paintDesktop }] = await Promise.all([import('./office-scene.mjs?v=a800e73f'), import('./office-screen.mjs?v=1a715ef9'), document.fonts.ready]);
+    const [{ createOffice }, { paintDesktop }] = await Promise.all([import('./office-scene.mjs?v=a800e73f'), import('./office-screen.mjs?v=2ac0f255'), document.fonts.ready]);
     scene = await createOffice({ canvas, content: content(), calm, paint: paintDesktop, onChange: show, onUse: () => showDesktop(), onOpen: target => showDesktop({ launch: target }), onLost: unavailable });
     office.classList.add('is-ready');
     // Pictures that arrive late still have to appear on the monitor.

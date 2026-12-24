@@ -134,3 +134,25 @@ test('the office passes accessibility checks and fits small phones', async ({ pa
   const { violations } = await new AxeBuilder({ page }).include('#office').options({ preload: false }).analyze();
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map(node => node.target).join(', ')}`)).toEqual([]);
 });
+
+for (const [width, height] of [[1280, 720], [390, 844]]) {
+  test(`the office monitor shows the introduction as the desktop does at ${width}x${height}`, async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('dakota-office-visited', 'yes'));
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const bright = await page.evaluate(async () => {
+      const { paintDesktop } = await import('./office-screen.mjs');
+      const canvas = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 });
+      paintDesktop(canvas);
+      const scale = Math.min(canvas.width / innerWidth, canvas.height / innerHeight);
+      return ['#desktop-name', '.intro-role', '.intro-line'].map(selector => {
+        const { left, top, width: w, height: h } = document.querySelector(selector).getBoundingClientRect();
+        const { data } = canvas.getContext('2d').getImageData((canvas.width - innerWidth * scale) / 2 + left * scale, (canvas.height - innerHeight * scale) / 2 + top * scale, w * scale, h * scale);
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] > 170) count++;
+        return count;
+      });
+    });
+    for (const count of bright) expect(count).toBeGreaterThan(60);
+  });
+}

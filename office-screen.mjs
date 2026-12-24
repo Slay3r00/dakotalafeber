@@ -49,7 +49,10 @@ function paintText(draw, node, style) {
 function paintElement(draw, element, view) {
   const style = getComputedStyle(element);
   const rect = element.getBoundingClientRect();
-  if (style.display === 'none' || style.opacity === '0' || element.inert || !rect.width || !rect.height) return;
+  if (style.display === 'none' || style.opacity === '0' || element.inert) return;
+  // An element with `display: contents` has no box of its own, only its children do.
+  if (style.display === 'contents') { for (const child of element.children) paintElement(draw, child, view); return; }
+  if (!rect.width || !rect.height) return;
   if (rect.right < 0 || rect.bottom < 0 || rect.left > view.width || rect.top > view.height) return;
   draw.save();
   draw.globalAlpha *= Number(style.opacity);
