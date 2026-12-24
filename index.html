@@ -162,7 +162,7 @@
         <a href="#expertise">Expertise</a>
         <a href="#experience">Field log</a>
         <a href="#credentials">Credentials</a>
-        <a href="#activity">Activity</a>
+        <a href="#activity">Open source</a>
       </nav>
 
       <div class="header-tools">
@@ -184,7 +184,7 @@
         <a href="#expertise"><span>02</span> Expertise</a>
         <a href="#experience"><span>03</span> Field log</a>
         <a href="#credentials"><span>04</span> Credentials</a>
-        <a href="#activity"><span>05</span> Activity</a>
+        <a href="#activity"><span>05</span> Open source</a>
         <a href="#contact"><span>06</span> Contact</a>
       </div>
     </aside>
@@ -293,8 +293,8 @@
             <h2 id="work-title">Proof, not promises.</h2>
           </div>
           <p>
-            Public experiments, forensic utilities, and collaborative open-source
-            systems—pulled live from GitHub.
+            Forensic tools I have built, and tools other examiners use that I have
+            made better.
           </p>
         </header>
 
@@ -337,6 +337,10 @@
               parsing iOS and Android artifacts, reconstructing timelines,
               visualizing geospatial data, and managing cases.
             </p>
+            <p class="feature-part">
+              <strong>My part</strong> The Linux and ARM64 builds, automatic device
+              detection, and the timeline’s date extraction and time zones.
+            </p>
             <div class="project-stack">
               <span>Python</span><span>React</span><span>Electron</span><span>iLEAPP</span><span>aLEAPP</span>
             </div>
@@ -349,6 +353,40 @@
           </div>
         </article>
 
+        <div class="story-grid">
+          <article class="story-card reveal">
+            <p class="story-kind">Merged into iLEAPP</p>
+            <h3>Oura Ring parser</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>iLEAPP, an open-source parser for iPhone evidence, had no support for the Oura Ring app.</dd></div>
+              <div><dt>Built</dt><dd>A parser that turns the app’s stored files into readable reports: account identity, ring hardware, last known location, and health data.</dd></div>
+              <div><dt>Result</dt><dd>Merged in July 2026. A follow-up keeps other apps’ look-alike files out and names the source file behind the reports.</dd></div>
+            </dl>
+            <p class="story-links"><a href="https://github.com/abrignoni/iLEAPP/pull/1634" target="_blank" rel="noreferrer">The parser ↗</a><a href="https://github.com/abrignoni/iLEAPP/pull/1734" target="_blank" rel="noreferrer">The follow-up ↗</a></p>
+          </article>
+          <article class="story-card reveal">
+            <p class="story-kind">Original · Python</p>
+            <h3>PixelForensics</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Copied images rarely stay identical. They get cropped, rotated, recolored, or stripped of their metadata.</dd></div>
+              <div><dt>Built</dt><dd>Four checks in one tool: perceptual hashes, AI similarity with CLIP, structure and feature matching, and metadata comparison.</dd></div>
+              <div><dt>Result</dt><dd>One command compares two images, and every analysis is kept in a local case database.</dd></div>
+            </dl>
+            <p class="story-links"><a href="https://github.com/Slay3r00/PixelForensics" target="_blank" rel="noreferrer">View repository ↗</a></p>
+          </article>
+          <article class="story-card reveal">
+            <p class="story-kind">Original · Python</p>
+            <h3>BinaryCookieParser</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Chrome on iPhone keeps its cookies in a binary file that can’t be read directly.</dd></div>
+              <div><dt>Built</dt><dd>A small command-line parser that recovers each cookie’s domain, name, path, value, and dates.</dd></div>
+              <div><dt>Result</dt><dd>Text or JSON output ready for a report, checked against Chrome 128 on iOS 17.5.1.</dd></div>
+            </dl>
+            <p class="story-links"><a href="https://github.com/Slay3r00/BinaryCookieParser" target="_blank" rel="noreferrer">View repository ↗</a></p>
+          </article>
+        </div>
+
+        <h3 class="repo-heading reveal">Everything on GitHub</h3>
         <div class="repo-toolbar reveal">
           <div class="repo-filters" role="group" aria-label="Filter GitHub repositories">
             <button class="repo-filter active" type="button" data-filter="all">All work</button>
@@ -385,11 +423,11 @@
                 <span></span><span></span><span></span>
               </div>
               <p class="card-index">01</p>
-              <h3>Digital<br />Forensics</h3>
+              <h3>Digital <br />Forensics</h3>
               <p>Recover, parse, correlate, and present digital evidence without compromising integrity.</p>
               <ul>
                 <li>Mobile device extraction</li>
-                <li>iOS & Android artifacts</li>
+                <li>iOS &amp; Android artifacts</li>
                 <li>Timeline reconstruction</li>
                 <li>Evidence provenance</li>
               </ul>
@@ -399,7 +437,7 @@
                 <span></span><span></span><span></span>
               </div>
               <p class="card-index">02</p>
-              <h3>Security<br />Engineering</h3>
+              <h3>Security <br />Engineering</h3>
               <p>Threat-minded engineering grounded in ethical hacking, cloud security, and resilient design.</p>
               <ul>
                 <li>Ethical hacking</li>
@@ -413,7 +451,7 @@
                 <span></span><span></span><span></span>
               </div>
               <p class="card-index">03</p>
-              <h3>AI & Product<br />Systems</h3>
+              <h3>AI &amp; Product <br />Systems</h3>
               <p>AI-assisted platforms that make sophisticated workflows approachable to non-technical users.</p>
               <ul>
                 <li>Applied AI workflows</li>
@@ -549,7 +587,7 @@
               <p class="eyebrow">04 / VERIFIED LEARNING</p>
               <h2 id="credentials-title">Credentials in the field.</h2>
             </div>
-            <p>Click any credential to inspect the record.</p>
+            <p>Open any credential to see its full record.</p>
           </header>
 
           <div class="credential-filters" role="group" aria-label="Filter credentials">
@@ -665,34 +703,38 @@
           <p>field credentials</p>
         </div>
         <div class="metric reveal">
-          <span class="metric-value">01</span>
-          <p>operating principle: integrity</p>
+          <span class="metric-value" id="metric-merged">26</span>
+          <p>merged pull requests</p>
         </div>
       </section>
 
       <section class="activity section-shell" id="activity" aria-labelledby="activity-title">
         <header class="section-heading reveal">
           <div>
-            <p class="eyebrow">05 / RECENT ACTIVITY</p>
-            <h2 id="activity-title">Fresh off the wire.</h2>
+            <p class="eyebrow">05 / OPEN SOURCE</p>
+            <h2 id="activity-title">Merged upstream.</h2>
           </div>
-          <p>
-            Commits, pull requests, issues, and stars from the public event
-            stream—refreshed live from the GitHub API on every visit.
-          </p>
+          <p>Pull requests accepted into repositories outside my own account.</p>
         </header>
 
         <div class="activity-toolbar reveal">
-          <span id="activity-count">-- EVENTS / LAST 90 DAYS</span>
+          <span id="merged-count">26 MERGED · LATEST 6</span>
           <p class="api-state"><span></span> <b id="activity-status">CONNECTING TO GITHUB API</b></p>
         </div>
 
-        <ol class="activity-log reveal" id="activity-log"></ol>
+        <!-- A saved copy of the latest merged pull requests. script.js replaces it with live data. -->
+        <ol class="merged-list reveal" id="merged-list">
+          <li><a href="https://github.com/abrignoni/iLEAPP/pull/1734" target="_blank" rel="noreferrer"><time datetime="2026-08-10">Aug 2026</time><strong>iLEAPP</strong><span>Oura: anchor parsing to the Oura container and report source files</span></a></li>
+          <li><a href="https://github.com/jacobecontreras/suiteDFIR/pull/19" target="_blank" rel="noreferrer"><time datetime="2026-07-20">Jul 2026</time><strong>suiteDFIR</strong><span>Yarn 4 pinning, Node 24 CI, and Linux ARM64 support</span></a></li>
+          <li><a href="https://github.com/abrignoni/iLEAPP/pull/1634" target="_blank" rel="noreferrer"><time datetime="2026-07-01">Jul 2026</time><strong>iLEAPP</strong><span>Add: Oura Ring artifact parser</span></a></li>
+          <li><a href="https://github.com/jacobecontreras/photoGrep/pull/1" target="_blank" rel="noreferrer"><time datetime="2026-04-08">Apr 2026</time><strong>photoGrep</strong><span>feat: photo metadata extraction via Photos.sqlite and EXIF fallback</span></a></li>
+          <li><a href="https://github.com/jacobecontreras/suiteDFIR/pull/8" target="_blank" rel="noreferrer"><time datetime="2026-01-03">Jan 2026</time><strong>suiteDFIR</strong><span>added device auto-detection</span></a></li>
+          <li><a href="https://github.com/jacobecontreras/suiteDFIR/pull/6" target="_blank" rel="noreferrer"><time datetime="2026-01-03">Jan 2026</time><strong>suiteDFIR</strong><span>updated timezone dropbox to allow search and added timezone offsets</span></a></li>
+        </ol>
 
         <div class="repo-footer reveal">
-          <span>PUBLIC EVENT STREAM / SLAY3R00 · TIMESTAMPS IN UTC</span>
-          <a href="https://github.com/Slay3r00" target="_blank" rel="noreferrer">
-            Follow the full feed on GitHub ↗
+          <a href="https://github.com/search?q=author%3ASlay3r00+type%3Apr+is%3Amerged+-user%3ASlay3r00&amp;type=pullrequests" target="_blank" rel="noreferrer">
+            See every merged pull request on GitHub ↗
           </a>
         </div>
       </section>

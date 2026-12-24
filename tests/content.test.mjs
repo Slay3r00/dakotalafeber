@@ -31,6 +31,15 @@ test('credential totals match the cards, and every card has a complete record', 
   }
 });
 
+test('the saved list of merged pull requests is complete and matches the number shown', () => {
+  const rows = all(/<li><a href="(https:\/\/github\.com\/[^"]+\/pull\/\d+)"[^>]*><time datetime="(\d{4}-\d\d-\d\d)">/g);
+  const [, total, latest] = /id="merged-count">(\d+) MERGED · LATEST (\d+)</.exec(html);
+  assert.equal(rows.length, Number(latest));
+  assert.equal(/id="metric-merged">(\d+)</.exec(html)[1], total);
+  const dates = rows.map(row => row[2]);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
 test('the security policy allows the inline script, and nothing else is inline', () => {
   const scripts = all(/<script>([\s\S]*?)<\/script>/g);
   assert.equal(scripts.length, 1);

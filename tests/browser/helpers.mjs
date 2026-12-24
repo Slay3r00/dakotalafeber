@@ -11,7 +11,7 @@ export async function offline(page, { github = true } = {}) {
     if (url.hostname === 'avatars.githubusercontent.com') return route.fulfill({ contentType: 'image/png', body: pixel });
     if (url.hostname !== 'api.github.com') return route.fulfill({ contentType: 'text/css', body: '' });
     if (!github) return route.fulfill({ status: 403, body: '{}' });
-    const file = url.pathname.startsWith('/search/') ? 'merged.json' : url.pathname.endsWith('/repos') ? 'repos.json' : url.pathname.includes('/events') ? 'events.json' : 'profile.json';
+    const file = url.pathname.startsWith('/search/') ? 'merged.json' : url.pathname.endsWith('/repos') ? 'repos.json' : 'profile.json';
     return route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fixture(file) });
   });
 }

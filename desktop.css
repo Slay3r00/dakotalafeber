@@ -114,7 +114,7 @@ body.desktop-mode {
 .start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:12px; text-align:right; }
 .start-menu-footer span { color:#70ff6d; }
 
-.portfolio-app { position:fixed; z-index:20; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100dvh - 100px); display:flex; flex-direction:column; overflow:hidden; contain:layout paint; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; }
+.portfolio-app { position:fixed; z-index:20; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100dvh - 100px); display:flex; flex-direction:column; overflow:hidden; contain:layout paint; container:app / inline-size; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; }
 .portfolio-app.is-closed,.portfolio-app.is-minimized { visibility:hidden; pointer-events:none; }
 .portfolio-titlebar { flex:0 0 34px; padding:3px 4px 3px 7px; display:flex; align-items:center; justify-content:space-between; color:#fff; background:linear-gradient(#4b91fb 0%,#1f62dc 18%,#1050c7 70%,#1745aa 100%); border-bottom:1px solid #063282; text-shadow:1px 1px #0b3385; font:12px Tahoma,Verdana,sans-serif; }
 .portfolio-titlebar { touch-action:none; user-select:none; min-width:0; font-size:14px; }
@@ -164,6 +164,8 @@ body.desktop-mode {
   .taskbar-app { padding-inline:6px; }
   .window-actions button { width:32px; height:30px; }
   .portfolio-titlebar { flex-basis:40px; }
+  .portfolio-window-body { scroll-padding-top:64px; }
+  .portfolio-app .scroll-progress { top:40px; }
 }
 
 .browser-app { top:56px; left:max(40px,calc((100vw - 960px)/2)); width:min(960px,calc(100vw - 80px)); height:calc(100dvh - 130px); font-family:Tahoma,Verdana,sans-serif; }

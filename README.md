@@ -47,4 +47,4 @@ This writes the finished site to `dist/`. It follows every link from `index.html
 
 ## GitHub data
 
-Projects load from the public GitHub API, which allows 60 requests an hour for each visitor. A saved snapshot in `script.js` is shown first and stays if GitHub is unavailable.
+Projects and merged pull requests load from the public GitHub API, which limits how often each visitor can ask. Saved copies are shown first and stay if GitHub is unavailable: projects in `script.js`, merged pull requests in `index.html`. The three project stories are written by hand in `index.html`.
