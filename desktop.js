@@ -197,8 +197,15 @@
     const key = container.dataset.shortcut === 'portfolio' ? 'dakota-desktop-icon-position' : `dakota-${container.dataset.shortcut}-icon-position`;
     let placedByVisitor = false;
     function defaultPosition() {
-      const rows = Math.max(1, Math.min(3, Math.floor((desktopSize().height - 26) / 156)));
-      place(18 + Math.floor(shortcutIndex / rows) * 132, 26 + (shortcutIndex % rows) * 156);
+      const { width, height } = desktopSize();
+      // Phones fill rows across the top, leaving the space below for the introduction.
+      if (compact.matches) {
+        const cell = (width - 16) / 3;
+        place(8 + (shortcutIndex % 3) * cell + (cell - container.offsetWidth) / 2, 14 + Math.floor(shortcutIndex / 3) * 108);
+      } else {
+        const rows = Math.max(1, Math.min(3, Math.floor((height - 26) / 156)));
+        place(18 + Math.floor(shortcutIndex / rows) * 132, 26 + (shortcutIndex % rows) * 156);
+      }
     }
     function place(left, top) {
       const rect = boundedRect({ left, top, width: container.offsetWidth, height: container.offsetHeight });

@@ -49,6 +49,16 @@
 [data-desktop-theme='linux'] .wallpaper-grid { opacity:.06; }
 [data-desktop-theme='linux'] .desktop-brand strong { color:#a3d991; }
 [data-desktop-theme='linux'] .desktop-brand { text-shadow:none; }
+[data-desktop-theme='linux'] .desktop-intro { border-color:#a3d99140; border-radius:16px; background:#18221dcc; box-shadow:0 18px 50px #0006; }
+[data-desktop-theme='linux'] .desktop-intro img { border:0; border-radius:50%; }
+[data-desktop-theme='linux'] .desktop-intro h1 { font-family:Arial,Helvetica,sans-serif; font-weight:700; text-shadow:none; }
+[data-desktop-theme='linux'] .intro-role { color:#b9e5aa; }
+[data-desktop-theme='linux'] .intro-line { color:#e3ebe5; }
+[data-desktop-theme='linux'] .intro-hint { color:#b4c3ba; }
+[data-desktop-theme='linux'] .intro-button { border-color:#6f8476; border-radius:8px; background:#2f3c34; font-family:Arial,Helvetica,sans-serif; }
+[data-desktop-theme='linux'] .intro-button:hover { background:#3d4e43; }
+[data-desktop-theme='linux'] .intro-primary { color:#14251a; border-color:#a3d991; background:#a3d991; box-shadow:none; }
+[data-desktop-theme='linux'] .intro-primary:hover { background:#b7e6a7; }
 [data-desktop-theme='linux'] .desktop-icon { font-family:Arial,sans-serif; border-radius:6px; text-shadow:0 1px 3px #000; }
 [data-desktop-theme='linux'] .desktop-icon:is(:hover,:focus-visible,.selected,.is-dragging) { background:#a3d99126; border-color:#a3d99188; }
 [data-desktop-theme='linux'] .desktop-icon.selected .desktop-icon-label { background:transparent; outline:0; }

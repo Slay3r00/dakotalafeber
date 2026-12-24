@@ -13,6 +13,8 @@ test('every mention of the current job agrees with the first timeline row', () =
   const [, heroTitle, heroCompany] = /class="identity-lines">\s*<span>(.*?)<\/span>\s*<strong>(.*?)<\/strong>/s.exec(html);
   assert.equal(heroTitle.toLowerCase(), title.toLowerCase());
   assert.equal(heroCompany.toLowerCase(), company.toLowerCase());
+  const [, intro] = /class="intro-role">(.*?)</.exec(html);
+  assert.equal(intro, `${title} · ${company}`);
   assert(/name="description"\s+content="([^"]*)"/.exec(html)[1].includes(`${title} at ${company}`));
 });
 

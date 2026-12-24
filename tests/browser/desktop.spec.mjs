@@ -12,6 +12,23 @@ test('nothing opens by itself; icons select on one click and open on two', async
   await expect(app(page, 'portfolio')).toBeVisible();
 });
 
+test('the desktop introduces its owner and offers a way in at every size', async ({ page }) => {
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 768], [844, 390], [390, 844], [360, 640], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const intro = page.locator('.desktop-intro');
+    await expect(intro.getByRole('heading', { name: 'DaKota LaFeber' })).toBeInViewport({ ratio: 1 });
+    await expect(intro.getByRole('button', { name: 'Open my portfolio' })).toBeInViewport({ ratio: 1 });
+    const area = await box(intro);
+    for (const icon of await page.locator('.desktop-icons').all()) {
+      const { left, top, width: w, height: h } = await box(icon);
+      expect(left + w <= area.left || top + h <= area.top, `an icon overlaps the introduction at ${width}x${height}`).toBe(true);
+    }
+  }
+  await page.getByRole('button', { name: 'Open my portfolio' }).click();
+  await expect(app(page, 'portfolio')).toBeVisible();
+});
+
 test('a window returns to its size after the browser shrinks and grows', async ({ page }) => {
   await page.goto('/');
   await openApp(page, 'portfolio');
