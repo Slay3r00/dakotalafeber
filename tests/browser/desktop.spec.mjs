@@ -56,6 +56,97 @@ test('a dragged window keeps its place and size through a resize', async ({ page
   await expect.poll(() => box(app(page, 'terminal'))).toEqual(moved);
 });
 
+const drag = async (page, from, to, { release = true } = {}) => {
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  await page.mouse.move(...to, { steps: 8 });
+  if (release) await page.mouse.up();
+};
+
+test('windows resize from every edge, stop at a minimum, and keep the size', async ({ page }) => {
+  await page.goto('/');
+  await openApp(page, 'settings');
+  const settings = app(page, 'settings');
+  const start = await box(settings);
+  const right = start.left + start.width, bottom = start.top + start.height;
+  await drag(page, [right - 2, start.top + 200], [right + 98, start.top + 200]);
+  await drag(page, [start.left + 2, bottom - 2], [start.left - 58, bottom - 42]);
+  const larger = { left: start.left - 60, top: start.top, width: start.width + 160, height: start.height - 40 };
+  expect(await box(settings)).toEqual(larger);
+  await page.setViewportSize({ width: 760, height: 560 });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(() => box(settings)).toEqual(larger);
+  await drag(page, [larger.left + larger.width - 8, larger.top + larger.height - 8], [larger.left + 5, larger.top + 5]);
+  expect(await box(settings)).toEqual({ left: larger.left, top: larger.top, width: 340, height: 240 });
+});
+
+test('the keyboard can resize, snap and maximize a window', async ({ page }) => {
+  await page.goto('/');
+  await openApp(page, 'settings');
+  const settings = app(page, 'settings');
+  const start = await box(settings);
+  await page.getByRole('button', { name: /^Resize settings/ }).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Shift+ArrowUp');
+  expect(await box(settings)).toEqual({ ...start, width: start.width + 10, height: start.height - 1 });
+  await settings.locator('.portfolio-titlebar').focus();
+  await page.keyboard.press('End');
+  expect(await box(settings)).toEqual({ left: 720, top: 0, width: 720, height: 860 });
+  await page.keyboard.press('Home');
+  expect(await box(settings)).toEqual({ left: 0, top: 0, width: 720, height: 860 });
+  await page.keyboard.press('Enter');
+  expect(await box(settings)).toEqual({ left: 0, top: 0, width: 1440, height: 860 });
+  await page.keyboard.press('Enter');
+  expect(await box(settings)).toEqual({ ...start, width: start.width + 10, height: start.height - 1 });
+});
+
+test('dragging to an edge previews and snaps; pulling away restores the size', async ({ page }) => {
+  await page.goto('/');
+  await openApp(page, 'settings');
+  const settings = app(page, 'settings');
+  const start = await box(settings);
+  const preview = page.locator('.snap-preview');
+  await drag(page, [start.left + 200, start.top + 15], [2, 300], { release: false });
+  await expect(preview).toHaveCSS('opacity', '1');
+  await page.mouse.up();
+  await expect(preview).toHaveCSS('opacity', '0');
+  expect(await box(settings)).toEqual({ left: 0, top: 0, width: 720, height: 860 });
+  await drag(page, [300, 15], [600, 115]);
+  const pulled = await box(settings);
+  expect([pulled.width, pulled.height, pulled.top]).toEqual([start.width, start.height, 100]);
+  expect(pulled.left).toBeLessThan(600);
+  expect(pulled.left + pulled.width).toBeGreaterThan(600);
+  await drag(page, [600, 115], [700, 1]);
+  expect(await box(settings)).toEqual({ left: 0, top: 0, width: 1440, height: 860 });
+});
+
+test('the portfolio follows the size of its window', async ({ page }) => {
+  await page.goto('/');
+  await openApp(page, 'portfolio');
+  await expect(page.locator('.desktop-nav')).toBeVisible();
+  const { left, top, width, height } = await box(app(page, 'portfolio'));
+  await drag(page, [left + width - 2, top + 300], [left + 500, top + 300]);
+  await expect(page.locator('.desktop-nav')).toBeHidden();
+  await page.locator('.menu-toggle').click();
+  await page.locator('.mobile-menu a[href="#credentials"]').click();
+  await expect(page.locator('#credentials-title')).toBeInViewport();
+  expect((await box(app(page, 'portfolio'))).height).toBe(height);
+});
+
+test('windows animate, except when reduced motion is on', async ({ page }) => {
+  await page.goto('/');
+  const count = () => page.evaluate(async () => {
+    document.dispatchEvent(new CustomEvent('desktop:launch', { detail: { target: 'mines' } }));
+    await Promise.resolve();
+    const running = document.getElementById('mines-app').getAnimations().length;
+    document.querySelector('#mines-app .window-close').click();
+    return running;
+  });
+  expect(await count()).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(count).toBe(0);
+});
+
 test('windows minimize to the taskbar, restore, maximize and close', async ({ page }) => {
   await page.goto('/');
   await openApp(page, 'portfolio');

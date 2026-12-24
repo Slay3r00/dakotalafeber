@@ -29,11 +29,15 @@ for (const theme of ['raw', 'light']) {
   });
 }
 for (const [target, name] of [['github', 'browser'], ['linkedin', 'browser'], ['settings', 'settings'], ['mahjongg', 'mahjongg'], ['solitaire', 'solitaire'], ['mines', 'mines']]) {
-  test(`the ${target} window has no accessibility violations`, async ({ page }) => {
-    await page.goto('/');
-    await openApp(page, target, name);
-    await check(page, `#${name}-app`);
-  });
+  for (const system of ['windows', 'linux']) {
+    test(`the ${target} window has no accessibility violations on ${system}`, async ({ page }) => {
+      await page.addInitScript(theme => localStorage.setItem('dakota-desktop-settings', JSON.stringify({ theme })), system);
+      await page.goto('/');
+      await openApp(page, target, name);
+      if (name === 'mines') await page.locator('#mine-40').click();
+      await check(page, `#${name}-app`);
+    });
+  }
 }
 
 test('no text on the page is smaller than 12px', async ({ page }) => {

@@ -1022,6 +1022,8 @@ body.light-mode .signal-strip { color: #fff; }
   .hero-title { font-size: 15cqi; }
   .hero-title span { display: inline; }
   .hero-copy { align-self: stretch; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .button { flex: 1 1 auto; min-width: 0; padding-inline: 16px; gap: 10px; white-space: nowrap; }
   .hero-statement { font-size: min(2.7rem,10.4cqi); }
   .hero-kicker .slash, .hero-kicker span:last-child { display: none; }
   .hero-meta { max-width: 420px; margin: 30px auto 0; }

@@ -34,7 +34,8 @@ export const openApp = async (page, target, name = target) => {
   await expect(app(page, name)).toBeVisible();
   await page.waitForFunction(() => document.getAnimations().every(item => item.playState !== 'running' || !Number.isFinite(item.effect?.getComputedTiming().endTime)));
 };
-export const box = locator => locator.evaluate(element => {
+export const box = locator => locator.evaluate(async element => {
+  await Promise.allSettled(element.getAnimations().map(animation => animation.finished));
   const { left, top, width, height } = element.getBoundingClientRect();
   return { left: Math.round(left), top: Math.round(top), width: Math.round(width), height: Math.round(height) };
 });

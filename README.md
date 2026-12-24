@@ -2,6 +2,8 @@
 
 DaKota LaFeber's interactive portfolio: a small desktop that runs in the browser, with the portfolio, a profile browser, a terminal, three games and a settings app. It is plain HTML, CSS and JavaScript, with nothing to install in production.
 
+Windows move, resize from any edge, snap to the sides of the screen and maximize at the top. The same works from the keyboard: on a title bar, the arrow keys move, Home and End snap, and Enter maximizes; on the lower right corner, the arrow keys resize.
+
 ## Run it
 
 ```bash

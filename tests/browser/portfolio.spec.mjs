@@ -1,4 +1,4 @@
-import { test, expect, openApp, scrollTop, offline } from './helpers.mjs';
+import { test, expect, openApp, scrollTop, offline, box } from './helpers.mjs';
 
 test('the footer link and the logo both return to the very top', async ({ page }) => {
   await page.goto('/');
@@ -76,6 +76,7 @@ test('the phone page stays short and never scrolls sideways', async ({ page }) =
     expect(size.extra, `sideways scrolling at ${width}`).toBeLessThanOrEqual(0);
     const [copy, card] = await page.evaluate(() => ['.hero-copy', '.hero-card'].map(selector => Math.round(document.querySelector(selector).getBoundingClientRect().left)));
     expect(copy, `the introduction lines up with the card at ${width}`).toBe(card);
+    for (const button of await page.locator('.hero-actions a').all()) expect((({ left, width: size }) => left + size)(await box(button))).toBeLessThanOrEqual(width - copy + 1);
     if (width === 390) expect(size.scrollHeight).toBeLessThan(12000);
   }
 });

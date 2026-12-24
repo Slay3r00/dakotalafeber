@@ -9,6 +9,10 @@
   let focusSequence = 0;
   // Small screens show every window full size; the stylesheet positions them.
   const compact = window.matchMedia('(max-width: 650px)');
+  const minimum = { width: 340, height: 240 };
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  // Where layout puts an element, whatever animation is running on it.
+  const geometry = ({ offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height }) => ({ left, top, width, height });
 
   function desktopSize() {
     return { width: document.documentElement.clientWidth, height: Math.max(0, window.innerHeight - $('.desktop-taskbar').offsetHeight) };
@@ -23,6 +27,33 @@
 
   function writeRect(element, rect) {
     Object.assign(element.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, right: 'auto', bottom: 'auto' });
+  }
+
+  // The part of the desktop a window fills when it is maximized or snapped to a side.
+  function zoneRect(zone) {
+    const { width, height } = desktopSize();
+    const half = Math.round(width / 2);
+    if (zone === 'left') return { left: 0, top: 0, width: half, height };
+    if (zone === 'right') return { left: half, top: 0, width: width - half, height };
+    return { left: 0, top: 0, width, height };
+  }
+
+  const snapPreview = document.createElement('div');
+  snapPreview.className = 'snap-preview';
+  snapPreview.setAttribute('aria-hidden', 'true');
+  document.body.append(snapPreview);
+  function previewZone(zone) {
+    snapPreview.classList.toggle('visible', Boolean(zone));
+    if (zone) writeRect(snapPreview, zoneRect(zone));
+  }
+
+  // Runs after the current handler, so scrolling to a section never measures a half-open window.
+  function animate(element, duration, frames) {
+    if (document.documentElement.dataset.desktopMotion === 'reduced') return;
+    queueMicrotask(() => {
+      element.getAnimations().forEach(animation => animation.cancel());
+      element.animate(frames, { duration, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
   }
 
   function setStart(open) {
@@ -46,7 +77,7 @@
       if (handle.hasPointerCapture(completed.id)) handle.releasePointerCapture(completed.id);
       if (completed.moved) {
         suppressUntil = performance.now() + 450;
-        finish?.(completed.data);
+        finish?.(completed.data, event);
       }
     }
     handle.addEventListener('pointerdown', event => {
@@ -86,6 +117,12 @@
     return () => performance.now() < suppressUntil;
   }
 
+  // Arrow keys move or resize by 10 pixels, or by 1 with Shift.
+  function arrowStep(event) {
+    const size = event.shiftKey ? 1 : 10;
+    return { ArrowLeft: [-size, 0], ArrowRight: [size, 0], ArrowUp: [0, -size], ArrowDown: [0, size] }[event.key];
+  }
+
   function focusApp(app) {
     activeApp = app;
     if (app) app.lastFocused = ++focusSequence;
@@ -101,16 +138,18 @@
   function registerApp(id, taskId, launcherId) {
     const element = document.getElementById(id);
     const titlebar = $('.portfolio-titlebar', element);
-    const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, maximized: false, open: false, minimized: false, lastFocused: 0 };
+    const name = id.replace('-app', '');
+    const app = { element, titlebar, task: document.getElementById(taskId), launcher: document.getElementById(launcherId), rect: null, zone: null, open: false, minimized: false, lastFocused: 0 };
     apps.push(app);
     // Closed windows leave the page's reading order. Set here so the portfolio stays readable without JavaScript.
     element.inert = true;
     element.setAttribute('aria-hidden', 'true');
 
-    // app.rect holds only what the visitor chose by moving the window. Fitting to a smaller
-    // browser never changes it, so the window returns to its place when there is room again.
+    // app.rect holds only what the visitor chose by moving or resizing the window. Fitting to a
+    // smaller browser never changes it, so the window returns to its place when there is room again.
+    // app.zone is 'full' (maximized), 'left' or 'right' (snapped), or null.
     app.fit = () => {
-      if (app.maximized) writeRect(element, { left: 0, top: 0, ...desktopSize() });
+      if (app.zone === 'full' || (app.zone && !compact.matches)) writeRect(element, zoneRect(app.zone));
       else if (app.rect && !compact.matches) writeRect(element, boundedRect(app.rect));
       else ['left', 'top', 'width', 'height', 'right', 'bottom'].forEach(name => element.style.removeProperty(name));
     };
@@ -119,7 +158,44 @@
       app.rect = { ...(app.rect || start), left, top };
       app.fit();
     };
+    app.resize = (start, edge, dx, dy) => {
+      const desktop = desktopSize();
+      const right = start.left + start.width;
+      const bottom = start.top + start.height;
+      const rect = { ...start };
+      if (edge.includes('w')) rect.left = clamp(start.left + dx, 0, right - minimum.width);
+      if (edge.includes('n')) rect.top = clamp(start.top + dy, 0, bottom - minimum.height);
+      rect.width = edge.includes('e') ? clamp(start.width + dx, minimum.width, desktop.width - start.left) : right - rect.left;
+      rect.height = edge.includes('s') ? clamp(start.height + dy, minimum.height, desktop.height - start.top) : bottom - rect.top;
+      app.rect = rect;
+      app.setZone(null);
+    };
+    app.setZone = zone => {
+      app.zone = zone;
+      element.classList.toggle('maximized', zone === 'full');
+      element.classList.toggle('snapped', zone === 'left' || zone === 'right');
+      const button = $('[data-window-action="maximize"]', element);
+      button.setAttribute('aria-label', `${zone === 'full' ? 'Restore' : 'Maximize'} ${name}`);
+      button.textContent = zone === 'full' ? '❐' : '□';
+      app.fit();
+    };
+    // Choosing the zone a window already fills returns it to its own size.
+    app.toggleZone = zone => {
+      const from = geometry(element);
+      app.setZone(app.zone === zone ? null : zone);
+      const to = geometry(element);
+      animate(element, 180, [
+        { transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})` },
+        { transformOrigin: '0 0', transform: 'none' },
+      ]);
+    };
+    const towardTask = () => {
+      const from = geometry(element);
+      const task = app.task.getBoundingClientRect();
+      return `translate(${task.left + task.width / 2 - from.left - from.width / 2}px,${task.top - from.top - from.height / 2}px) scale(.08)`;
+    };
     app.show = () => {
+      const { open, minimized } = app;
       app.open = true;
       app.minimized = false;
       element.classList.remove('is-closed', 'is-minimized');
@@ -127,12 +203,15 @@
       element.setAttribute('aria-hidden', 'false');
       app.task.hidden = false;
       app.fit();
+      if (minimized) animate(element, 200, [{ opacity: .2, transform: towardTask() }, { opacity: 1, transform: 'none' }]);
+      else if (!open) animate(element, 170, [{ opacity: 0, transform: 'translateY(8px) scale(.97)' }, { opacity: 1, transform: 'none' }]);
       focusApp(app);
       setStart(false);
       titlebar.focus({ preventScroll: true });
       document.dispatchEvent(new CustomEvent('desktop:opened', { detail: { app: id } }));
     };
     app.hide = (close = false) => {
+      animate(element, close ? 130 : 190, [{ visibility: 'visible', opacity: 1, transform: 'none' }, { visibility: 'visible', opacity: 0, transform: close ? 'scale(.97)' : towardTask() }]);
       app.open = !close;
       app.minimized = !close;
       element.classList.toggle('is-closed', close);
@@ -143,14 +222,6 @@
       if (activeApp === app) focusApp(apps.filter(item => item !== app && item.open && !item.minimized).sort((a, b) => b.lastFocused - a.lastFocused)[0] || null);
       (close ? app.launcher : app.task).focus({ preventScroll: true });
     };
-    app.maximize = () => {
-      app.maximized = !app.maximized;
-      element.classList.toggle('maximized', app.maximized);
-      const button = $('[data-window-action="maximize"]', element);
-      button.setAttribute('aria-label', `${app.maximized ? 'Restore' : 'Maximize'} ${id.replace('-app', '')}`);
-      button.textContent = app.maximized ? '❐' : '□';
-      app.fit();
-    };
     element.addEventListener('pointerdown', () => { focusApp(app); setStart(false); });
     element.addEventListener('focusin', () => focusApp(app));
     app.task.addEventListener('click', () => app === activeApp && !app.minimized ? app.hide() : app.show());
@@ -158,21 +229,50 @@
       const action = button.dataset.windowAction;
       if (action === 'minimize') app.hide();
       if (action === 'close') app.hide(true);
-      if (action === 'maximize') app.maximize();
+      if (action === 'maximize') app.toggleZone('full');
     }));
-    makeDraggable(titlebar, () => {
-      if (app.maximized || compact.matches) return null;
-      const { left, top, width, height } = element.getBoundingClientRect();
-      return { left, top, width, height };
-    }, app.moveTo);
-    titlebar.addEventListener('dblclick', event => { if (!event.target.closest('button')) app.maximize(); });
-    titlebar.addEventListener('keydown', event => {
-      if (event.target !== titlebar || app.maximized || compact.matches || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
-      event.preventDefault();
-      const step = event.shiftKey ? 1 : 10;
-      const { left, top, width, height } = element.getBoundingClientRect();
-      app.moveTo({ left, top, width, height }, event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0, event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0);
+    makeDraggable(titlebar, () => compact.matches ? null : geometry(element), (start, dx, dy, event) => {
+      if (app.zone) {
+        // Pulling a window off its edge returns it to its own size, still under the pointer.
+        const grabbed = (event.clientX - dx - start.left) / start.width;
+        app.setZone(null);
+        const { width, height } = geometry(element);
+        Object.assign(start, { left: event.clientX - dx - width * grabbed, width, height });
+      }
+      app.moveTo(start, dx, dy);
+      start.zone = event.clientY <= 4 ? 'full' : event.clientX <= 10 ? 'left' : event.clientX >= desktopSize().width - 10 ? 'right' : null;
+      previewZone(start.zone);
+    }, ({ zone }, event) => {
+      previewZone(null);
+      if (zone && event.type === 'pointerup') app.toggleZone(zone);
     });
+    titlebar.addEventListener('dblclick', event => { if (!event.target.closest('button')) app.toggleZone('full'); });
+    titlebar.addEventListener('keydown', event => {
+      if (event.target !== titlebar) return;
+      const zone = { Enter: 'full', Home: 'left', End: 'right' }[event.key];
+      const step = arrowStep(event);
+      if (!zone && !step) return;
+      event.preventDefault();
+      if (zone === 'full' || (zone && !compact.matches)) app.toggleZone(zone);
+      else if (step && !app.zone && !compact.matches) app.moveTo(geometry(element), ...step);
+    });
+    for (const edge of ['n', 'e', 's', 'w', 'ne', 'nw', 'sw', 'se']) {
+      // The lower right corner is also a button, so the arrow keys can resize the window.
+      const handle = document.createElement(edge === 'se' ? 'button' : 'div');
+      handle.className = `resize-edge resize-${edge}`;
+      if (edge === 'se') {
+        handle.type = 'button';
+        handle.setAttribute('aria-label', `Resize ${name}. Drag or use arrow keys.`);
+        handle.addEventListener('keydown', event => {
+          const step = arrowStep(event);
+          if (!step) return;
+          event.preventDefault();
+          app.resize(geometry(element), edge, ...step);
+        });
+      }
+      element.append(handle);
+      makeDraggable(handle, () => geometry(element), (start, dx, dy) => app.resize(start, edge, dx, dy));
+    }
     return app;
   }
 
@@ -234,10 +334,10 @@
     });
     icon.addEventListener('dblclick', launch);
     icon.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      const step = arrowStep(event);
+      if (!step) return;
       event.preventDefault();
-      const step = event.shiftKey ? 1 : 10;
-      place(container.offsetLeft + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), container.offsetTop + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0));
+      place(container.offsetLeft + step[0], container.offsetTop + step[1]);
       save();
     });
     window.addEventListener('resize', () => placedByVisitor ? place(container.offsetLeft, container.offsetTop) : defaultPosition());

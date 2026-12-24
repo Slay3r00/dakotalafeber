@@ -42,57 +42,92 @@
 .settings-body :focus-visible { outline:3px solid var(--settings-accent); outline-offset:3px; }
 
 /* Linux: graphite panels, quiet window chrome, and mint selection accents. */
-:root[data-desktop-theme='linux'] { --settings-bg:#202724; --settings-panel:#2a332e; --settings-text:#edf2ef; --settings-muted:#b4c3ba; --settings-line:#47534c; --settings-accent:#a3d991; --xp-panel:#242c27; --xp-blue:#43574a; }
-[data-desktop-theme='linux'] .desktop-environment { font-family:Arial,Helvetica,sans-serif; }
-[data-desktop-theme='linux'] .desktop-wallpaper { background:radial-gradient(ellipse at 75% 85%,#37664f 0%,transparent 55%),linear-gradient(135deg,#111b18,#203c2e); }
-[data-desktop-theme='linux'] .wallpaper-orb { border-color:#9ed69c1a; box-shadow:none; border-radius:22%; transform:rotate(-30deg); }
+:root[data-desktop-theme='linux'] { --linux-font:Ubuntu,Cantarell,'Noto Sans',system-ui,sans-serif; --settings-bg:#202724; --settings-panel:#2a332e; --settings-text:#edf2ef; --settings-muted:#b4c3ba; --settings-line:#47534c; --settings-accent:#a3d991; --xp-panel:#242c27; --xp-blue:#43574a; }
+[data-desktop-theme='linux'] .desktop-environment { font-family:var(--linux-font); }
+[data-desktop-theme='linux'] .desktop-wallpaper { background:radial-gradient(ellipse at 72% 30%,#5d9276 0%,transparent 48%),linear-gradient(#14231d,#2c5341 75%); }
+/* The two circles become a far and a near mountain ridge. */
+[data-desktop-theme='linux'] .wallpaper-orb { inset:auto 0 0; width:auto; height:52%; border:0; border-radius:0; box-shadow:none; background:linear-gradient(#2f5a47,#1c3a2d); clip-path:polygon(0 62%,9% 44%,17% 54%,29% 22%,37% 38%,46% 28%,58% 52%,70% 18%,79% 36%,88% 24%,100% 48%,100% 100%,0 100%); }
+[data-desktop-theme='linux'] .orb-two { height:34%; background:linear-gradient(#1b382c,#12241c); clip-path:polygon(0 38%,12% 58%,24% 34%,36% 62%,50% 40%,63% 66%,76% 44%,87% 60%,100% 30%,100% 100%,0 100%); }
 [data-desktop-theme='linux'] .wallpaper-grid { opacity:.06; }
+[data-desktop-theme='linux'] .desktop-brand { font-family:var(--linux-font); }
 [data-desktop-theme='linux'] .desktop-brand strong { color:#a3d991; }
 [data-desktop-theme='linux'] .desktop-brand { text-shadow:none; }
 [data-desktop-theme='linux'] .desktop-intro { border-color:#a3d99140; border-radius:16px; background:#18221dcc; box-shadow:0 18px 50px #0006; }
 [data-desktop-theme='linux'] .desktop-intro img { border:0; border-radius:50%; }
-[data-desktop-theme='linux'] .desktop-intro h1 { font-family:Arial,Helvetica,sans-serif; font-weight:700; text-shadow:none; }
+[data-desktop-theme='linux'] .desktop-intro h1 { font-family:var(--linux-font); font-weight:700; text-shadow:none; }
 [data-desktop-theme='linux'] .intro-role { color:#b9e5aa; }
 [data-desktop-theme='linux'] .intro-line { color:#e3ebe5; }
 [data-desktop-theme='linux'] .intro-hint { color:#b4c3ba; }
-[data-desktop-theme='linux'] .intro-button { border-color:#6f8476; border-radius:8px; background:#2f3c34; font-family:Arial,Helvetica,sans-serif; }
+[data-desktop-theme='linux'] .intro-button { border-color:#6f8476; border-radius:8px; background:#2f3c34; font-family:var(--linux-font); }
 [data-desktop-theme='linux'] .intro-button:hover { background:#3d4e43; }
 [data-desktop-theme='linux'] .intro-primary { color:#14251a; border-color:#a3d991; background:#a3d991; box-shadow:none; }
 [data-desktop-theme='linux'] .intro-primary:hover { background:#b7e6a7; }
-[data-desktop-theme='linux'] .desktop-icon { font-family:Arial,sans-serif; border-radius:6px; text-shadow:0 1px 3px #000; }
+[data-desktop-theme='linux'] .desktop-icon { font-family:var(--linux-font); border-radius:6px; text-shadow:0 1px 3px #000; }
 [data-desktop-theme='linux'] .desktop-icon:is(:hover,:focus-visible,.selected,.is-dragging) { background:#a3d99126; border-color:#a3d99188; }
 [data-desktop-theme='linux'] .desktop-icon.selected .desktop-icon-label { background:transparent; outline:0; }
-[data-desktop-theme='linux'] .desktop-taskbar { background:#151b18; border-top:1px solid #47534c; box-shadow:0 -3px 14px #0005; font-family:Arial,sans-serif; }
-[data-desktop-theme='linux'] .start-button { min-width:132px; padding-inline:12px; border-radius:0; background:transparent; box-shadow:none; font:600 14px Arial,sans-serif; text-shadow:none; }
+[data-desktop-theme='linux'] .desktop-taskbar { background:#151b18; border-top:1px solid #47534c; box-shadow:0 -3px 14px #0005; font-family:var(--linux-font); }
+[data-desktop-theme='linux'] .start-button { min-width:132px; padding-inline:12px; border-radius:0; background:transparent; box-shadow:none; font:600 14px var(--linux-font); text-shadow:none; }
 [data-desktop-theme='linux'] .start-button:is(:hover,[aria-expanded='true']) { background:#314236; filter:none; }
 [data-desktop-theme='linux'] .start-mark { background:#a3d991; color:#1c3022; border-radius:50%; transform:none; }
 [data-desktop-theme='linux'] .taskbar-divider { height:23px; border:0; background:#435048; }
-[data-desktop-theme='linux'] .taskbar-app { height:32px; color:#d2ded6; border:0; border-bottom:2px solid transparent; border-radius:3px 3px 0 0; background:#232d27; box-shadow:none; font-family:Arial,sans-serif; }
-[data-desktop-theme='linux'] .taskbar-app.active { background:#3a4b3e; border-bottom-color:#a3d991; color:#fff; box-shadow:none; }
+[data-desktop-theme='linux'] .taskbar-app { position:relative; height:32px; color:#d2ded6; border:0; border-radius:7px; background:transparent; box-shadow:none; font-family:var(--linux-font); }
+[data-desktop-theme='linux'] .taskbar-app:hover { background:#2b372f; }
+[data-desktop-theme='linux'] .taskbar-app::after { content:''; position:absolute; bottom:1px; left:50%; width:6px; height:3px; border-radius:2px; background:#7f9486; transform:translateX(-50%); transition:width .16s; }
+[data-desktop-theme='linux'] .taskbar-app.active { background:#33443a; color:#fff; box-shadow:none; }
+[data-desktop-theme='linux'] .taskbar-app.active::after { width:22px; background:#a3d991; }
 [data-desktop-theme='linux'] .system-tray { color:#e3ebe5; background:#151b18; box-shadow:none; border-left:1px solid #435048; }
 [data-desktop-theme='linux'] .tray-status { color:#a3d991; text-shadow:none; }
 [data-desktop-theme='linux'] .start-menu { left:8px; bottom:48px; width:min(365px,calc(100vw - 16px)); max-height:calc(100dvh - 58px); color:#edf2ef; background:#202724; border:1px solid #48594e; border-radius:9px; box-shadow:0 12px 38px #0008; }
 [data-desktop-theme='linux'] .start-menu-user { background:#28352c; border-radius:0; }
 [data-desktop-theme='linux'] .start-menu-user img { border:0; }
 [data-desktop-theme='linux'] .start-menu-user strong { text-shadow:none; font-size:17px; }
-[data-desktop-theme='linux'] .start-menu-links { background:#202724; }
-[data-desktop-theme='linux'] .start-menu-links button { color:#edf2ef; border-radius:5px; font-family:Arial,sans-serif; }
+[data-desktop-theme='linux'] .start-menu-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:12px; background:#202724; }
+[data-desktop-theme='linux'] .start-menu-links button { flex-direction:column; justify-content:center; gap:8px; min-height:96px; padding:10px 4px; text-align:center; color:#edf2ef; border-radius:10px; font-family:var(--linux-font); }
+[data-desktop-theme='linux'] .start-menu-links :is(img,.shortcut-glyph) { width:42px; height:42px; }
 [data-desktop-theme='linux'] .start-menu-links button:hover { color:#fff; background:#394d3d; }
-[data-desktop-theme='linux'] .start-menu-links small { color:#b4c3ba; }
-[data-desktop-theme='linux'] .shortcut-glyph { background:#445b4a; }
+[data-desktop-theme='linux'] .start-menu-links small { display:none; }
+[data-desktop-theme='linux'] .shortcut-glyph { background:#445b4a; border-radius:9px; }
 [data-desktop-theme='linux'] .start-menu-footer { color:#b4c3ba; background:#28352c; }
-[data-desktop-theme='linux'] .portfolio-app { border:1px solid #536159; border-radius:8px; box-shadow:0 18px 55px #0008; }
-[data-desktop-theme='linux'] .portfolio-app.maximized { border:0; border-radius:0; }
-[data-desktop-theme='linux'] .portfolio-titlebar { color:#f1f4f2; background:#2c3830; border-bottom:1px solid #46534a; text-shadow:none; font-family:Arial,sans-serif; }
+[data-desktop-theme='linux'] .portfolio-app { --frame:1px; background:#536159; border-radius:8px; box-shadow:0 18px 55px #0008; }
+[data-desktop-theme='linux'] .portfolio-app.maximized { --frame:0px; }
+[data-desktop-theme='linux'] .portfolio-app:is(.maximized,.snapped) { border-radius:0; }
+[data-desktop-theme='linux'] .portfolio-titlebar { position:relative; border-radius:7px 7px 0 0; color:#f1f4f2; background:#2c3830; border-bottom:1px solid #46534a; text-shadow:none; font-family:var(--linux-font); }
+[data-desktop-theme='linux'] .portfolio-titlebar:focus-visible { outline:2px solid #a3d991; outline-offset:-2px; }
+[data-desktop-theme='linux'] .portfolio-title { flex:1; justify-content:center; padding-left:96px; }
 [data-desktop-theme='linux'] .portfolio-app:not(.active-window) .portfolio-titlebar { background:#242d28; color:#b2bdb6; filter:none; }
 [data-desktop-theme='linux'] .window-actions { gap:5px; }
-[data-desktop-theme='linux'] .window-actions button { background:#3e4a42; color:#e6ede8; border:0; border-radius:50%; box-shadow:none; text-shadow:none; font-weight:400; }
+[data-desktop-theme='linux'] .window-actions button { width:24px; height:24px; background:#3e4a42; color:#e6ede8; border:0; border-radius:50%; box-shadow:none; text-shadow:none; font-weight:400; }
+[data-desktop-theme='linux'] .window-actions button:hover { filter:none; background:#56665b; }
 [data-desktop-theme='linux'] .window-actions .window-close { background:#a3d991; color:#203025; }
+[data-desktop-theme='linux'] .window-actions .window-close:hover { background:#c1ecb2; }
 [data-desktop-theme='linux'] :is(.browser-toolbar,.browser-tabs,.browser-status,.terminal-quick-commands,.terminal-status,.game-toolbar) { color:#e2eae5; background:#242e28; border-color:#47534c; }
 [data-desktop-theme='linux'] :is(.browser-toolbar input,.browser-toolbar a,.browser-tabs button,.game-action,.game-toolbar select,.terminal-quick-commands button) { color:#e2eae5; background:#354139; border-color:#58685d; box-shadow:none; }
 [data-desktop-theme='linux'] .browser-tabs button[aria-selected='true'] { background:#485e4d; box-shadow:inset 0 3px #a3d991; color:#fff; }
 [data-desktop-theme='linux'] :is(.game-action,.browser-toolbar a,.terminal-quick-commands button):hover:not(:disabled) { background:#485e4d; border-color:#a3d991; }
 [data-desktop-theme='linux'] .game-action[aria-pressed='true'] { background:#4c664f; border-color:#a3d991; }
+[data-desktop-theme='linux'] :is(.settings-body,.browser-toolbar,.browser-tabs button,.game-body,.game-action,.game-toolbar select,.settings-row select,.settings-actions button,.settings-heading h2) { font-family:var(--linux-font); }
+[data-desktop-theme='linux'] :is(.portfolio-window-body,.settings-body,.terminal-surface,.game-body) { scrollbar-color:#5f7467 transparent; scrollbar-width:thin; }
+[data-desktop-theme='linux'] .snap-preview { border-color:#a3d991; border-radius:8px; background:#a3d9912e; }
+[data-desktop-theme='linux'] .resize-se { opacity:.7; }
+
+/* Over another wallpaper the ridges are plain shade, so they take on its color. */
+[data-desktop-theme='linux']:not([data-desktop-wallpaper='theme']) .wallpaper-orb { background:linear-gradient(#0000001f,#00000047); }
+
+/* Linux games: the same rules on darker boards, with card backs and tiles in the theme's green. */
+[data-desktop-theme='linux'] .game-body { background:#1f3329; }
+[data-desktop-theme='linux'] #solitaire-game { background:radial-gradient(ellipse at 50% 20%,#2f5a47,#1c382c); }
+[data-desktop-theme='linux'] .playing-card.card-back { border-color:#dfe8e1; background:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff24 4px 5px),#3f6b54; }
+[data-desktop-theme='linux'] #mines-game { color:#e2eae5; background:#242e28; }
+[data-desktop-theme='linux'] #mines-game .game-help { color:#c3d0c8; }
+[data-desktop-theme='linux'] .mines-panel { border:1px solid #47534c; border-radius:8px; background:#1a211d; }
+[data-desktop-theme='linux'] .mines-readout small { color:#c3d0c8; }
+[data-desktop-theme='linux'] .mines-readout > span { border-radius:4px; background:#101512; color:#a3d991; }
+[data-desktop-theme='linux'] .mines-face { border:1px solid #58685d; border-radius:8px; background:#e4e9d8; }
+[data-desktop-theme='linux'] .mines-board { gap:2px; border:0; background:none; }
+[data-desktop-theme='linux'] .mine-cell { border:0; border-radius:4px; color:#17211b; background:#7f9a89; }
+[data-desktop-theme='linux'] .mine-cell:hover:not(.revealed) { background:#93ae9d; }
+[data-desktop-theme='linux'] .mine-cell.revealed { border:0; background:#dfe6e0; }
+[data-desktop-theme='linux'] .mine-cell.exploded { background:#ee6a55; }
 
 /* Wallpaper choices are independent of the selected desktop theme. */
 [data-desktop-wallpaper='teal'] .desktop-wallpaper { background:linear-gradient(135deg,#005b62,#058b86); }
@@ -111,16 +146,20 @@
   :root:is([data-desktop-theme='linux'],[data-desktop-cursor='system']) .desktop-icon.is-dragging { cursor:grabbing !important; }
   :root:is([data-desktop-theme='linux'],[data-desktop-cursor='system']) { cursor:auto !important; }
 }
-@media(max-width:650px) {
-  #settings-app { inset:5px 5px 45px; width:auto; height:auto; }
+@container app (max-width:560px) {
   .settings-body { padding:20px 16px; }
   .settings-heading { align-items:flex-start; }
   .settings-heading h2 { font-size:23px; }
   .theme-preview { height:80px; }
+}
+@media(max-width:650px) {
+  #settings-app { inset:5px 5px 45px; width:auto; height:auto; }
   [data-desktop-theme='linux'] .start-button { min-width:48px; padding-inline:10px; }
   [data-desktop-theme='linux'] .start-button strong { display:none; }
+  [data-desktop-theme='linux'] .portfolio-title { justify-content:flex-start; padding-left:0; }
+  [data-desktop-theme='linux'] .window-actions button { width:30px; height:30px; }
 }
-@media(max-width:360px) {
+@container app (max-width:345px) {
   .settings-row { flex-wrap:wrap; gap:9px; }
   .settings-row select { max-width:100%; width:100%; }
   .desktop-theme-options { gap:8px; }

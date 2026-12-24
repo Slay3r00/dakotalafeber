@@ -114,9 +114,9 @@ body.desktop-mode {
 .start-menu-footer { padding:8px 12px; color:#fff; background:linear-gradient(90deg,#1452bd,#3d82eb); font-size:12px; text-align:right; }
 .start-menu-footer span { color:#70ff6d; }
 
-.portfolio-app { position:fixed; z-index:20; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100dvh - 100px); display:flex; flex-direction:column; overflow:hidden; contain:layout paint; container:app / inline-size; color:#111; background:var(--xp-panel); border:3px solid var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; }
+.portfolio-app { position:fixed; z-index:20; top:26px; left:max(26px,calc((100vw - 1180px)/2)); right:auto; bottom:auto; width:min(1180px,calc(100vw - 52px)); height:calc(100dvh - 100px); display:flex; flex-direction:column; overflow:hidden; contain:layout paint; container:app / inline-size; color:#111; --frame:3px; --titlebar:34px; padding:var(--frame); background:var(--xp-blue); border-radius:8px 8px 2px 2px; box-shadow:0 14px 45px rgba(0,24,75,.48),inset 0 0 0 1px #76a8ff; }
 .portfolio-app.is-closed,.portfolio-app.is-minimized { visibility:hidden; pointer-events:none; }
-.portfolio-titlebar { flex:0 0 34px; padding:3px 4px 3px 7px; display:flex; align-items:center; justify-content:space-between; color:#fff; background:linear-gradient(#4b91fb 0%,#1f62dc 18%,#1050c7 70%,#1745aa 100%); border-bottom:1px solid #063282; text-shadow:1px 1px #0b3385; font:12px Tahoma,Verdana,sans-serif; }
+.portfolio-titlebar { flex:0 0 var(--titlebar); border-radius:5px 5px 0 0; padding:3px 4px 3px 7px; display:flex; align-items:center; justify-content:space-between; color:#fff; background:linear-gradient(#4b91fb 0%,#1f62dc 18%,#1050c7 70%,#1745aa 100%); border-bottom:1px solid #063282; text-shadow:1px 1px #0b3385; font:12px Tahoma,Verdana,sans-serif; }
 .portfolio-titlebar { touch-action:none; user-select:none; min-width:0; font-size:14px; }
 .portfolio-titlebar:focus-visible { outline:2px dotted white; outline-offset:-3px; }
 .portfolio-titlebar img,.desktop-icon img { -webkit-user-drag:none; user-select:none; }
@@ -124,7 +124,6 @@ body.desktop-mode {
 .desktop-dragging .portfolio-window-body,.desktop-dragging .browser-pages { pointer-events:none; }
 .portfolio-app:not(.active-window) .portfolio-titlebar { filter:saturate(.65); }
 .portfolio-app:not(.maximized) .portfolio-titlebar { cursor:move; }
-.portfolio-app.is-dragging { transition:none; }
 .portfolio-title { display:flex; align-items:center; gap:7px; min-width:0; }
 .portfolio-title img { width:22px; height:22px; border-radius:3px; }
 .portfolio-title strong { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -134,11 +133,31 @@ body.desktop-mode {
 .window-actions .window-close { background:linear-gradient(135deg,#f29d7f,#d84022 60%,#a51e08); }
 .portfolio-window-body { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; background:var(--ink); scroll-behavior:smooth; scroll-padding-top:88px; }
 .portfolio-window-body .site-header { position:sticky; top:0; }
-.portfolio-app .scroll-progress { position:absolute; top:34px; left:0; }
-.portfolio-window-body .mobile-menu { top:36px; height:calc(100% - 36px); }
-.portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; border-width:0; border-radius:0; }
-.portfolio-app.maximized .portfolio-titlebar { flex-basis:36px; }
-.portfolio-app.maximized .scroll-progress { top:36px; }
+.portfolio-app .scroll-progress { position:absolute; top:calc(var(--frame) + var(--titlebar)); left:var(--frame); max-width:calc(100% - 2*var(--frame)); }
+.portfolio-window-body .mobile-menu { inset:calc(var(--frame) + var(--titlebar)) var(--frame) var(--frame); }
+.portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; --frame:0px; --titlebar:36px; border-radius:0; }
+.portfolio-app:is(.maximized,.snapped),.portfolio-app:is(.maximized,.snapped) .portfolio-titlebar { border-radius:0; }
+
+/* Eight handles just inside the frame resize a window. The lower right one shows its grip. */
+.resize-edge { position:absolute; z-index:200; padding:0; border:0; background:none; touch-action:none; }
+.resize-n,.resize-s { left:12px; right:12px; height:6px; }
+.resize-e,.resize-w { top:12px; bottom:12px; width:6px; }
+.resize-ne,.resize-nw,.resize-sw { width:12px; height:12px; }
+.resize-n,.resize-ne,.resize-nw { top:0; }
+.resize-s,.resize-sw,.resize-se { bottom:0; }
+.resize-w,.resize-nw,.resize-sw { left:0; }
+.resize-e,.resize-ne,.resize-se { right:0; }
+.resize-se { width:18px; height:18px; background:linear-gradient(135deg,transparent 50%,#8b98ad 50% 56%,transparent 56% 66%,#8b98ad 66% 72%,transparent 72% 82%,#8b98ad 82% 88%,transparent 88%); }
+.resize-se:focus-visible { outline:2px solid #eeab39; outline-offset:-2px; }
+.portfolio-app.maximized .resize-edge { display:none; }
+.snap-preview { position:fixed; z-index:25; pointer-events:none; opacity:0; border:2px solid #ffffffb3; border-radius:6px; background:#8ec5ff40; transition:opacity .12s; }
+.snap-preview.visible { opacity:1; }
+@media (pointer:fine) {
+  .resize-n,.resize-s { cursor:ns-resize; }
+  .resize-e,.resize-w { cursor:ew-resize; }
+  .resize-ne,.resize-sw { cursor:nesw-resize; }
+  .resize-nw,.portfolio-app .resize-se.resize-edge { cursor:nwse-resize !important; }
+}
 
 @media (max-width:650px) {
   .desktop-brand { display:none; }
@@ -154,7 +173,8 @@ body.desktop-mode {
   .intro-line { font-size:15px; line-height:1.5; }
   .intro-actions { margin-top:14px; }
   .intro-button { flex:1 1 auto; padding-inline:12px; }
-  .portfolio-app { inset:5px 5px 45px; width:auto; height:auto; border-width:2px; }
+  .portfolio-app { inset:5px 5px 45px; width:auto; height:auto; --frame:2px; --titlebar:40px; }
+  .resize-edge { display:none; }
   .portfolio-app.maximized { inset:0 0 40px; width:auto; height:auto; }
   .taskbar-app { min-width:0; flex:1; }
   .taskbar-app span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -163,9 +183,7 @@ body.desktop-mode {
   .taskbar-divider { margin-inline:2px; }
   .taskbar-app { padding-inline:6px; }
   .window-actions button { width:32px; height:30px; }
-  .portfolio-titlebar { flex-basis:40px; }
   .portfolio-window-body { scroll-padding-top:64px; }
-  .portfolio-app .scroll-progress { top:40px; }
 }
 
 .browser-app { top:56px; left:max(40px,calc((100vw - 960px)/2)); width:min(960px,calc(100vw - 80px)); height:calc(100dvh - 130px); font-family:Tahoma,Verdana,sans-serif; }
@@ -207,15 +225,15 @@ body.desktop-mode {
 .linkedin-section { margin:16px 24px; padding:22px 24px; border:1px solid #ddd; border-radius:8px; background:white; }
 .profile-entry { padding:16px 0; border-top:1px solid #e2e4e8; }
 .profile-entry p { margin:2px 0; }
-.browser-status { padding:7px 10px; display:flex; justify-content:space-between; gap:16px; color:#424b56; background:#ece9d8; border-top:1px solid #b7bac3; font:12px/1.5 Tahoma,sans-serif; }
+.browser-status { padding:7px 22px 7px 10px; display:flex; justify-content:space-between; gap:16px; color:#424b56; background:#ece9d8; border-top:1px solid #b7bac3; font:12px/1.5 Tahoma,sans-serif; }
 .browser-app :focus-visible,.desktop-taskbar :focus-visible,.start-menu :focus-visible { outline:2px solid #eeab39; outline-offset:-3px; }
 
-@media (max-width:800px) {
+@container app (max-width:740px) {
   .github-profile-layout { grid-template-columns:1fr; padding:20px; gap:24px; }
   .github-profile-summary .profile-avatar { width:110px; }
 }
-@media (max-width:650px) {
-  .browser-app { inset:5px 5px 45px; width:auto; height:auto; }
+@media (max-width:650px) { .browser-app { inset:5px 5px 45px; width:auto; height:auto; } }
+@container app (max-width:650px) {
   .browser-toolbar { flex-wrap:wrap; gap:6px; }
   .browser-toolbar label { display:none; }
   .browser-toolbar input { flex:1 1 120px; width:120px; font-size:14px; }
